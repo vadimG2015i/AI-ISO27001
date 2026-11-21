@@ -1,37 +1,75 @@
 """Pydantic schemas for LLM structured output parsing and validation."""
 
+from __future__ import annotations
+
 from typing import Literal
 
 from pydantic import BaseModel, Field
+
+# Schema version derived from actual response schema contract used by this build.
+# Bump when field names/types/validation semantics for AI response schemas change.
+AI_SCHEMA_VERSIONS: dict[str, str] = {
+    "AIGapAssessmentOutput": "aigapassessmentoutput.v1",
+    "AIRiskAssessmentOutput": "airiskassessmentoutput.v1",
+    "AISoAJustificationOutput": "aisoajustificationoutput.v1",
+}
+
+
+def get_ai_schema_version(response_model: type[BaseModel]) -> str:
+    """Returns the stable schema version identifier for a supported AI response model."""
+
+    return AI_SCHEMA_VERSIONS.get(response_model.__name__, f"{response_model.__name__.lower()}.unversioned")
 
 
 class AIGapAssessmentOutput(BaseModel):
     """Structured response model for an AI draft evaluation of an ISO 27001 control."""
 
-    compliance_status: Literal["Compliant", "Partially Compliant", "Non-Compliant", "Not Applicable"] = Field(
+    compliance_status: Literal[
+        "Compliant",
+        "Partially Compliant",
+        "Non-Compliant",
+        "Not Applicable",
+        "Insufficient Evidence",
+        "Information Absent",
+    ] = Field(
         description="Assessed compliance state based solely on available evidence",
     )
     compliance_score: float = Field(
         ge=0.0,
         le=1.0,
-        description="Quantified compliance score (1.0 = full, 0.5 = partial, 0.0 = non-compliant)",
+        description="Quantified compliance score (1.0 = full, 0.5 = partial, 0.0 = non-compliant/insufficient)",
     )
     evidence_quote: str = Field(
+        default="",
         description="Direct citation or excerpt from the uploaded documentation substantiating the finding",
     )
+    evidence_references: list[str] = Field(
+        default_factory=list,
+        description="List of verified Evidence Document IDs cited by the evaluation",
+    )
     identified_gaps: str = Field(
+        default="",
         description="Detailed description of missing controls, procedures, or evidence",
     )
+    missing_information: str = Field(
+        default="",
+        description="Explicit description of required evidence that was absent or insufficient in the documentation",
+    )
     remediation_plan: str = Field(
+        default="",
         description="Actionable, prioritized recommendations to achieve full compliance",
     )
     confidence_score: float = Field(
         ge=0.0,
         le=1.0,
-        description="Model self-estimated confidence score based on clarity of evidence",
+        description="Model self-estimated heuristic confidence score based on clarity and completeness of evidence",
     )
     reasoning: str = Field(
         description="Chain-of-thought analysis explaining why this status was selected",
+    )
+    limitations: str = Field(
+        default="",
+        description="Known limitations of this draft assessment (e.g. scope boundaries, missing evidence)",
     )
 
 
@@ -71,4 +109,3 @@ class AISoAJustificationOutput(BaseModel):
     is_applicable: bool = Field(description="Whether control is applicable to organization scope")
     justification: str = Field(description="Formal audit justification for inclusion or exclusion")
     suggested_implementation_status: Literal["Implemented", "In Progress", "Planned", "Not Implemented"]
-

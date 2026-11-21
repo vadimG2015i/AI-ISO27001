@@ -1,37 +1,19 @@
-"""Main Streamlit application entry point for AI ISO 27001 Compliance Assistant.
+﻿"""AI ISO 27001 Compliance Assistant - secure Streamlit entry point (TASK 05.6A).
 
-Responsibilities:
-- Configure page title, layout, and theme.
-- Initialize database schema on startup if needed.
-- Provide high-level Executive Compliance Dashboard.
-- Provide global navigation sidebar across audit phases.
+Presentation layer only. Authentication, authorization, session validation,
+project access checks, and business metrics are delegated to backend services.
 """
 
-import streamlit as st
+from __future__ import annotations
 
-# Configure page layout
-st.set_page_config(
-    page_title="AI ISO 27001 Compliance Assistant",
-    page_icon="🛡️",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+import sys
+from pathlib import Path
 
-st.title("🛡️ AI ISO/IEC 27001:2022 Compliance Assistant")
-st.markdown(
-    """
-Welcome to the **AI ISO 27001 Compliance Assistant**. This platform streamlines Information Security
-Management System (ISMS) compliance readiness, gap analyses, and risk registers.
+# Support `streamlit run ui/app.py` from repo root without requiring manual PYTHONPATH edits.
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+from ui.auth import run_app
 
-### Compliance Workflow
-1. **📁 Document Upload:** Ingest security policies, procedures, and asset registers (PDF, DOCX, XLSX).
-2. **📊 Gap Analysis:** Review AI-generated gap evaluations and record formal human auditor approvals.
-3. **🛡️ Risk Register:** Discover threats, analyze inherent/residual scores on a $5 \\times 5$ matrix, and track treatments.
-4. **📋 Statement of Applicability (SoA):** Maintain defensible inclusion/exclusion justifications for all 93 controls.
-5. **📑 Reports & Export:** Generate audit-ready Excel packages and executive PDF summaries.
-6. **⚙️ Settings:** Configure LLM backends (or operate offline in mock mode) and inspect standards.
-"""
-)
-
-st.info("System initialized in foundation mode. Business logic and UI workflows will be activated in upcoming phases.")
-
+run_app()

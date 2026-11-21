@@ -64,11 +64,18 @@ class PdfExtractor(AbstractBaseExtractor):
                                 ]
                                 extracted_tables.append(cleaned_table)
                     except (ValueError, AttributeError) as tbl_err:
-                        logger.warning("Table extraction warning on page %d: %s", page_idx, tbl_err)
-                        warnings.append(f"Table extraction skipped on page {page_idx}: {tbl_err}")
+                        logger.warning(
+                            "PDF table extraction failed on page %d (error_type=%s).",
+                            page_idx,
+                            type(tbl_err).__name__,
+                        )
+                        warnings.append(f"Table extraction skipped on page {page_idx}.")
 
         except (OSError, ValueError, PdfminerException) as plumber_err:
-            logger.warning("pdfplumber encountered error on %s: %s. Attempting pypdf fallback.", filename, plumber_err)
+            logger.warning(
+                "Primary PDF extraction failed (error_type=%s); trying fallback.",
+                type(plumber_err).__name__,
+            )
             # Fallback extraction using pypdf
             try:
                 reader = PdfReader(io.BytesIO(content))

@@ -1,17 +1,28 @@
-"""Page 5: Audit Reports & Package Exports."""
+﻿"""Reports placeholder page (protected shell)."""
 
-import streamlit as st
+from __future__ import annotations
 
-st.set_page_config(page_title="Reports & Export | ISO 27001", page_icon="📑", layout="wide")
+import sys
+from pathlib import Path
 
-st.header("📑 Compliance Reports & Export Packages")
-st.markdown(
-    """
-Export the comprehensive compliance package into audit-ready formats:
-- Multi-sheet Excel Audit Workbook (`.xlsx`) containing Gap Analysis, SoA, and Risk Register.
-- Executive Summary Compliance Report (`.pdf`).
-"""
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from ui.auth import (
+    get_valid_selected_project,
+    render_placeholder,
+    render_sidebar,
+    require_trusted_session,
 )
 
-st.info("Report export pipelines will be active in Phase 5.")
-
+trusted = require_trusted_session()
+project = get_valid_selected_project(trusted)
+render_sidebar(trusted, project)
+render_placeholder(
+    "Reports",
+    "Audit-ready report generation and exports are not implemented in this phase.",
+    trusted,
+    project,
+)

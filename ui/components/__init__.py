@@ -1,2 +1,1 @@
-"""Reusable UI widgets and visualization components."""
-
+﻿"""Streamlit UI components package (presentation helpers)."""

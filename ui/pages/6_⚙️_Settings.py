@@ -1,28 +1,33 @@
-"""Page 6: Settings, AI Provider Configuration & Standards Catalog."""
+﻿"""Settings page (protected shell, no sensitive runtime exposure)."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
 import streamlit as st
 
-from iso_assistant.config import settings
-
-st.set_page_config(page_title="Settings | ISO 27001", page_icon="⚙️", layout="wide")
-
-st.header("⚙️ Application Settings & AI Configuration")
-st.markdown(
-    """
-Configure system parameters, manage database storage, and select the AI analysis provider
-(or operate 100% offline in mock mode).
-"""
+from ui.auth import (
+    get_valid_selected_project,
+    render_password_change_screen,
+    render_settings,
+    render_sidebar,
+    require_trusted_session,
 )
 
-st.subheader("Current Runtime Configuration")
-st.json(
-    {
-        "Application": settings.app_name,
-        "Active AI Provider": settings.llm_provider,
-        "Active Model": settings.llm_model,
-        "Max Upload Size (MB)": settings.max_file_size_bytes / (1024 * 1024),
-        "Allowed Extensions": settings.allowed_extensions,
-        "Database URI": settings.database_url,
-    }
-)
+trusted = require_trusted_session(allow_password_change=False)
+project = get_valid_selected_project(trusted)
+render_sidebar(trusted, project)
 
+if st.session_state.get("show_password_change"):
+    render_password_change_screen(trusted, mandatory=False)
+    if st.button("Cancel"):
+        st.session_state["show_password_change"] = False
+        st.rerun()
+else:
+    render_settings(trusted, project)

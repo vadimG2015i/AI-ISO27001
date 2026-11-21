@@ -1,16 +1,28 @@
-"""Page 3: Information Security Risk Register & 5x5 Heatmap."""
+﻿"""Risk register placeholder page (protected shell)."""
 
-import streamlit as st
+from __future__ import annotations
 
-st.set_page_config(page_title="Risk Register | ISO 27001", page_icon="🛡️", layout="wide")
+import sys
+from pathlib import Path
 
-st.header("🛡️ ISO/IEC 27005 Information Security Risk Register")
-st.markdown(
-    """
-Manage organizational risks, analyze inherent vs. residual scores using an interactive $5 \\times 5$
-likelihood and impact matrix, and map treatments directly to ISO 27001:2022 controls.
-"""
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from ui.auth import (
+    get_valid_selected_project,
+    render_placeholder,
+    render_sidebar,
+    require_trusted_session,
 )
 
-st.info("Interactive risk register and Plotly heatmap will be active in Phase 4.")
-
+trusted = require_trusted_session()
+project = get_valid_selected_project(trusted)
+render_sidebar(trusted, project)
+render_placeholder(
+    "Risk register",
+    "Risk identification, treatment, and effectiveness review workflows are not implemented in this phase.",
+    trusted,
+    project,
+)

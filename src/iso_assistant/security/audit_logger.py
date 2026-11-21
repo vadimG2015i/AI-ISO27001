@@ -6,6 +6,12 @@ Provides non-repudiation and traceability for all ISO 27001 compliance activitie
 - Human auditor reviews, overrides, approvals, and rejections
 - Risk rating modifications and treatment changes
 - Statement of Applicability inclusion/exclusion adjustments
+
+Transaction ownership: ``log_action`` only adds the ``AuditLog`` row to the
+caller's current transaction. It never commits. The service layer owns the
+transaction boundary and must commit the business change and its audit record
+atomically. This guarantees that an audit failure rolls back the business change
+and that no audit row is committed independently of the change it describes.
 """
 
 import json
@@ -14,7 +20,8 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from iso_assistant.constants import AuditAction
+from iso_assistant.constants import AuditAction, Permission
+from iso_assistant.domain_config import UserContext, require_trusted_context
 
 
 class AuditLogger:
@@ -32,9 +39,20 @@ class AuditLogger:
         new_state: dict[str, Any] | None = None,
         comment: str | None = None,
     ) -> None:
-        """Records a verifiable event in the audit history."""
-        # Models will be imported lazily or through db models
+        """Adds a verifiable event to the current transaction.
+
+        The caller is responsible for committing. This method deliberately does
+        NOT call ``db.commit()`` so that the audit row shares the fate of the
+        business change.
+        """
         from iso_assistant.db.models import AuditLog
+
+        if not isinstance(action, AuditAction):
+            raise TypeError(f"Invalid audit action: {action!r}")
+        if not isinstance(project_id, str) or not project_id:
+            raise ValueError("project_id must be a non-empty string.")
+        if not isinstance(performed_by, str) or not performed_by.strip():
+            raise ValueError("performed_by must be a non-empty string.")
 
         record = AuditLog(
             project_id=project_id,
@@ -48,21 +66,36 @@ class AuditLogger:
             timestamp=datetime.now(UTC),
         )
         db.add(record)
-        db.commit()
 
     @staticmethod
     def get_entity_history(
         db: Session,
         entity_type: str,
         entity_id: str,
+        project_id: str,
+        user_context: UserContext | None = None,
     ) -> list[Any]:
-        """Retrieves chronological history of changes for a specific compliance entity."""
+        """Retrieves chronological history of changes for a specific entity.
+
+        Access is authorized against ``project_id`` and the query is scoped to
+        that project so that entity IDs from another project cannot be read.
+        """
         from iso_assistant.db.models import AuditLog
+
+        user_context = require_trusted_context(user_context, db=db)
+        user_context.require_permission(Permission.VIEW_PROJECT)
+        user_context.require_project_access(project_id)
+
+        # Make rows added in the current transaction visible to this read.
+        db.flush()
 
         return (
             db.query(AuditLog)
-            .filter(AuditLog.entity_type == entity_type, AuditLog.entity_id == entity_id)
+            .filter(
+                AuditLog.project_id == project_id,
+                AuditLog.entity_type == entity_type,
+                AuditLog.entity_id == entity_id,
+            )
             .order_by(AuditLog.timestamp.desc())
             .all()
         )
-

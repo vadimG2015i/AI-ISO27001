@@ -30,12 +30,176 @@ class AnnexATheme(str, Enum):
 
 
 class ComplianceStatus(str, Enum):
-    """Compliance assessment result for an individual control or clause."""
+    """Compliance assessment result for an individual control or clause.
+
+    Supports both legacy values (Compliant, Partially Compliant, Non-Compliant, Not Applicable)
+    and full Phase 3 evidence-first target taxonomy.
+    """
 
     COMPLIANT = "Compliant"
     PARTIALLY_COMPLIANT = "Partially Compliant"
     NON_COMPLIANT = "Non-Compliant"
     NOT_APPLICABLE = "Not Applicable"
+    NOT_ASSESSED = "Not Assessed"
+    INFORMATION_ABSENT = "Information Absent"
+    INSUFFICIENT_EVIDENCE = "Insufficient Evidence"
+    OUT_OF_SCOPE = "Out of Scope"
+
+
+class GapAssessmentWorkflowStatus(str, Enum):
+    """Lifecycle workflow state for Gap Assessment evaluations."""
+
+    NOT_ASSESSED = "NOT_ASSESSED"
+    AI_DRAFT = "AI_DRAFT"
+    UNDER_REVIEW = "UNDER_REVIEW"
+    APPROVED_HUMAN = "APPROVED_HUMAN"
+    REJECTED_HUMAN = "REJECTED_HUMAN"
+
+
+class RiskStatus(str, Enum):
+    """Lifecycle status of an identified security risk."""
+
+    OPEN = "Open"
+    IN_PROGRESS = "In Progress"
+    PENDING_EFFECTIVENESS_REVIEW = "Pending Effectiveness Review"
+    TREATED = "Treated"
+    ACCEPTED = "Accepted"
+    CLOSED = "Closed"
+
+
+class SoAWorkflowStatus(str, Enum):
+    """Lifecycle workflow status for Statement of Applicability items."""
+
+    DRAFT = "Draft"
+    UNDER_REVIEW = "Under Review"
+    APPROVED = "Approved"
+    SUPERSEDED = "Superseded"
+
+
+class UserRole(str, Enum):
+    """Role-based access control roles for ISMS management."""
+
+    ANALYST = "ISMS_ANALYST"
+    RISK_OWNER = "RISK_OWNER"
+    AUDITOR = "ISMS_AUDITOR"
+    ADMINISTRATOR = "ADMINISTRATOR"
+
+
+class Permission(str, Enum):
+    """Granular permissions governing compliance actions."""
+
+    VIEW_PROJECT = "VIEW_PROJECT"
+    UPLOAD_DOCUMENT = "UPLOAD_DOCUMENT"
+    DELETE_DOCUMENT = "DELETE_DOCUMENT"
+    RUN_ANALYSIS = "RUN_ANALYSIS"
+    REVIEW_GAP_ASSESSMENT = "REVIEW_GAP_ASSESSMENT"
+    APPROVE_GAP_ASSESSMENT = "APPROVE_GAP_ASSESSMENT"
+    CREATE_RISK = "CREATE_RISK"
+    UPDATE_RISK = "UPDATE_RISK"
+    ACCEPT_RISK = "ACCEPT_RISK"
+    UPDATE_SOA = "UPDATE_SOA"
+    VERIFY_SOA = "VERIFY_SOA"
+    ADMIN_CONFIG = "ADMIN_CONFIG"
+
+
+# Mapping from UserRole to granted Permissions
+ROLE_PERMISSIONS: dict[UserRole, set[Permission]] = {
+    UserRole.ANALYST: {
+        Permission.VIEW_PROJECT,
+        Permission.UPLOAD_DOCUMENT,
+        Permission.DELETE_DOCUMENT,
+        Permission.RUN_ANALYSIS,
+        Permission.CREATE_RISK,
+        Permission.UPDATE_RISK,
+        Permission.UPDATE_SOA,
+    },
+    UserRole.RISK_OWNER: {
+        Permission.VIEW_PROJECT,
+        Permission.CREATE_RISK,
+        Permission.UPDATE_RISK,
+        Permission.ACCEPT_RISK,
+    },
+    UserRole.AUDITOR: {
+        Permission.VIEW_PROJECT,
+        Permission.REVIEW_GAP_ASSESSMENT,
+        Permission.APPROVE_GAP_ASSESSMENT,
+        Permission.VERIFY_SOA,
+    },
+    UserRole.ADMINISTRATOR: set(Permission),
+}
+
+
+class MembershipStatus(str, Enum):
+    """Lifecycle status of a user's membership in a project."""
+
+    ACTIVE = "ACTIVE"
+    INVITED = "INVITED"
+    SUSPENDED = "SUSPENDED"
+    REVOKED = "REVOKED"
+
+
+class AuthMethod(str, Enum):
+    """Authentication method associated with a local user identity."""
+
+    LOCAL_PASSWORD = "LOCAL_PASSWORD"
+    OIDC = "OIDC"
+    LDAP = "LDAP"
+
+
+class SecurityEventType(str, Enum):
+    """Security events recorded outside the project-scoped compliance audit log."""
+
+    LOGIN_SUCCEEDED = "LOGIN_SUCCEEDED"
+    LOGIN_FAILED = "LOGIN_FAILED"
+    ACCOUNT_LOCKED = "ACCOUNT_LOCKED"
+    LOGOUT = "LOGOUT"
+    PASSWORD_CHANGED = "PASSWORD_CHANGED"
+    PASSWORD_RESET_BY_ADMIN = "PASSWORD_RESET_BY_ADMIN"
+    ADMIN_BOOTSTRAPPED = "ADMIN_BOOTSTRAPPED"
+    USER_CREATED = "USER_CREATED"
+    USER_ACTIVATED = "USER_ACTIVATED"
+    USER_DEACTIVATED = "USER_DEACTIVATED"
+    MEMBERSHIP_GRANTED = "MEMBERSHIP_GRANTED"
+    MEMBERSHIP_REVOKED = "MEMBERSHIP_REVOKED"
+    ROLE_CHANGED = "ROLE_CHANGED"
+
+
+class RiskLikelihood(int, Enum):
+    """Likelihood rating 1-5 aligned with ISO 27005 5x5 matrix."""
+
+    RARE = 1
+    UNLIKELY = 2
+    POSSIBLE = 3
+    LIKELY = 4
+    ALMOST_CERTAIN = 5
+
+
+class RiskImpact(int, Enum):
+    """Impact rating 1-5 aligned with ISO 27005 5x5 matrix."""
+
+    INSIGNIFICANT = 1
+    MINOR = 2
+    MODERATE = 3
+    MAJOR = 4
+    CATASTROPHIC = 5
+
+
+# Descriptive text definitions for 5x5 Likelihood and Impact scales
+LIKELIHOOD_DESCRIPTIONS: dict[int, str] = {
+    1: "Rare: May occur only in exceptional circumstances (e.g. once every 5+ years)",
+    2: "Unlikely: Could occur at some time (e.g. once every 2-5 years)",
+    3: "Possible: Might occur at some time (e.g. once a year)",
+    4: "Likely: Will probably occur in most circumstances (e.g. multiple times per year)",
+    5: "Almost Certain: Expected to occur in most circumstances (e.g. monthly or continuous)",
+}
+
+IMPACT_DESCRIPTIONS: dict[int, str] = {
+    1: "Insignificant: Negligible financial, operational, or legal impact; no data breach",
+    2: "Minor: Minor localized disruption; minor non-sensitive data exposure; low financial loss",
+    3: "Moderate: Noticeable operational disruption; localized customer impact; moderate breach",
+    4: "Major: Severe operational stoppage; regulatory violation; significant breach of confidential data",
+    5: "Catastrophic: Long-term business insolvency; severe regulatory fines; catastrophic multi-system breach",
+}
 
 
 class ReviewStatus(str, Enum):
@@ -74,9 +238,17 @@ class AuditAction(str, Enum):
     ASSESSMENT_AI_GENERATED = "ASSESSMENT_AI_GENERATED"
     ASSESSMENT_HUMAN_APPROVED = "ASSESSMENT_HUMAN_APPROVED"
     ASSESSMENT_HUMAN_REVISED = "ASSESSMENT_HUMAN_REVISED"
+    ASSESSMENT_HUMAN_REJECTED = "ASSESSMENT_HUMAN_REJECTED"
     RISK_CREATED = "RISK_CREATED"
     RISK_UPDATED = "RISK_UPDATED"
+    RISK_ACCEPTED = "RISK_ACCEPTED"
+    RISK_TREATED = "RISK_TREATED"
+    RISK_AI_DRAFT_GENERATED = "RISK_AI_DRAFT_GENERATED"
+    RISK_AI_DRAFT_FAILED = "RISK_AI_DRAFT_FAILED"
+    SOA_INITIALIZED = "SOA_INITIALIZED"
     SOA_DECISION_UPDATED = "SOA_DECISION_UPDATED"
+    SOA_VERIFIED = "SOA_VERIFIED"
+    CONTROL_MAPPED = "CONTROL_MAPPED"
 
 
 class RiskLevel(str, Enum):

@@ -14,6 +14,7 @@ authors = [
 dependencies = [
     "streamlit>=1.39.0",
     "sqlalchemy>=2.0.30",
+    "argon2-cffi>=23.1.0",
     "pydantic>=2.7.0",
     "pydantic-settings>=2.2.0",
     "python-dotenv>=1.0.0",
@@ -36,6 +37,9 @@ dev = [
     "ruff>=0.4.0",
     "mypy>=1.10.0",
 ]
+
+[project.scripts]
+iso-assistant = "iso_assistant.cli:main"
 
 [tool.ruff]
 line-length = 100

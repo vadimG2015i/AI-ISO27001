@@ -1,11 +1,24 @@
 """Abstract base provider interface for configurable LLM backends."""
 
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
-from typing import TypeVar
+from dataclasses import dataclass
+from typing import Any
 
 from pydantic import BaseModel
 
-T = TypeVar("T", bound=BaseModel)
+
+@dataclass(frozen=True)
+class AIGenerationResult[T: BaseModel]:
+    """Validated AI output with safe execution provenance."""
+
+    output: T
+    request_id: str
+    duration_ms: int
+    schema_version: str
+    model_version: str | None = None
+    raw_provider_metadata: dict[str, Any] | None = None
 
 
 class AbstractLLMProvider(ABC):
@@ -19,22 +32,25 @@ class AbstractLLMProvider(ABC):
         """Checks if provider prerequisites (e.g. API keys or local server connectivity) are met."""
 
     @abstractmethod
-    def generate_structured(
+    def generate_structured[T: BaseModel](
         self,
         prompt: str,
         system_instruction: str,
         response_model: type[T],
         temperature: float = 0.1,
     ) -> T:
-        """Executes prompt and parses LLM completion into a validated Pydantic model.
+        """Executes prompt and parses LLM completion into a validated Pydantic model."""
 
-        Args:
-            prompt: User-level analysis prompt with injected evidence context.
-            system_instruction: Guardrailed domain system prompt.
-            response_model: Pydantic schema class representing expected output.
-            temperature: Sampling temperature (0.0 - 1.0).
+    def generate_structured_result[T: BaseModel](
+        self,
+        prompt: str,
+        system_instruction: str,
+        response_model: type[T],
+        temperature: float = 0.1,
+    ) -> AIGenerationResult[T]:
+        """Executes prompt and returns validated output with safe provenance metadata.
 
-        Returns:
-            Validated instance of response_model.
+        Default implementation preserves backward compatibility for custom providers.
+        Concrete providers should override to supply provider-reported model/version details.
         """
-
+        raise NotImplementedError

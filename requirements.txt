@@ -4,6 +4,9 @@ streamlit>=1.39.0
 # Database & ORM
 sqlalchemy>=2.0.30
 
+# Security & Password Hashing
+argon2-cffi>=23.1.0
+
 # Validation & Settings
 pydantic>=2.7.0
 pydantic-settings>=2.2.0

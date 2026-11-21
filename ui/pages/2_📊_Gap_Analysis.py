@@ -1,16 +1,28 @@
-"""Page 2: ISO/IEC 27001:2022 Gap Analysis & Auditor Approval Matrix."""
+﻿"""Gap analysis placeholder page (protected shell)."""
 
-import streamlit as st
+from __future__ import annotations
 
-st.set_page_config(page_title="Gap Analysis | ISO 27001", page_icon="📊", layout="wide")
+import sys
+from pathlib import Path
 
-st.header("📊 ISO/IEC 27001:2022 Gap Analysis Matrix")
-st.markdown(
-    """
-Review evidence-backed control evaluations. The system maintains strict separation between
-**AI Draft Assessments** and **Human Auditor Approvals**.
-"""
+ROOT = Path(__file__).resolve().parents[2]
+SRC = ROOT / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
+
+from ui.auth import (
+    get_valid_selected_project,
+    render_placeholder,
+    render_sidebar,
+    require_trusted_session,
 )
 
-st.info("Interactive gap matrix and auditor verification forms will be active in Phase 4.")
-
+trusted = require_trusted_session()
+project = get_valid_selected_project(trusted)
+render_sidebar(trusted, project)
+render_placeholder(
+    "Gap analysis",
+    "AI draft and human-approved gap assessment workflows are not implemented in this phase.",
+    trusted,
+    project,
+)
