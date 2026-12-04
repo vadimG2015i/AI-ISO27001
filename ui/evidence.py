@@ -51,7 +51,9 @@ def safe_message(exc: Exception, fallback: str) -> str:
     if isinstance(exc, DuplicateDocumentError):
         return "This document already exists in the selected project."
     if isinstance(exc, DocumentValidationError):
-        return "The selected document is invalid or exceeds the configured upload limit."
+        return (
+            "The selected document is invalid or exceeds the configured upload limit."
+        )
     return fallback
 
 
@@ -91,7 +93,9 @@ def _parse_metadata(raw: str | None) -> dict[str, Any]:
 def list_project_documents(trusted, project) -> list[Any]:
     db = _open_db()
     try:
-        return DocumentService.list_documents(db, project.id, user_context=trusted.context)
+        return DocumentService.list_documents(
+            db, project.id, user_context=trusted.context
+        )
     finally:
         db.close()
 
@@ -99,7 +103,9 @@ def list_project_documents(trusted, project) -> list[Any]:
 def get_document(trusted, document_id: str):
     db = _open_db()
     try:
-        return DocumentService.get_document(db, document_id, user_context=trusted.context)
+        return DocumentService.get_document(
+            db, document_id, user_context=trusted.context
+        )
     finally:
         db.close()
 
@@ -140,7 +146,9 @@ def delete_document(trusted, document_id: str) -> tuple[bool, str]:
         db.close()
 
 
-def list_controls_for_evidence(trusted, project_id: str, evidence_id: str, include_rejected: bool = False):
+def list_controls_for_evidence(
+    trusted, project_id: str, evidence_id: str, include_rejected: bool = False
+):
     db = _open_db()
     try:
         return ControlMappingService.get_controls_for_evidence(
@@ -162,7 +170,9 @@ def list_all_controls():
         db.close()
 
 
-def map_evidence_to_control(trusted, project_id: str, control_id: str, evidence_id: str, reason: str):
+def map_evidence_to_control(
+    trusted, project_id: str, control_id: str, evidence_id: str, reason: str
+):
     db = _open_db()
     try:
         return ControlMappingService.map_evidence_to_control(
@@ -195,11 +205,21 @@ def filter_sort_paginate(
         file_type = str(getattr(d, "file_type", "") or "")
         ext = str(getattr(d, "file_extension", "") or "")
         status = str(getattr(d, "extraction_status", "") or "")
-        if q and q not in filename.lower() and q not in file_type.lower() and q not in ext.lower():
+        if (
+            q
+            and q not in filename.lower()
+            and q not in file_type.lower()
+            and q not in ext.lower()
+        ):
             continue
         if status_filter and status_filter != "All" and status != status_filter:
             continue
-        if type_filter and type_filter != "All" and file_type != type_filter and ext.lstrip(".").upper() != type_filter:
+        if (
+            type_filter
+            and type_filter != "All"
+            and file_type != type_filter
+            and ext.lstrip(".").upper() != type_filter
+        ):
             continue
         rows.append(d)
 
@@ -231,9 +251,11 @@ def document_table_rows(docs_page: list[Any]) -> list[dict[str, Any]]:
             {
                 "Filename": getattr(d, "filename", "") or "Not available",
                 "Type": getattr(d, "file_type", "") or "Not available",
-                "Format": (getattr(d, "file_extension", "") or "").lstrip(".").upper() or "Not available",
+                "Format": (getattr(d, "file_extension", "") or "").lstrip(".").upper()
+                or "Not available",
                 "Uploaded (UTC)": _fmt_dt(getattr(d, "uploaded_at", None)),
-                "Processing status": getattr(d, "extraction_status", "") or "Not available",
+                "Processing status": getattr(d, "extraction_status", "")
+                or "Not available",
                 "Size": _fmt_size(getattr(d, "file_size_bytes", None)),
             }
         )
@@ -243,11 +265,40 @@ def document_table_rows(docs_page: list[Any]) -> list[dict[str, Any]]:
 def render_details(trusted, project, doc) -> None:
     st.subheader("Document details")
     st.write(f"**Filename:** {getattr(doc, 'filename', 'Not available')}")
+    st.write(f"**Project:** {getattr(project, 'name', 'Not available')}")
     st.write(f"**Type:** {getattr(doc, 'file_type', 'Not available')}")
-    st.write(f"**Format:** {(getattr(doc, 'file_extension', '') or '').lstrip('.').upper() or 'Not available'}")
+    st.write(
+        f"**Format:** {(getattr(doc, 'file_extension', '') or '').lstrip('.').upper() or 'Not available'}"
+    )
     st.write(f"**Uploaded:** {_fmt_dt(getattr(doc, 'uploaded_at', None))}")
-    st.write(f"**Processing status:** {getattr(doc, 'extraction_status', 'Not available')}")
+    st.write(
+        f"**Processing status:** {getattr(doc, 'extraction_status', 'Not available')}"
+    )
     st.write(f"**Size:** {_fmt_size(getattr(doc, 'file_size_bytes', None))}")
+
+    def open_in_automation(document_id: str) -> None:
+        st.session_state["evidence_selected_id"] = document_id
+        st.session_state["automation_view"] = "Workflows"
+        st.session_state["nav_requested"] = "Automation Center"
+
+    def open_workspace(document_id: str) -> None:
+        st.session_state["workspace_document_id"] = document_id
+        st.session_state["nav_requested"] = "Document Workspace"
+
+    st.button(
+        "Open document workspace",
+        key=f"open_workspace_{doc.id}",
+        help="Open the document-centric processing and traceability workspace.",
+        on_click=open_workspace,
+        args=(doc.id,),
+    )
+    st.button(
+        "Open in Automation Center",
+        key=f"use_in_automation_{doc.id}",
+        help="Use this persisted document as the trusted source for the ISO workflow.",
+        on_click=open_in_automation,
+        args=(doc.id,),
+    )
 
     meta = _parse_metadata(getattr(doc, "extracted_metadata", None))
     st.markdown("**Extraction information**")
@@ -255,7 +306,13 @@ def render_details(trusted, project, doc) -> None:
         st.caption("No extraction metadata available.")
     else:
         shown = False
-        for key in ("page_count", "sheet_count", "table_count", "character_count", "word_count"):
+        for key in (
+            "page_count",
+            "sheet_count",
+            "table_count",
+            "character_count",
+            "word_count",
+        ):
             if key in meta:
                 st.write(f"- {key}: {meta.get(key)}")
                 shown = True
@@ -293,7 +350,9 @@ def render_details(trusted, project, doc) -> None:
 
     st.markdown("**Linked ISO controls**")
     try:
-        mappings = list_controls_for_evidence(trusted, project.id, doc.id, include_rejected=False)
+        mappings = list_controls_for_evidence(
+            trusted, project.id, doc.id, include_rejected=False
+        )
     except Exception as exc:  # noqa: BLE001
         st.warning(safe_message(exc, "Linked controls could not be loaded."))
         mappings = []
@@ -329,7 +388,9 @@ def render_details(trusted, project, doc) -> None:
             options = {f"{c.id} — {str(c.title)[:80]}": c.id for c in controls}
             labels = list(options.keys())
             if labels:
-                choice = st.selectbox("Select control", labels, key=f"map_control_{doc.id}")
+                choice = st.selectbox(
+                    "Select control", labels, key=f"map_control_{doc.id}"
+                )
                 reason = st.text_input(
                     "Mapping reason (required)",
                     key=f"map_reason_{doc.id}",
@@ -341,7 +402,11 @@ def render_details(trusted, project, doc) -> None:
                     else:
                         try:
                             link = map_evidence_to_control(
-                                trusted, project.id, options[choice], doc.id, reason.strip()
+                                trusted,
+                                project.id,
+                                options[choice],
+                                doc.id,
+                                reason.strip(),
                             )
                             st.success(
                                 f"Mapping recorded (review status: {getattr(link, 'review_status', 'recorded')})."
@@ -359,9 +424,12 @@ def render_details(trusted, project, doc) -> None:
             "Audit history is preserved. This action requires confirmation."
         )
         confirm = st.checkbox(
-            "I understand and want to delete this document.", key=f"del_confirm_{doc.id}"
+            "I understand and want to delete this document.",
+            key=f"del_confirm_{doc.id}",
         )
-        if st.button("Delete document", key=f"del_submit_{doc.id}", disabled=not confirm):
+        if st.button(
+            "Delete document", key=f"del_submit_{doc.id}", disabled=not confirm
+        ):
             try:
                 ok, msg = delete_document(trusted, doc.id)
                 if ok:
@@ -397,7 +465,9 @@ def render_evidence_page(trusted, project) -> None:
 
     st.subheader("Upload evidence")
     if trusted.context.has_permission(Permission.UPLOAD_DOCUMENT):
-        allowed = ", ".join(ext.lstrip(".").upper() for ext in settings.allowed_extensions)
+        allowed = ", ".join(
+            ext.lstrip(".").upper() for ext in settings.allowed_extensions
+        )
         try:
             max_mb = settings.max_file_size_bytes / (1024 * 1024)
             size_text = f"{max_mb:.0f} MB"
@@ -421,7 +491,9 @@ def render_evidence_page(trusted, project) -> None:
             if uploaded is None:
                 st.error("Select a file to upload.")
             elif uploaded.size > settings.max_file_size_bytes:
-                st.error("The selected document exceeds the maximum allowed upload size.")
+                st.error(
+                    "The selected document exceeds the maximum allowed upload size."
+                )
             else:
                 try:
                     content = uploaded.getvalue()
@@ -433,8 +505,12 @@ def render_evidence_page(trusted, project) -> None:
                         if status not in {"SUCCESS", "EMPTY", "PARTIAL"}:
                             st.error(GENERIC_UPLOAD_ERROR)
                         else:
-                            st.success(f"Document uploaded and processed (status: {status}).")
-                            st.session_state["evidence_selected_id"] = getattr(doc, "id", None)
+                            st.success(
+                                f"Document uploaded and processed (status: {status})."
+                            )
+                            st.session_state["evidence_selected_id"] = getattr(
+                                doc, "id", None
+                            )
                             st.rerun()
                 except DocumentPostCommitError as exc:
                     st.warning(POST_COMMIT_UPLOAD_WARNING)
@@ -464,7 +540,13 @@ def render_evidence_page(trusted, project) -> None:
             if getattr(d, "extraction_status", None)
         }
     )
-    types = sorted({str(getattr(d, "file_type", "") or "") for d in docs if getattr(d, "file_type", None)})
+    types = sorted(
+        {
+            str(getattr(d, "file_type", "") or "")
+            for d in docs
+            if getattr(d, "file_type", None)
+        }
+    )
     exts = sorted(
         {
             str(getattr(d, "file_extension", "") or "").lstrip(".").upper()
@@ -484,24 +566,32 @@ def render_evidence_page(trusted, project) -> None:
         type_filter = st.selectbox("Type/format", type_options, key="evidence_type")
     with f4:
         sort_by = st.selectbox(
-            "Sort by", ["Upload date", "Filename", "Type", "Status", "Size"], key="evidence_sort"
+            "Sort by",
+            ["Upload date", "Filename", "Type", "Status", "Size"],
+            key="evidence_sort",
         )
 
     c1, c2, _ = st.columns([1, 1, 2])
     with c1:
         sort_desc = st.checkbox("Descending", value=True, key="evidence_sort_desc")
     with c2:
-        page = int(st.number_input("Page", min_value=1, value=1, step=1, key="evidence_page"))
+        page = int(
+            st.number_input("Page", min_value=1, value=1, step=1, key="evidence_page")
+        )
 
     page_docs, total, page, pages = filter_sort_paginate(
         docs, search, status_filter, type_filter, sort_by, sort_desc, page, PAGE_SIZE
     )
-    st.caption(f"Showing {len(page_docs)} of {total} document(s). Page {page} of {pages}.")
+    st.caption(
+        f"Showing {len(page_docs)} of {total} document(s). Page {page} of {pages}."
+    )
 
     st.dataframe(document_table_rows(page_docs), width="stretch", hide_index=True)
 
     options = {
-        f"{getattr(d, 'filename', 'document')} ({str(getattr(d, 'id', ''))[:8]})": getattr(d, "id", None)
+        f"{getattr(d, 'filename', 'document')} ({str(getattr(d, 'id', ''))[:8]})": getattr(
+            d, "id", None
+        )
         for d in page_docs
     }
     labels = ["None"] + list(options.keys())
@@ -527,7 +617,9 @@ def render_evidence_page(trusted, project) -> None:
             st.error(safe_message(exc, "Document details could not be loaded."))
             return
         if doc is None:
-            st.warning("The selected document is not available or access is not permitted.")
+            st.warning(
+                "The selected document is not available or access is not permitted."
+            )
             return
         if str(getattr(doc, "project_id", "")) != str(project.id):
             st.error(GENERIC_ACCESS_ERROR)

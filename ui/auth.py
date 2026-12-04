@@ -1,4 +1,4 @@
-﻿"""Trusted Streamlit integration helpers for TASK 05.6A.
+"""Trusted Streamlit integration helpers for TASK 05.6A.
 
 This module is presentation-layer wiring only:
 - it calls existing backend services/repositories for auth, bootstrap, and metrics
@@ -12,6 +12,7 @@ UI pages must treat this as the single gate for protected access.
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from typing import Any
 
@@ -20,12 +21,16 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from iso_assistant.config import settings
-from iso_assistant.constants import MembershipStatus, Permission
+from iso_assistant.constants import MembershipStatus, Permission, UserRole
 from iso_assistant.db.connection import SessionLocal, init_db
 from iso_assistant.db.models import LocalUser, Project, ProjectMembership
 from iso_assistant.db.repository import ControlRepository, DocumentRepository
 from iso_assistant.db.standards_loader import seed_database_standards
-from iso_assistant.domain_config import UnauthorizedActionError, UserContext
+from iso_assistant.domain_config import (
+    DomainValidationError,
+    UnauthorizedActionError,
+    UserContext,
+)
 from iso_assistant.security.authentication import (
     AuthenticationError,
     AuthenticationService,
@@ -49,15 +54,33 @@ from iso_assistant.security.user_management import (
 from iso_assistant.services.document_service import DocumentService
 from iso_assistant.services.gap_analysis import GapAnalysisService
 from iso_assistant.services.risk_service import RiskService
+from ui.context import (
+    clear_document_context,
+    clear_project_context,
+    transition_project,
+)
+from ui.navigation import (
+    MAIN_PAGE_TARGETS,
+    NavigationTargetError,
+    resolve_renderer,
+)
+from ui.runtime import ErrorSeverity, execute_page
 
 SESSION_TOKEN_KEY = "auth_session_token"
 SELECTED_PROJECT_ID_KEY = "selected_project_id"
 
-GENERIC_AUTH_ERROR = "Authentication failed. Please check your credentials and try again."
+logger = logging.getLogger(__name__)
+
+GENERIC_AUTH_ERROR = (
+    "Authentication failed. Please check your credentials and try again."
+)
 GENERIC_SESSION_EXPIRED = "Your session is no longer valid. Please sign in again."
 GENERIC_ACCESS_ERROR = "You do not have access to the requested project or action."
 GENERIC_UNAVAILABLE = "This information is not available right now."
-GENERIC_BOOTSTRAP_ERROR = "Initial setup could not be completed. Please review the input and try again."
+GENERIC_BOOTSTRAP_ERROR = (
+    "Initial setup could not be completed. Please review the input and try again."
+)
+GENERIC_CREATE_PROJECT_ERROR = "The project could not be created. Please try again."
 
 
 @dataclass(frozen=True)
@@ -101,7 +124,9 @@ def _safe_user_message(exc: Exception, fallback: str) -> str:
         return GENERIC_AUTH_ERROR
     if isinstance(exc, (UnauthorizedActionError, UserManagementAuthorizationError)):
         return GENERIC_ACCESS_ERROR
-    if isinstance(exc, (UserManagementInputError, BootstrapInputError, PasswordPolicyError)):
+    if isinstance(
+        exc, (UserManagementInputError, BootstrapInputError, PasswordPolicyError)
+    ):
         msg = str(exc).strip()
         return msg if msg else fallback
     if isinstance(exc, (UserManagementConflictError, BootstrapConflictError)):
@@ -110,6 +135,13 @@ def _safe_user_message(exc: Exception, fallback: str) -> str:
     if isinstance(exc, (UserManagementNotFoundError,)):
         return "The requested account or project could not be found."
     return fallback
+
+
+def _report_render_error(name: str, severity: ErrorSeverity, message: str) -> None:
+    """User-facing sink for the page/component error boundary (A1/A2)."""
+
+    logger.error("UI render failure in %s (severity=%s)", name, severity.value)
+    st.error(message)
 
 
 def _ensure_app_initialized() -> tuple[bool, str | None]:
@@ -197,7 +229,17 @@ def resolve_trusted_session() -> TrustedSession | None:
             display_name=display_name,
             must_change_password=must_change,
         )
-    except (InvalidSessionError, AuthenticationError, UserManagementError, UnauthorizedActionError, SQLAlchemyError):
+    except SQLAlchemyError:
+        # Database infrastructure failure is not a logout: log it and let it
+        # propagate to the CRITICAL runtime boundary. Never expose details.
+        logger.exception("Database failure while resolving session")
+        raise
+    except (
+        InvalidSessionError,
+        AuthenticationError,
+        UserManagementError,
+        UnauthorizedActionError,
+    ):
         clear_auth_state()
         return None
     finally:
@@ -219,7 +261,9 @@ def authenticate_user(username: str, password: str) -> tuple[bool, str | None]:
         return False, _safe_user_message(exc, GENERIC_AUTH_ERROR)
 
 
-def change_own_password(current_password: str, new_password: str, confirm_password: str) -> tuple[bool, str | None]:
+def change_own_password(
+    current_password: str, new_password: str, confirm_password: str
+) -> tuple[bool, str | None]:
     trusted = resolve_trusted_session()
     if trusted is None:
         return False, GENERIC_SESSION_EXPIRED
@@ -253,7 +297,10 @@ def has_active_admin() -> bool:
 
         return (
             db.query(LocalUser)
-            .filter(LocalUser.is_active.is_(True), LocalUser.global_role == UserRole.ADMINISTRATOR.value)
+            .filter(
+                LocalUser.is_active.is_(True),
+                LocalUser.global_role == UserRole.ADMINISTRATOR.value,
+            )
             .first()
             is not None
         )
@@ -263,7 +310,9 @@ def has_active_admin() -> bool:
         db.close()
 
 
-def bootstrap_first_admin(username: str, password: str, confirm_password: str) -> tuple[bool, str | None]:
+def bootstrap_first_admin(
+    username: str, password: str, confirm_password: str
+) -> tuple[bool, str | None]:
     try:
         validate_password_confirmation(password, confirm_password)
         db = _open_db()
@@ -307,16 +356,33 @@ def list_accessible_projects(context: UserContext) -> list[AccessibleProject]:
         db.close()
 
 
+def _clear_document_context() -> None:
+    """Drop document-scoped UI context that belongs to the previous document.
+
+    Delegates to :mod:`ui.context`, which owns the key inventory. Authentication
+    and unrelated preferences are preserved.
+    """
+
+    clear_document_context(st.session_state)
+
+
 def get_valid_selected_project(trusted: TrustedSession) -> AccessibleProject | None:
     projects = list_accessible_projects(trusted.context)
     if not projects:
         st.session_state[SELECTED_PROJECT_ID_KEY] = None
+        # No accessible projects: drop all project- and document-scoped context
+        # while preserving global/authentication state.
+        clear_project_context(st.session_state)
         return None
-    selected = st.session_state.get(SELECTED_PROJECT_ID_KEY)
+    previous = st.session_state.get(SELECTED_PROJECT_ID_KEY)
+    selected = previous
     allowed_ids = {p.id for p in projects}
     if selected not in allowed_ids:
         selected = projects[0].id
-        st.session_state[SELECTED_PROJECT_ID_KEY] = selected
+    # Project changed (or was invalid): drop the previous project's document
+    # context so a stale document is never reused with the new project.
+    transition_project(st.session_state, previous, selected)
+    st.session_state[SELECTED_PROJECT_ID_KEY] = selected
     for p in projects:
         if p.id == selected:
             return p
@@ -324,7 +390,9 @@ def get_valid_selected_project(trusted: TrustedSession) -> AccessibleProject | N
     return projects[0]
 
 
-def require_trusted_session(*, allow_password_change: bool = False) -> TrustedSession | None:
+def require_trusted_session(
+    *, allow_password_change: bool = False
+) -> TrustedSession | None:
     """Gate for protected pages. Reruns to login/required flow when needed."""
     ok, init_error = _ensure_app_initialized()
     if not ok:
@@ -349,7 +417,9 @@ def render_login_screen() -> None:
     st.caption("Sign in with your local account.")
 
     if not has_active_admin():
-        st.info("No active administrator account was found. Complete initial administrator setup.")
+        st.info(
+            "No active administrator account was found. Complete initial administrator setup."
+        )
         with st.form("bootstrap_admin_form", clear_on_submit=False):
             username = st.text_input("Administrator username")
             password = st.text_input("Password", type="password")
@@ -387,7 +457,9 @@ def render_password_change_screen(trusted: TrustedSession, *, mandatory: bool) -
         confirm_password = st.text_input("Confirm new password", type="password")
         submitted = st.form_submit_button("Update password", type="primary")
     if submitted:
-        success, error = change_own_password(current_password, new_password, confirm_password)
+        success, error = change_own_password(
+            current_password, new_password, confirm_password
+        )
         if success:
             st.success("Password updated. Please continue.")
             st.rerun()
@@ -401,19 +473,76 @@ def render_project_selector(trusted: TrustedSession) -> AccessibleProject | None
     projects = list_accessible_projects(trusted.context)
     if not projects:
         st.session_state[SELECTED_PROJECT_ID_KEY] = None
+        clear_project_context(st.session_state)
         st.warning("No accessible projects are assigned to your account.")
         return None
     options = {f"{p.name} ({p.organization_name})": p.id for p in projects}
     labels = list(options.keys())
     current = get_valid_selected_project(trusted)
     current_id = current.id if current else projects[0].id
-    current_label = next((l for l, pid in options.items() if pid == current_id), labels[0])
-    selected_label = st.selectbox("Active project", labels, index=labels.index(current_label), key="__project_selector")
-    st.session_state[SELECTED_PROJECT_ID_KEY] = options[selected_label]
+    current_label = next(
+        (l for l, pid in options.items() if pid == current_id), labels[0]
+    )
+    selected_label = st.selectbox(
+        "Active project",
+        labels,
+        index=labels.index(current_label),
+        key="__project_selector",
+    )
+    previous = st.session_state.get(SELECTED_PROJECT_ID_KEY)
+    new_id = options[selected_label]
+    st.session_state[SELECTED_PROJECT_ID_KEY] = new_id
+    transition_project(st.session_state, previous, new_id)
     return get_valid_selected_project(trusted)
 
 
-def _count_documents(db: Session, project_id: str, context: UserContext) -> tuple[int | str, str | None]:
+def render_create_project_form(trusted: TrustedSession) -> None:
+    """Inline create-project form (TASK 7.7.2).
+
+    Uses the existing :class:`ProjectService`; the UI owns the transaction
+    (commit/rollback) and never writes to the ORM directly.
+    """
+
+    from iso_assistant.services.project_service import ProjectService
+
+    st.subheader("Create project")
+    with st.form("create_project_form"):
+        name = st.text_input("Project name")
+        organization_name = st.text_input("Organization name")
+        scope_description = st.text_area("Scope description")
+        submitted = st.form_submit_button("Create project", type="primary")
+    if not submitted:
+        return
+    db = _open_db()
+    try:
+        view = ProjectService.create_project(
+            db,
+            trusted.context,
+            name=name,
+            organization_name=organization_name,
+            scope_description=scope_description,
+        )
+        db.commit()
+    except DomainValidationError as exc:
+        db.rollback()
+        st.error(str(exc))
+        return
+    except Exception:  # noqa: BLE001 - never leak internals
+        db.rollback()
+        st.error(GENERIC_CREATE_PROJECT_ERROR)
+        return
+    finally:
+        db.close()
+    st.session_state[SELECTED_PROJECT_ID_KEY] = view.id
+    _clear_document_context()
+    st.session_state.pop("show_create_project", None)
+    st.success(f"Project '{view.name}' created.")
+    st.rerun()
+
+
+def _count_documents(
+    db: Session, project_id: str, context: UserContext
+) -> tuple[int | str, str | None]:
     try:
         docs = DocumentService.list_documents(db, project_id, user_context=context)
         return len(docs), None
@@ -427,10 +556,16 @@ def _count_documents(db: Session, project_id: str, context: UserContext) -> tupl
             return "Not available", "Unavailable"
 
 
-def load_project_dashboard(trusted: TrustedSession, project: AccessibleProject) -> dict[str, Any]:
+def load_project_dashboard(
+    trusted: TrustedSession, project: AccessibleProject
+) -> dict[str, Any]:
     data: dict[str, Any] = {
         "project": project,
-        "iso_total_controls": len(__import__("iso_assistant.db.standards_loader", fromlist=["ISO_27001_2022_DATA"]).ISO_27001_2022_DATA),
+        "iso_total_controls": len(
+            __import__(
+                "iso_assistant.db.standards_loader", fromlist=["ISO_27001_2022_DATA"]
+            ).ISO_27001_2022_DATA
+        ),
         "documents": "Not available",
         "gap": None,
         "risk": None,
@@ -444,11 +579,15 @@ def load_project_dashboard(trusted: TrustedSession, project: AccessibleProject) 
         if doc_err:
             data["errors"].append("Document metrics unavailable.")
         try:
-            data["gap"] = GapAnalysisService.get_compliance_metrics(db, project.id, user_context=trusted.context)
+            data["gap"] = GapAnalysisService.get_compliance_metrics(
+                db, project.id, user_context=trusted.context
+            )
         except Exception:  # noqa: BLE001 - dashboard must not expose service internals
             data["errors"].append("Gap analysis metrics unavailable.")
         try:
-            data["risk"] = RiskService.get_risk_metrics(db, project.id, user_context=trusted.context)
+            data["risk"] = RiskService.get_risk_metrics(
+                db, project.id, user_context=trusted.context
+            )
         except Exception:  # noqa: BLE001 - dashboard must not expose service internals
             data["errors"].append("Risk metrics unavailable.")
         try:
@@ -474,15 +613,26 @@ def render_sidebar(trusted: TrustedSession, project: AccessibleProject | None) -
         if trusted.context.has_permission(Permission.VIEW_PROJECT):
             pages.extend(
                 [
+                    "Compliance Workspace",
                     "Evidence",
-                    "ISO Controls (Placeholder)",
-                    "Gap Analysis (Placeholder)",
-                    "Risk Register (Placeholder)",
-                    "Reports (Placeholder)",
+                    "Document Workspace",
+                    "Control Monitoring",
+                    "Asset Inventory",
+                    "Automation Center",
+                    "ISO Controls",
+                    "Gap Analysis",
+                    "Risk Register",
+                    "Reports",
                 ]
             )
         pages.append("Settings")
-        selection = st.radio("Navigation", pages, index=0)
+        if trusted.context.role == UserRole.ADMINISTRATOR:
+            pages.insert(len(pages) - 1, "Backup & Restore")
+            pages.insert(len(pages) - 1, "Data Integrity")
+        requested_nav = st.session_state.pop("nav_requested", None)
+        if requested_nav:
+            st.session_state["nav_selection"] = requested_nav
+        selection = st.radio("Navigation", pages, index=0, key="nav_selection")
         st.divider()
         if st.button("Change password", use_container_width=True):
             st.session_state["show_password_change"] = True
@@ -493,7 +643,12 @@ def render_sidebar(trusted: TrustedSession, project: AccessibleProject | None) -
     return selection
 
 
-def render_placeholder(title: str, description: str, trusted: TrustedSession, project: AccessibleProject | None) -> None:
+def render_placeholder(
+    title: str,
+    description: str,
+    trusted: TrustedSession,
+    project: AccessibleProject | None,
+) -> None:
     st.header(title)
     st.info("Not implemented yet.")
     st.write(description)
@@ -515,12 +670,18 @@ def render_settings(trusted: TrustedSession, project: AccessibleProject | None) 
     st.subheader("Application")
     # Avoid exposing sensitive runtime details (DB URI, secrets, tokens, provider internals).
     st.write(f"Application: {settings.app_name}")
-    st.write("AI/provider and advanced configuration are managed by administrators outside this screen.")
+    st.write(
+        "AI/provider and advanced configuration are managed by administrators outside this screen."
+    )
     st.subheader("Modules")
-    st.caption("ISO Controls, Gap Analysis, Risk Register, and Reports remain placeholders in this release. Evidence management is available with backend-enforced RBAC and project isolation.")
+    st.caption(
+        "ISO Controls, Gap Analysis, Risk Register, and Reports remain placeholders in this release. Evidence management is available with backend-enforced RBAC and project isolation."
+    )
 
 
-def render_dashboard(trusted: TrustedSession, project: AccessibleProject | None) -> None:
+def render_dashboard(
+    trusted: TrustedSession, project: AccessibleProject | None
+) -> None:
     st.header("Project dashboard")
     if project is None:
         st.warning("No accessible projects are assigned to your account.")
@@ -551,27 +712,54 @@ def render_dashboard(trusted: TrustedSession, project: AccessibleProject | None)
     risk = data.get("risk") or {}
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("ISO controls (baseline)", data.get("iso_total_controls", "Not available"))
+    c1.metric(
+        "ISO controls (baseline)", data.get("iso_total_controls", "Not available")
+    )
     c2.metric("Documents", data.get("documents", "Not available"))
     c3.metric("Assessed controls", gap.get("assessed_controls_count", "Not available"))
-    c4.metric("Pending review (AI draft)", gap.get("pending_review_count", "Not available"))
+    c4.metric(
+        "Pending review (AI draft)", gap.get("pending_review_count", "Not available")
+    )
 
     c5, c6, c7, c8 = st.columns(4)
-    c5.metric("Applicable controls", gap.get("total_applicable_controls", "Not available"))
-    c6.metric("Approved assessments", gap.get("approved_applicable_controls_count", gap.get("approved_assessments_count", "Not available")))
+    c5.metric(
+        "Applicable controls", gap.get("total_applicable_controls", "Not available")
+    )
+    c6.metric(
+        "Approved assessments",
+        gap.get(
+            "approved_applicable_controls_count",
+            gap.get("approved_assessments_count", "Not available"),
+        ),
+    )
     c7.metric("Open risks", risk.get("open_risks", "Not available"))
-    c8.metric("Overdue treatments", risk.get("overdue_treatment_plans", "Not available"))
+    c8.metric(
+        "Overdue treatments", risk.get("overdue_treatment_plans", "Not available")
+    )
 
     st.subheader("Compliance and risk summary")
     left, right = st.columns(2)
     with left:
         st.markdown("**Gap analysis (project-scoped)**")
         if gap:
-            st.write(f"Assessment coverage: {gap.get('assessment_coverage_pct', 'Not available')}%")
-            st.write(f"Evidence-mapped controls: {gap.get('controls_with_accepted_evidence', gap.get('controls_with_evidence_count', 'Not available'))}")
-            st.write(f"Compliance rate (approved): {gap.get('compliance_rate_pct', 'Not available')}%")
+            st.write(
+                f"Assessment coverage: {gap.get('assessment_coverage_pct', 'Not available')}%"
+            )
+            st.write(
+                f"Evidence-mapped controls: {gap.get('controls_with_accepted_evidence', gap.get('controls_with_evidence_count', 'Not available'))}"
+            )
+            st.write(
+                f"Compliance rate (approved): {gap.get('compliance_rate_pct', 'Not available')}%"
+            )
             dist = gap.get("status_distribution") or {}
-            st.caption("Status distribution: " + (", ".join(f"{k}: {v}" for k, v in sorted(dist.items())) if dist else "Not available"))
+            st.caption(
+                "Status distribution: "
+                + (
+                    ", ".join(f"{k}: {v}" for k, v in sorted(dist.items()))
+                    if dist
+                    else "Not available"
+                )
+            )
         else:
             st.caption("Not available.")
     with right:
@@ -587,7 +775,9 @@ def render_dashboard(trusted: TrustedSession, project: AccessibleProject | None)
     st.subheader("Other status")
     st.write("Evidence verification breakdown: Not available")
     st.write("Recent audit events: Not available")
-    st.caption("Metrics are project-scoped and sourced from authorized backend services where available. AI drafts are not counted as approved.")
+    st.caption(
+        "Metrics are project-scoped and sourced from authorized backend services where available. AI drafts are not counted as approved."
+    )
 
 
 def run_app() -> None:
@@ -604,10 +794,14 @@ def run_app() -> None:
 
     if trusted.must_change_password or st.session_state.get("show_password_change"):
         render_password_change_screen(trusted, mandatory=trusted.must_change_password)
-        if not trusted.must_change_password and st.session_state.get("show_password_change"):
+        if not trusted.must_change_password and st.session_state.get(
+            "show_password_change"
+        ):
             # allow cancel by clearing flag when user navigates away via rerun button logic above
             pass
-        if st.session_state.get("show_password_change") and st.button("Cancel password change"):
+        if st.session_state.get("show_password_change") and st.button(
+            "Cancel password change"
+        ):
             st.session_state["show_password_change"] = False
             st.rerun()
         return
@@ -628,6 +822,16 @@ def run_app() -> None:
         st.write("")
         if st.button("Refresh access"):
             st.rerun()
+        if trusted.context.has_permission(Permission.ADMIN_CONFIG) and st.button(
+            "Create project"
+        ):
+            st.session_state["show_create_project"] = True
+            st.rerun()
+
+    if st.session_state.get("show_create_project") and trusted.context.has_permission(
+        Permission.ADMIN_CONFIG
+    ):
+        render_create_project_form(trusted)
 
     selection = render_sidebar(trusted, project)
 
@@ -642,21 +846,15 @@ def run_app() -> None:
         return
     project = get_valid_selected_project(trusted)
 
-    if selection == "Dashboard":
-        render_dashboard(trusted, project)
-    elif selection == "Evidence":
-        from ui.evidence import render_evidence_page
-
-        render_evidence_page(trusted, project)
-    elif selection == "ISO Controls (Placeholder)":
-        render_placeholder("ISO 27001 controls", "Control catalog browsing and mapping will be available in a future phase.", trusted, project)
-    elif selection == "Gap Analysis (Placeholder)":
-        render_placeholder("Gap analysis", "AI-assisted and human-approved gap analysis workflows will be available in a future phase.", trusted, project)
-    elif selection == "Risk Register (Placeholder)":
-        render_placeholder("Risk register", "Risk creation, treatment, and review workflows will be available in a future phase.", trusted, project)
-    elif selection == "Reports (Placeholder)":
-        render_placeholder("Reports", "Audit-ready report generation and exports will be available in a future phase.", trusted, project)
-    elif selection == "Settings":
-        render_settings(trusted, project)
+    try:
+        renderer = resolve_renderer(selection, MAIN_PAGE_TARGETS)
+    except NavigationTargetError:
+        logger.warning("Navigation target unavailable: %s", selection)
+        st.error(GENERIC_UNAVAILABLE)
     else:
-        render_dashboard(trusted, project)
+        execute_page(
+            selection,
+            lambda: renderer(trusted, project),
+            report=_report_render_error,
+            stop=st.stop,
+        )

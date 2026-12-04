@@ -1,0 +1,36 @@
+{
+  "dataset_id": "iso_policy_sample",
+  "dataset_version": "1.0.0",
+  "filename": "information_security_policy.txt",
+  "source_text": "Information Security Policy\n\n1. The organization shall establish and maintain an information security policy.\n\n2. Security reviews are conducted annually to assess control effectiveness.\n\n3. The information security manager is accountable for policy enforcement.\n\n4. Unpatched systems increase the risk of data breaches.",
+  "expected_findings": [
+    {
+      "finding_type": "POLICY_STATEMENT",
+      "statement": "The organization shall establish and maintain an information security policy.",
+      "source_quote": "The organization shall establish and maintain an information security policy.",
+      "start_offset": 32,
+      "end_offset": 109
+    },
+    {
+      "finding_type": "PROCESS_DESCRIPTION",
+      "statement": "Security reviews are conducted annually to assess control effectiveness.",
+      "source_quote": "Security reviews are conducted annually to assess control effectiveness.",
+      "start_offset": 114,
+      "end_offset": 186
+    },
+    {
+      "finding_type": "RESPONSIBILITY",
+      "statement": "The information security manager is accountable for policy enforcement.",
+      "source_quote": "The information security manager is accountable for policy enforcement.",
+      "start_offset": 191,
+      "end_offset": 262
+    },
+    {
+      "finding_type": "RISK_STATEMENT",
+      "statement": "Unpatched systems increase the risk of data breaches.",
+      "source_quote": "Unpatched systems increase the risk of data breaches.",
+      "start_offset": 267,
+      "end_offset": 320
+    }
+  ]
+}

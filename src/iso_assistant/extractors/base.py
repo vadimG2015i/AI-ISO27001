@@ -10,6 +10,31 @@ class DocumentExtractionError(ValueError):
 
 
 @dataclass
+class TextSegment:
+    """Provenance of one contiguous piece of extracted text (TASK 6.2.4).
+
+    A segment records where a fragment of ``raw_text`` came from in the original
+    document. Only coordinates the extractor can determine reliably are set;
+    everything else stays ``None`` (never fabricated).
+
+    ``raw_start``/``raw_end`` are offsets into the extractor's ``raw_text``.
+    """
+
+    segment_index: int
+    element_type: str  # PAGE, PARAGRAPH, HEADING, TABLE, TABLE_CELL, WORKSHEET, CELL
+    raw_start: int
+    raw_end: int
+    text: str = ""
+    page_number: int | None = None
+    paragraph_index: int | None = None
+    sheet_name: str | None = None
+    cell_address: str | None = None
+    table_index: int | None = None
+    row_index: int | None = None
+    column_index: int | None = None
+
+
+@dataclass
 class ExtractedDocument:
     """Standardized representation of parsed compliance documents across all file types."""
 
@@ -23,6 +48,7 @@ class ExtractedDocument:
     warnings: list[str] = field(default_factory=list)
     extraction_status: str = "SUCCESS"  # "SUCCESS", "EMPTY", "PARTIAL", "FAILED"
     error_message: str | None = None
+    segments: list[TextSegment] = field(default_factory=list)
 
     @property
     def extracted_text(self) -> str:

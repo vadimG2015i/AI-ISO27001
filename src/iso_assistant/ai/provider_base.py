@@ -4,13 +4,15 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Generic, TypeVar
 
 from pydantic import BaseModel
 
+T = TypeVar("T", bound=BaseModel)
+
 
 @dataclass(frozen=True)
-class AIGenerationResult[T: BaseModel]:
+class AIGenerationResult(Generic[T]):
     """Validated AI output with safe execution provenance."""
 
     output: T
@@ -32,7 +34,7 @@ class AbstractLLMProvider(ABC):
         """Checks if provider prerequisites (e.g. API keys or local server connectivity) are met."""
 
     @abstractmethod
-    def generate_structured[T: BaseModel](
+    def generate_structured(
         self,
         prompt: str,
         system_instruction: str,
@@ -41,7 +43,7 @@ class AbstractLLMProvider(ABC):
     ) -> T:
         """Executes prompt and parses LLM completion into a validated Pydantic model."""
 
-    def generate_structured_result[T: BaseModel](
+    def generate_structured_result(
         self,
         prompt: str,
         system_instruction: str,

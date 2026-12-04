@@ -8,10 +8,24 @@ from pydantic import BaseModel, Field
 class ImplementationStatus(str, Enum):
     """Maturity status of an applicable ISO 27001 control."""
 
-    IMPLEMENTED = "Implemented"
-    IN_PROGRESS = "In Progress"
+    NOT_STARTED = "Not Started"
     PLANNED = "Planned"
+    IN_PROGRESS = "In Progress"
+    IMPLEMENTED = "Implemented"
+    PARTIALLY_IMPLEMENTED = "Partially Implemented"
+    BLOCKED = "Blocked"
+    REQUIRES_REVIEW = "Requires Review"
     NOT_IMPLEMENTED = "Not Implemented"
+
+
+class EffectivenessResult(str, Enum):
+    """Outcome of a control effectiveness review."""
+
+    NOT_REVIEWED = "Not Reviewed"
+    EFFECTIVE = "Effective"
+    PARTIALLY_EFFECTIVE = "Partially Effective"
+    INEFFECTIVE = "Ineffective"
+    INSUFFICIENT_EVIDENCE = "Insufficient Evidence"
 
 
 class JustificationCategory(str, Enum):

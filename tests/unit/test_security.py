@@ -2,10 +2,11 @@
 
 from sqlalchemy.orm import Session
 
-from iso_assistant.constants import AuditAction
+from iso_assistant.constants import AuditAction, UserRole
 from iso_assistant.db.models import Project
 from iso_assistant.security.audit_logger import AuditLogger
 from iso_assistant.security.file_validator import FileValidator
+from tests.conftest import make_user_context
 
 
 def test_sanitize_filename_prevents_traversal():
@@ -60,6 +61,10 @@ def test_audit_logger_records_change_history(in_memory_db: Session, sample_proje
         db=in_memory_db,
         entity_type="GapAssessment",
         entity_id="test-assessment-uuid",
+        project_id=sample_project.id,
+        user_context=make_user_context(
+            in_memory_db, "lead_auditor", UserRole.AUDITOR, sample_project.id
+        ),
     )
     assert len(history) == 1
     assert history[0].action == AuditAction.ASSESSMENT_HUMAN_APPROVED.value

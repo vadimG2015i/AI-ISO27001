@@ -6,8 +6,13 @@ from iso_assistant.constants import Permission
 from iso_assistant.db.models import (
     AuditLog,
     Document,
+    DocumentClassification,
+    DocumentPassage,
+    DocumentSection,
     GapAssessment,
     ISOControl,
+    PassageEvidence,
+    PassageEvidenceControlLink,
     Project,
     RiskItem,
 )
@@ -152,6 +157,323 @@ class DocumentRepository:
             db.flush()
             return True
         return False
+
+
+class DocumentIntelligenceRepository:
+    """Data access for document classification, sections and passages (7.1.2)."""
+
+    @staticmethod
+    def get_classification(
+        db: Session, document_id: str
+    ) -> DocumentClassification | None:
+        return (
+            db.query(DocumentClassification)
+            .filter(DocumentClassification.document_id == document_id)
+            .first()
+        )
+
+    @staticmethod
+    def upsert_classification(
+        db: Session, classification: DocumentClassification
+    ) -> DocumentClassification:
+        """Insert or update the single classification row for a document.
+
+        Flushes but does not commit; the caller owns the transaction.
+        """
+
+        existing = DocumentIntelligenceRepository.get_classification(
+            db, classification.document_id
+        )
+        if existing is None:
+            db.add(classification)
+            db.flush()
+            db.refresh(classification)
+            return classification
+
+        existing.project_id = classification.project_id
+        existing.category = classification.category
+        existing.secondary_categories = classification.secondary_categories
+        existing.confidence = classification.confidence
+        existing.method = classification.method
+        existing.explanation = classification.explanation
+        existing.status = classification.status
+        existing.review_status = classification.review_status
+        existing.provider = classification.provider
+        existing.model = classification.model
+        existing.classifier_version = classification.classifier_version
+        existing.reviewed_by = classification.reviewed_by
+        existing.reviewed_at = classification.reviewed_at
+        db.flush()
+        db.refresh(existing)
+        return existing
+
+    @staticmethod
+    def list_sections(db: Session, document_id: str) -> list[DocumentSection]:
+        return (
+            db.query(DocumentSection)
+            .filter(DocumentSection.document_id == document_id)
+            .order_by(DocumentSection.order_index)
+            .all()
+        )
+
+    @staticmethod
+    def get_classifications_for_documents(
+        db: Session, document_ids: list[str]
+    ) -> dict[str, DocumentClassification]:
+        if not document_ids:
+            return {}
+        rows = (
+            db.query(DocumentClassification)
+            .filter(DocumentClassification.document_id.in_(document_ids))
+            .all()
+        )
+        return {row.document_id: row for row in rows}
+
+    @staticmethod
+    def replace_structure(
+        db: Session,
+        document_id: str,
+        sections: list[DocumentSection],
+        passages: list[DocumentPassage],
+    ) -> None:
+        """Replace all derived sections/passages for a document atomically.
+
+        Existing evidence/findings reference document offsets, not passage ids,
+        so rebuilding derived structure does not invalidate them.
+        """
+
+        db.query(DocumentPassage).filter(
+            DocumentPassage.document_id == document_id
+        ).delete(synchronize_session=False)
+        db.query(DocumentSection).filter(
+            DocumentSection.document_id == document_id
+        ).delete(synchronize_session=False)
+        if sections:
+            db.add_all(sections)
+        if passages:
+            db.add_all(passages)
+        db.flush()
+
+    @staticmethod
+    def list_passages(
+        db: Session,
+        project_id: str,
+        *,
+        document_id: str | None = None,
+        section_key: str | None = None,
+        category: str | None = None,
+        limit: int | None = None,
+    ) -> list[DocumentPassage]:
+        query = db.query(DocumentPassage).filter(
+            DocumentPassage.project_id == project_id
+        )
+        if document_id is not None:
+            query = query.filter(DocumentPassage.document_id == document_id)
+        if section_key is not None:
+            query = query.filter(DocumentPassage.section_key == section_key)
+        if category is not None:
+            query = query.join(
+                DocumentClassification,
+                DocumentClassification.document_id == DocumentPassage.document_id,
+            ).filter(DocumentClassification.category == category)
+        query = query.order_by(
+            DocumentPassage.document_id, DocumentPassage.order_index
+        )
+        if limit is not None:
+            query = query.limit(limit)
+        return query.all()
+
+
+class PassageEvidenceRepository:
+    """Data access for passage-backed evidence and control links (7.2.1)."""
+
+    @staticmethod
+    def get_passage(
+        db: Session, project_id: str, passage_id: str
+    ) -> DocumentPassage | None:
+        return (
+            db.query(DocumentPassage)
+            .filter(
+                DocumentPassage.id == passage_id,
+                DocumentPassage.project_id == project_id,
+            )
+            .first()
+        )
+
+    @staticmethod
+    def get_passage_by_key(
+        db: Session, document_id: str, passage_key: str
+    ) -> DocumentPassage | None:
+        return (
+            db.query(DocumentPassage)
+            .filter(
+                DocumentPassage.document_id == document_id,
+                DocumentPassage.passage_key == passage_key,
+            )
+            .first()
+        )
+
+    @staticmethod
+    def get_passage_by_key_scoped(
+        db: Session, project_id: str, document_id: str, passage_key: str
+    ) -> DocumentPassage | None:
+        return (
+            db.query(DocumentPassage)
+            .filter(
+                DocumentPassage.project_id == project_id,
+                DocumentPassage.document_id == document_id,
+                DocumentPassage.passage_key == passage_key,
+            )
+            .first()
+        )
+
+    @staticmethod
+    def find_existing(
+        db: Session,
+        project_id: str,
+        passage_key: str,
+        content_hash: str,
+        origin: str,
+    ) -> PassageEvidence | None:
+        return (
+            db.query(PassageEvidence)
+            .filter(
+                PassageEvidence.project_id == project_id,
+                PassageEvidence.passage_key == passage_key,
+                PassageEvidence.content_hash == content_hash,
+                PassageEvidence.origin == origin,
+            )
+            .first()
+        )
+
+    @staticmethod
+    def get(db: Session, evidence_id: str) -> PassageEvidence | None:
+        return db.get(PassageEvidence, evidence_id)
+
+    @staticmethod
+    def list_for_document(
+        db: Session,
+        project_id: str,
+        document_id: str,
+        *,
+        include_reviewed: bool = True,
+        limit: int | None = None,
+    ) -> list[PassageEvidence]:
+        query = db.query(PassageEvidence).filter(
+            PassageEvidence.project_id == project_id,
+            PassageEvidence.document_id == document_id,
+        )
+        if not include_reviewed:
+            query = query.filter(PassageEvidence.status == "PROPOSED")
+        query = query.order_by(PassageEvidence.created_at.asc())
+        if limit is not None:
+            query = query.limit(limit)
+        return query.all()
+
+    @staticmethod
+    def list_for_documents(
+        db: Session,
+        project_id: str,
+        document_ids: list[str],
+    ) -> list[PassageEvidence]:
+        if not document_ids:
+            return []
+        return (
+            db.query(PassageEvidence)
+            .filter(
+                PassageEvidence.project_id == project_id,
+                PassageEvidence.document_id.in_(document_ids),
+            )
+            .order_by(PassageEvidence.created_at.asc())
+            .all()
+        )
+
+    @staticmethod
+    def list_for_control(
+        db: Session,
+        project_id: str,
+        control_id: str,
+        *,
+        include_rejected: bool = False,
+        limit: int | None = None,
+    ) -> list[tuple[PassageEvidence, PassageEvidenceControlLink]]:
+        query = (
+            db.query(PassageEvidence, PassageEvidenceControlLink)
+            .join(
+                PassageEvidenceControlLink,
+                PassageEvidenceControlLink.passage_evidence_id == PassageEvidence.id,
+            )
+            .filter(
+                PassageEvidence.project_id == project_id,
+                PassageEvidenceControlLink.control_id == control_id,
+            )
+        )
+        if not include_rejected:
+            query = query.filter(
+                PassageEvidenceControlLink.review_status != "REJECTED"
+            )
+        query = query.order_by(PassageEvidence.created_at.asc())
+        if limit is not None:
+            query = query.limit(limit)
+        return query.all()
+
+    @staticmethod
+    def list_links(
+        db: Session, passage_evidence_id: str
+    ) -> list[PassageEvidenceControlLink]:
+        return (
+            db.query(PassageEvidenceControlLink)
+            .filter(
+                PassageEvidenceControlLink.passage_evidence_id
+                == passage_evidence_id
+            )
+            .order_by(PassageEvidenceControlLink.created_at.asc())
+            .all()
+        )
+
+    @staticmethod
+    def list_links_for_evidence(
+        db: Session, passage_evidence_ids: list[str]
+    ) -> list[PassageEvidenceControlLink]:
+        if not passage_evidence_ids:
+            return []
+        return (
+            db.query(PassageEvidenceControlLink)
+            .filter(
+                PassageEvidenceControlLink.passage_evidence_id.in_(
+                    passage_evidence_ids
+                )
+            )
+            .order_by(PassageEvidenceControlLink.created_at.asc())
+            .all()
+        )
+
+    @staticmethod
+    def get_link(
+        db: Session, project_id: str, link_id: str
+    ) -> PassageEvidenceControlLink | None:
+        return (
+            db.query(PassageEvidenceControlLink)
+            .filter(
+                PassageEvidenceControlLink.id == link_id,
+                PassageEvidenceControlLink.project_id == project_id,
+            )
+            .first()
+        )
+
+    @staticmethod
+    def find_link(
+        db: Session, passage_evidence_id: str, control_id: str
+    ) -> PassageEvidenceControlLink | None:
+        return (
+            db.query(PassageEvidenceControlLink)
+            .filter(
+                PassageEvidenceControlLink.passage_evidence_id
+                == passage_evidence_id,
+                PassageEvidenceControlLink.control_id == control_id,
+            )
+            .first()
+        )
 
 
 class ControlRepository:

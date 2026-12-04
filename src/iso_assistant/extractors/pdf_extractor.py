@@ -12,10 +12,39 @@ from iso_assistant.extractors.base import (
     AbstractBaseExtractor,
     DocumentExtractionError,
     ExtractedDocument,
+    TextSegment,
 )
 from iso_assistant.utils.logger import get_logger
 
 logger = get_logger(__name__)
+
+
+def _build_page_segments(page_texts: list[tuple[int, str]]) -> tuple[str, list[TextSegment]]:
+    """Join page texts into raw_text and build PAGE provenance segments."""
+
+    blocks = [f"--- Page {page_idx} ---\n{text}" for page_idx, text in page_texts]
+    joined = "\n\n".join(blocks)
+    leading = len(joined) - len(joined.lstrip())
+    full_text = joined.strip()
+
+    segments: list[TextSegment] = []
+    offset = -leading  # account for stripped leading characters
+    for page_idx, text in page_texts:
+        marker = f"--- Page {page_idx} ---\n"
+        block_start = offset
+        text_start = block_start + len(marker)
+        segments.append(
+            TextSegment(
+                segment_index=len(segments),
+                element_type="PAGE",
+                raw_start=text_start,
+                raw_end=text_start + len(text),
+                text=text,
+                page_number=page_idx,
+            )
+        )
+        offset = block_start + len(marker) + len(text) + 2  # +2 for "\n\n"
+    return full_text, segments
 
 
 class PdfExtractor(AbstractBaseExtractor):
@@ -30,7 +59,7 @@ class PdfExtractor(AbstractBaseExtractor):
         if not content:
             raise DocumentExtractionError("PDF content is empty (0 bytes).")
 
-        extracted_pages_text: list[str] = []
+        page_texts: list[tuple[int, str]] = []
         extracted_tables: list[list[list[str]]] = []
         metadata: dict[str, Any] = {}
         warnings: list[str] = []
@@ -50,7 +79,7 @@ class PdfExtractor(AbstractBaseExtractor):
                 for page_idx, page in enumerate(pdf.pages, start=1):
                     page_text = page.extract_text() or ""
                     if page_text.strip():
-                        extracted_pages_text.append(f"--- Page {page_idx} ---\n{page_text.strip()}")
+                        page_texts.append((page_idx, page_text.strip()))
 
                     # Extract tabular structures if present
                     try:
@@ -86,13 +115,13 @@ class PdfExtractor(AbstractBaseExtractor):
                 for page_idx, page in enumerate(reader.pages, start=1):
                     page_text = page.extract_text() or ""
                     if page_text.strip():
-                        extracted_pages_text.append(f"--- Page {page_idx} ---\n{page_text.strip()}")
+                        page_texts.append((page_idx, page_text.strip()))
             except (PdfReadError, ValueError, OSError) as pypdf_err:
                 raise DocumentExtractionError(
                     f"Failed to parse PDF document '{filename}': {pypdf_err}"
                 ) from pypdf_err
 
-        full_text = "\n\n".join(extracted_pages_text).strip()
+        full_text, segments = _build_page_segments(page_texts)
         status = "SUCCESS" if full_text else "EMPTY"
         if status == "EMPTY":
             warnings.append("Document processed successfully but contains no extractable text (scanned image or empty pages).")
@@ -106,4 +135,5 @@ class PdfExtractor(AbstractBaseExtractor):
             metadata=metadata,
             warnings=warnings,
             extraction_status=status,
+            segments=segments,
         )

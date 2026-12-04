@@ -18,13 +18,55 @@ import pytest
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import Session, sessionmaker
 
+from iso_assistant.constants import UserRole
 from iso_assistant.db.connection import (
     Base,
     DatabaseSchemaError,
     _check_schema_compatibility,
 )
 from iso_assistant.db.models import Document, Project
+from iso_assistant.domain_config import UserContext
 from iso_assistant.services.document_service import DocumentService
+
+
+def _analyst_context(project_id: str, db: Session) -> UserContext:
+    """Returns an analyst context scoped to ``project_id`` with a valid session."""
+    import uuid
+    from datetime import UTC, datetime, timedelta
+
+    from iso_assistant.constants import MembershipStatus
+    from iso_assistant.db.models import AuthSession, LocalUser, ProjectMembership
+    # Ensure user exists
+    user = db.query(LocalUser).filter(LocalUser.id == "analyst_uploader").first()
+    if user is None:
+        user = LocalUser(
+            id="analyst_uploader",
+            username="analyst_uploader",
+            display_name="Analyst Uploader",
+            global_role=UserRole.ANALYST.value,
+            auth_method="LOCAL_PASSWORD",
+            is_active=True,
+            password_hash="x",
+        )
+        db.add(user)
+        db.flush()
+    # Ensure project membership
+    membership = (
+        db.query(ProjectMembership)
+        .filter(ProjectMembership.user_id == "analyst_uploader", ProjectMembership.project_id == project_id)
+        .first()
+    )
+    if membership is None:
+        db.add(ProjectMembership(user_id="analyst_uploader", project_id=project_id, status=MembershipStatus.ACTIVE.value))
+        db.flush()
+    # Create auth session
+    session_id = str(uuid.uuid4())
+    auth = AuthSession(id=session_id, user_id="analyst_uploader", token_hash=session_id,
+                       expires_at=datetime.now(UTC) + timedelta(hours=1))
+    db.add(auth)
+    db.flush()
+    return UserContext(user_id="analyst_uploader", role=UserRole.ANALYST, project_ids=frozenset({project_id}), session_id=session_id)
+
 
 # ---------------------------------------------------------------------------
 # Clean DB Initialization & Schema Structure Tests
@@ -283,6 +325,7 @@ class TestStoredPathValidation:
                 db=in_memory_db,
                 document_id=doc.id,
                 delete_stored_file=True,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
             )
 
         # The sensitive file must NOT have been deleted
@@ -322,6 +365,7 @@ class TestStoredPathValidation:
                 db=in_memory_db,
                 document_id=doc.id,
                 delete_stored_file=True,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
             )
 
         assert not stored_file.exists(), "File inside upload_dir should have been deleted"
@@ -358,6 +402,7 @@ class TestStoredPathValidation:
                 db=in_memory_db,
                 document_id=doc.id,
                 delete_stored_file=True,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
             )
 
         assert not stored_file.exists(), "Relative file inside upload_dir should have been deleted"
@@ -400,7 +445,12 @@ class TestStoredPathValidation:
              patch.object(Path, "resolve", resolve_outside), \
              patch.object(Path, "unlink") as mock_unlink:
             mock_settings.upload_dir = upload_dir
-            DocumentService.delete_document(in_memory_db, doc_outside.id, delete_stored_file=True)
+            DocumentService.delete_document(
+                in_memory_db,
+                doc_outside.id,
+                delete_stored_file=True,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
+            )
             assert not mock_unlink.called, "Unlink must NOT be called for symlink pointing outside upload_dir"
 
         # 2. Symlink pointing inside upload_dir
@@ -431,7 +481,12 @@ class TestStoredPathValidation:
              patch.object(Path, "resolve", resolve_inside), \
              patch.object(Path, "unlink") as mock_unlink:
             mock_settings.upload_dir = upload_dir
-            DocumentService.delete_document(in_memory_db, doc_inside.id, delete_stored_file=True)
+            DocumentService.delete_document(
+                in_memory_db,
+                doc_inside.id,
+                delete_stored_file=True,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
+            )
             assert mock_unlink.called, "Unlink MUST be called for symlink pointing inside upload_dir"
 
     def test_delete_symlink_pointing_outside_refused(
@@ -474,6 +529,7 @@ class TestStoredPathValidation:
                 db=in_memory_db,
                 document_id=doc.id,
                 delete_stored_file=True,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
             )
 
         assert target_file.exists(), "Target file outside upload_dir must NEVER be deleted"
@@ -517,6 +573,7 @@ class TestStoredPathValidation:
                 db=in_memory_db,
                 document_id=doc.id,
                 delete_stored_file=True,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
             )
 
         assert not symlink_file.exists(), "Symlink itself should be unlinked"
@@ -551,13 +608,14 @@ class TestOrphanFileCleanup:
         with patch(
             "iso_assistant.services.document_service.DocumentRepository.save_document",
             side_effect=Exception("Simulated DB failure: disk full"),
-        ), pytest.raises(Exception, match="Failed to persist document to database"):
+        ), pytest.raises(Exception, match="Failed to persist document\\."):
             DocumentService.ingest_document(
                 db=in_memory_db,
                 project_id=sample_project.id,
                 filename="orphan_test.pdf",
                 content=pdf_bytes,
                 upload_dir=tmp_path,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
             )
 
         # No new PDF files should remain on disk
@@ -603,6 +661,7 @@ class TestOrphanFileCleanup:
                 filename="conflict.pdf",
                 content=pdf_bytes,
                 upload_dir=tmp_path,
+                user_context=_analyst_context(sample_project.id, in_memory_db),
             )
 
         # The pre-existing file must remain completely intact

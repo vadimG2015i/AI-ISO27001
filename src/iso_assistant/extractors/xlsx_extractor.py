@@ -4,11 +4,13 @@ import io
 from typing import Any
 
 import openpyxl
+from openpyxl.utils import get_column_letter
 
 from iso_assistant.extractors.base import (
     AbstractBaseExtractor,
     DocumentExtractionError,
     ExtractedDocument,
+    TextSegment,
 )
 from iso_assistant.utils.logger import get_logger
 
@@ -37,7 +39,9 @@ class XlsxExtractor(AbstractBaseExtractor):
         sheet_text_blocks: list[str] = []
         extracted_tables: list[list[list[str]]] = []
         warnings: list[str] = []
+        segments: list[TextSegment] = []
         sheet_count = len(wb.sheetnames)
+        offset = 0
 
         metadata: dict[str, Any] = {
             "sheet_names": wb.sheetnames,
@@ -57,8 +61,9 @@ class XlsxExtractor(AbstractBaseExtractor):
             ws = wb[sheet_name]
             sheet_rows: list[list[str]] = []
             formatted_lines: list[str] = [f"--- Worksheet: {sheet_name} ---"]
+            cell_segments: list[TextSegment] = []
 
-            for row in ws.iter_rows(values_only=True):
+            for row_idx, row in enumerate(ws.iter_rows(values_only=True), start=1):
                 # Filter out completely empty rows
                 if not any(cell is not None and str(cell).strip() != "" for cell in row):
                     continue
@@ -67,9 +72,72 @@ class XlsxExtractor(AbstractBaseExtractor):
                 sheet_rows.append(cleaned_row)
                 formatted_lines.append(" | ".join(cleaned_row))
 
+                # Record per-cell provenance within the not-yet-joined block.
+                line_text = " | ".join(cleaned_row)
+                col_offset = 0
+                for col_idx, cell_text in enumerate(cleaned_row, start=1):
+                    if cell_text:
+                        cell_segments.append(
+                            TextSegment(
+                                segment_index=-1,  # assigned after block offset is known
+                                element_type="CELL",
+                                raw_start=col_offset,
+                                raw_end=col_offset + len(cell_text),
+                                text=cell_text,
+                                sheet_name=sheet_name,
+                                cell_address=f"{get_column_letter(col_idx)}{row_idx}",
+                                row_index=row_idx,
+                                column_index=col_idx,
+                            )
+                        )
+                    col_offset += len(cell_text) + 3  # len(" | ")
+                # Store the line length so the next line offset can be derived.
+                cell_segments.append(
+                    TextSegment(
+                        segment_index=-1,
+                        element_type="CELL_LINE",
+                        raw_start=len(line_text),
+                        raw_end=len(line_text),
+                        text="",
+                        sheet_name=sheet_name,
+                    )
+                )
+
             if sheet_rows:
                 extracted_tables.append(sheet_rows)
-                sheet_text_blocks.append("\n".join(formatted_lines))
+                block = "\n".join(formatted_lines)
+                block_start = offset
+                sheet_text_blocks.append(block)
+                segments.append(
+                    TextSegment(
+                        segment_index=len(segments),
+                        element_type="WORKSHEET",
+                        raw_start=block_start,
+                        raw_end=block_start + len(block),
+                        text=block,
+                        sheet_name=sheet_name,
+                    )
+                )
+                # Materialise cell segments with absolute offsets.
+                line_start = len(formatted_lines[0]) + 1
+                for seg in cell_segments:
+                    if seg.element_type == "CELL_LINE":
+                        line_start += seg.raw_start + 1
+                        continue
+                    segments.append(
+                        TextSegment(
+                            segment_index=len(segments),
+                            element_type="CELL",
+                            raw_start=block_start + line_start + seg.raw_start,
+                            raw_end=block_start + line_start + seg.raw_end,
+                            text=seg.text,
+                            sheet_name=seg.sheet_name,
+                            cell_address=seg.cell_address,
+                            row_index=seg.row_index,
+                            column_index=seg.column_index,
+                        )
+                    )
+                offset = block_start + len(block) + 2
 
         wb.close()
 
@@ -88,4 +156,5 @@ class XlsxExtractor(AbstractBaseExtractor):
             metadata=metadata,
             warnings=warnings,
             extraction_status=status,
+            segments=segments,
         )

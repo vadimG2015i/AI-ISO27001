@@ -16,12 +16,26 @@ import argparse
 import getpass
 import sys
 from collections.abc import Callable, Sequence
+from pathlib import Path
 
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from iso_assistant import backup_cli
+from iso_assistant.config import DatabaseConfigurationError
+
+try:
+    from iso_assistant.db.connection import (
+        DatabaseSchemaError,
+        SessionLocal,
+        engine,
+        init_db,
+    )
+except DatabaseConfigurationError as exc:
+    print(f"Error: {exc}", file=sys.stderr)
+    raise SystemExit(1) from exc
+
 from iso_assistant.constants import UserRole
-from iso_assistant.db.connection import DatabaseSchemaError, SessionLocal, init_db
 from iso_assistant.domain_config import UserContext
 from iso_assistant.security.authentication import (
     AuthenticationError,
@@ -393,6 +407,150 @@ def _list_memberships(args: argparse.Namespace) -> int:
     return _with_temp_admin_session(operation)
 
 
+def _diagnostics(args: argparse.Namespace) -> int:
+    """Run read-only operational diagnostics without changing application state."""
+
+    from iso_assistant.services.diagnostics_service import (
+        FAIL,
+        OperationalDiagnosticsService,
+    )
+
+    report = OperationalDiagnosticsService(engine=engine).collect(
+        check_ai_connectivity=bool(args.check_ai_connectivity)
+    )
+    print("Operational diagnostics")
+    for check in report.checks:
+        duration = f" ({check.duration_ms} ms)" if check.duration_ms is not None else ""
+        print(f"[{check.status}] {check.check_id}: {check.summary}{duration}")
+        for key, value in check.details.items():
+            lowered = key.lower()
+            if any(
+                marker in lowered
+                for marker in (
+                    "secret",
+                    "token",
+                    "password",
+                    "api_key",
+                    "dsn",
+                    "prompt",
+                    "content",
+                )
+            ):
+                value = "***"
+            print(f"  {key}: {value}")
+    print(f"Overall: {report.overall_status}")
+    return 1 if report.overall_status == FAIL else 0
+
+
+def _backup_create(args: argparse.Namespace) -> int:
+    return _with_temp_admin_session(
+        lambda db, context: backup_cli.create_backup(db, context, args)
+    )
+
+
+def _backup_verify(args: argparse.Namespace) -> int:
+    return _with_temp_admin_session(
+        lambda db, context: backup_cli.verify_backup(db, context, args)
+    )
+
+
+def _restore_stage(args: argparse.Namespace) -> int:
+    return _with_temp_admin_session(
+        lambda db, context: backup_cli.stage_restore(db, context, args)
+    )
+
+
+def _restore_activate(args: argparse.Namespace) -> int:
+    return _with_temp_admin_session(
+        lambda db, context: backup_cli.activate_restore(db, context, args)
+    )
+
+
+def _restore_inspect(args: argparse.Namespace) -> int:
+    return _with_temp_admin_session(
+        lambda db, context: backup_cli.inspect_restore(db, context, args)
+    )
+
+
+def _readiness(_args: argparse.Namespace) -> int:
+    """Run read-only startup readiness checks (local administrative context)."""
+
+    from iso_assistant.services.readiness_service import (
+        READY,
+        READY_WITH_WARNINGS,
+        ReadinessService,
+    )
+
+    report = ReadinessService(engine=engine).check()
+    print("Startup readiness")
+    for check in report.checks:
+        print(f"[{check.status}] {check.name}: {check.detail}")
+    print(f"Overall: {report.status}")
+    return 0 if report.status in (READY, READY_WITH_WARNINGS) else 2
+
+
+def _migrate(args: argparse.Namespace) -> int:
+    """Apply (or preview) versioned database migrations."""
+
+    from iso_assistant.db.migrations import (
+        IncompatibleSchemaError,
+        MigrationError,
+        apply_migrations,
+    )
+
+    try:
+        result = apply_migrations(engine, dry_run=bool(args.dry_run))
+    except IncompatibleSchemaError as exc:
+        _print_error(str(exc))
+        return 2
+    except MigrationError as exc:
+        _print_error(str(exc))
+        return 1
+
+    mode = "dry-run" if result.dry_run else "applied"
+    print(
+        f"Migrations ({mode}): from={result.from_version} to={result.to_version} "
+        f"applied={list(result.applied)} pending={list(result.pending)}"
+    )
+    if not result.integrity.get("ok", True):
+        _print_error("Post-migration integrity check failed.")
+        return 1
+    return 0
+
+
+def _upgrade(args: argparse.Namespace) -> int:
+    """Run the controlled upgrade procedure (local administrative context)."""
+
+    from iso_assistant.services.upgrade_service import (
+        UPGRADE_COMPLETED,
+        UPGRADE_COMPLETED_WITH_WARNINGS,
+        UPGRADE_READY,
+        UpgradeService,
+    )
+
+    if args.backup_set:
+        candidate = Path(args.backup_set).expanduser()
+        if not candidate.is_dir():
+            raise CLIInputError(f"Backup set directory not found: {candidate}")
+
+    report = UpgradeService(engine=engine).run(
+        backup_verified=bool(args.backup_verified),
+        backup_set_dir=Path(args.backup_set) if args.backup_set else None,
+        dry_run=bool(args.dry_run),
+    )
+    print(f"Upgrade status: {report.status}")
+    print(f"Schema: {report.from_version} -> {report.to_version}")
+    if report.backup_set_id:
+        print(f"Backup Set: {report.backup_set_id}")
+    for check in report.checks:
+        print(f"[{check.status}] {check.name}: {check.detail}")
+    if report.report_path:
+        print(f"Report: {report.report_path}")
+    if report.status in (UPGRADE_READY, UPGRADE_COMPLETED, UPGRADE_COMPLETED_WITH_WARNINGS):
+        return 0
+    return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Builds the CLI parser with the local administration subcommands."""
 
@@ -462,7 +620,9 @@ def build_parser() -> argparse.ArgumentParser:
         "revoke-project", help="Revoke project membership from a user."
     )
     revoke_project.add_argument("--username", required=True, help="Target username.")
-    revoke_project.add_argument("--project-id", required=True, help="Target project ID.")
+    revoke_project.add_argument(
+        "--project-id", required=True, help="Target project ID."
+    )
     revoke_project.set_defaults(func=_revoke_project)
 
     list_memberships = subparsers.add_parser(
@@ -470,6 +630,171 @@ def build_parser() -> argparse.ArgumentParser:
     )
     list_memberships.add_argument("--username", required=True, help="Target username.")
     list_memberships.set_defaults(func=_list_memberships)
+
+    diagnostics = subparsers.add_parser(
+        "diagnostics",
+        help="Run read-only operational diagnostics.",
+    )
+    diagnostics.add_argument(
+        "--check-ai-connectivity",
+        action="store_true",
+        help="Explicitly probe the configured Ollama server.",
+    )
+    diagnostics.set_defaults(func=_diagnostics)
+
+    backup = subparsers.add_parser("backup", help="Create and verify Backup Sets.")
+    backup_sub = backup.add_subparsers(dest="backup_command", required=True)
+
+    backup_create = backup_sub.add_parser(
+        "create", help="Create a verified Backup Set in an explicit directory."
+    )
+    backup_create.add_argument(
+        "--destination", required=True, help="Backup Set directory."
+    )
+    backup_create.add_argument("--upload-dir", help="Upload directory override.")
+    backup_create.add_argument("--export-dir", help="Export directory override.")
+    backup_create.add_argument(
+        "--offline-confirmed",
+        action="store_true",
+        help="Confirm the application is offline/quiescent for the snapshot.",
+    )
+    backup_create.set_defaults(func=_backup_create)
+
+    backup_verify = backup_sub.add_parser(
+        "verify", help="Verify a Backup Set and print a safe summary."
+    )
+    backup_verify.add_argument(
+        "--backup-set", required=True, help="Backup Set directory."
+    )
+    backup_verify.set_defaults(func=_backup_verify)
+
+    restore = subparsers.add_parser(
+        "restore", help="Stage, activate, and inspect restores."
+    )
+    restore_sub = restore.add_subparsers(dest="restore_command", required=True)
+
+    restore_stage = restore_sub.add_parser(
+        "stage", help="Run preflight and stage a restore candidate."
+    )
+    restore_stage.add_argument("--backup-set", required=True, help="Source Backup Set.")
+    restore_stage.add_argument(
+        "--database-target", required=True, help="Live database path."
+    )
+    restore_stage.add_argument(
+        "--upload-target", required=True, help="Live upload directory."
+    )
+    restore_stage.add_argument(
+        "--export-target", required=True, help="Live export directory."
+    )
+    restore_stage.add_argument(
+        "--staging-parent", required=True, help="Staging parent directory."
+    )
+    restore_stage.add_argument(
+        "--operator-confirmed",
+        action="store_true",
+        help="Confirm the operator has reviewed the restore intent.",
+    )
+    restore_stage.set_defaults(func=_restore_stage)
+
+    restore_activate = restore_sub.add_parser(
+        "activate", help="Activate a verified staged restore (destructive)."
+    )
+    restore_activate.add_argument(
+        "--backup-set", required=True, help="Source Backup Set."
+    )
+    restore_activate.add_argument(
+        "--backup-set-id", required=True, help="Backup Set ID."
+    )
+    restore_activate.add_argument(
+        "--staged-restore-path", required=True, help="Staged candidate."
+    )
+    restore_activate.add_argument(
+        "--database-target", required=True, help="Live database path."
+    )
+    restore_activate.add_argument(
+        "--upload-target", required=True, help="Live upload directory."
+    )
+    restore_activate.add_argument(
+        "--export-target", required=True, help="Live export directory."
+    )
+    restore_activate.add_argument(
+        "--staging-parent", required=True, help="Staging parent directory."
+    )
+    restore_activate.add_argument(
+        "--safety-backup-parent", required=True, help="Safety Backup Set parent."
+    )
+    restore_activate.add_argument(
+        "--journal-path", required=True, help="Recovery journal path."
+    )
+    restore_activate.add_argument(
+        "--correlation-id", help="Correlation ID for tracing."
+    )
+    restore_activate.add_argument(
+        "--maintenance-confirmed",
+        action="store_true",
+        help="Confirm maintenance/offline quiescence.",
+    )
+    restore_activate.add_argument(
+        "--confirmation",
+        required=True,
+        help="Typed confirmation, exactly: RESTORE <backup-set-id>.",
+    )
+    restore_activate.set_defaults(func=_restore_activate)
+
+    restore_inspect = restore_sub.add_parser(
+        "inspect", help="Read-only analysis of a recovery journal."
+    )
+    restore_inspect.add_argument(
+        "--journal-path", required=True, help="Recovery journal path."
+    )
+    restore_inspect.add_argument("--operation-id", required=True, help="Operation ID.")
+    restore_inspect.add_argument(
+        "--backup-set-id", required=True, help="Backup Set ID."
+    )
+    restore_inspect.add_argument(
+        "--staging-parent", required=True, help="Staging parent directory."
+    )
+    restore_inspect.add_argument(
+        "--safety-backup-parent", required=True, help="Safety Backup Set parent."
+    )
+    restore_inspect.set_defaults(func=_restore_inspect)
+
+    readiness = subparsers.add_parser(
+        "readiness",
+        help="Run read-only startup readiness checks.",
+    )
+    readiness.set_defaults(func=_readiness)
+
+    migrate = subparsers.add_parser(
+        "migrate",
+        help="Apply or preview versioned database migrations.",
+    )
+    migrate.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Report pending migrations without applying them.",
+    )
+    migrate.set_defaults(func=_migrate)
+
+    upgrade = subparsers.add_parser(
+        "upgrade",
+        help="Run the controlled upgrade procedure.",
+    )
+    upgrade.add_argument(
+        "--backup-set",
+        help="Verified Backup Set directory (validated to exist).",
+    )
+    upgrade.add_argument(
+        "--backup-verified",
+        action="store_true",
+        help="Confirm a verified backup exists (required when migrations are pending).",
+    )
+    upgrade.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Run preflight only; do not apply migrations.",
+    )
+    upgrade.set_defaults(func=_upgrade)
 
     return parser
 
@@ -490,6 +815,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     except CLIAuthorizationError as exc:
         _print_error(str(exc))
         return 1
+    except backup_cli.BackupCLIError as exc:
+        _print_error(str(exc))
+        return exc.exit_code
     except PasswordPolicyError as exc:
         _print_error(str(exc))
         return 1

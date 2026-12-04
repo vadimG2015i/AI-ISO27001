@@ -62,7 +62,9 @@ class UserContext:
             try:
                 role = UserRole(self.role)
             except (TypeError, ValueError):
-                raise DomainValidationError(f"Unknown user role: {self.role!r}") from None
+                raise DomainValidationError(
+                    f"Unknown user role: {self.role!r}"
+                ) from None
             object.__setattr__(self, "role", role)
 
         if self.project_ids is None:
@@ -75,14 +77,20 @@ class UserContext:
             try:
                 scopes = frozenset(self.project_ids)
             except TypeError:
-                raise DomainValidationError("project_ids must be an iterable of strings.") from None
+                raise DomainValidationError(
+                    "project_ids must be an iterable of strings."
+                ) from None
             if not all(isinstance(pid, str) and pid for pid in scopes):
-                raise DomainValidationError("project_ids must contain only non-empty strings.")
+                raise DomainValidationError(
+                    "project_ids must contain only non-empty strings."
+                )
             object.__setattr__(self, "project_ids", scopes)
 
         if self.session_id is not None:
             if not isinstance(self.session_id, str) or not self.session_id.strip():
-                raise DomainValidationError("session_id must be a non-empty string when provided.")
+                raise DomainValidationError(
+                    "session_id must be a non-empty string when provided."
+                )
             object.__setattr__(self, "session_id", self.session_id.strip())
 
     def is_trusted(self) -> bool:
@@ -165,7 +173,9 @@ def require_trusted_context(
             "Session revalidation required: a database session is required."
         )
     try:
-        sc = SessionContext.revalidate(db, context.session_id, expected_user_id=context.user_id)
+        sc = SessionContext.revalidate(
+            db, context.session_id, expected_user_id=context.user_id
+        )
     except UnauthorizedActionError:
         raise
     except Exception:  # noqa: BLE001 - revalidation must fail closed on any DB error
@@ -173,6 +183,31 @@ def require_trusted_context(
             "Authentication required: could not verify the supplied session."
         ) from None
     return sc.user_context
+
+
+def require_admin_permission(
+    user_context: UserContext | None,
+    permission: Permission,
+    db: Session | None = None,
+) -> UserContext:
+    """Fail-closed administrator permission guard for service boundaries.
+
+    Requires a session-bound context, an administrator role, and the given
+    permission. When ``db`` is supplied the session is revalidated against the
+    database first. Returns the (possibly refreshed) trusted context.
+    """
+
+    context = require_user_context(user_context)
+    if db is not None:
+        context = require_trusted_context(context, db=db)
+    elif not context.is_trusted():
+        raise UnauthorizedActionError(
+            "Session revalidation required: UserContext is not bound to a live session."
+        )
+    if context.role != UserRole.ADMINISTRATOR:
+        raise UnauthorizedActionError("Administrator role is required.")
+    context.require_permission(permission)
+    return context
 
 
 @dataclass
@@ -225,20 +260,30 @@ class SessionContext:
             )
 
         current_time = now if now is not None else datetime.now(UTC)
-        session = db.query(AuthSession).filter(AuthSession.id == session_id.strip()).first()
+        session = (
+            db.query(AuthSession).filter(AuthSession.id == session_id.strip()).first()
+        )
         if session is None:
-            raise UnauthorizedActionError("Authentication required: invalid session id.")
+            raise UnauthorizedActionError(
+                "Authentication required: invalid session id."
+            )
 
         if session.revoked_at is not None:
-            raise UnauthorizedActionError("Authentication required: session is expired or revoked.")
+            raise UnauthorizedActionError(
+                "Authentication required: session is expired or revoked."
+            )
 
         expires_at = session.expires_at
         if expires_at is None:
-            raise UnauthorizedActionError("Authentication required: session is expired or revoked.")
+            raise UnauthorizedActionError(
+                "Authentication required: session is expired or revoked."
+            )
         if expires_at.tzinfo is None:
             expires_at = expires_at.replace(tzinfo=UTC)
         if expires_at <= current_time:
-            raise UnauthorizedActionError("Authentication required: session is expired or revoked.")
+            raise UnauthorizedActionError(
+                "Authentication required: session is expired or revoked."
+            )
 
         if expected_user_id is not None and session.user_id != expected_user_id:
             raise UnauthorizedActionError(
@@ -247,7 +292,9 @@ class SessionContext:
 
         user = session.user
         if user is None or not user.is_active:
-            raise UnauthorizedActionError("Authentication required: user account is inactive.")
+            raise UnauthorizedActionError(
+                "Authentication required: user account is inactive."
+            )
 
         project_ids = frozenset(
             membership.project_id
@@ -275,9 +322,21 @@ class RiskAssessmentModel(BaseModel):
     risk score and qualitative bands are derived deterministically.
     """
 
-    likelihood: int = Field(..., ge=1, le=5, description="Likelihood score from 1 (Rare) to 5 (Almost Certain)")
-    impact: int = Field(..., ge=1, le=5, description="Impact score from 1 (Insignificant) to 5 (Catastrophic)")
-    score: int | None = Field(default=None, description="Calculated score = likelihood * impact (1-25)")
+    likelihood: int = Field(
+        ...,
+        ge=1,
+        le=5,
+        description="Likelihood score from 1 (Rare) to 5 (Almost Certain)",
+    )
+    impact: int = Field(
+        ...,
+        ge=1,
+        le=5,
+        description="Impact score from 1 (Insignificant) to 5 (Catastrophic)",
+    )
+    score: int | None = Field(
+        default=None, description="Calculated score = likelihood * impact (1-25)"
+    )
     level: RiskLevel | None = Field(default=None, description="Qualitative risk band")
 
     @model_validator(mode="after")
@@ -331,7 +390,9 @@ class DomainConfigSummary(BaseModel):
     """Overview of configured domain thresholds, statuses, and permissions."""
 
     supported_compliance_statuses: list[str] = [s.value for s in ComplianceStatus]
-    supported_gap_workflow_statuses: list[str] = [s.value for s in GapAssessmentWorkflowStatus]
+    supported_gap_workflow_statuses: list[str] = [
+        s.value for s in GapAssessmentWorkflowStatus
+    ]
     supported_risk_statuses: list[str] = [s.value for s in RiskStatus]
     supported_soa_workflow_statuses: list[str] = [s.value for s in SoAWorkflowStatus]
     supported_roles: list[str] = [r.value for r in UserRole]

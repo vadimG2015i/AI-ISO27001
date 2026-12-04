@@ -11,7 +11,7 @@ from sqlalchemy import create_engine, event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
-from iso_assistant.config import settings
+from iso_assistant.config import DatabaseConfigurationError, settings
 from iso_assistant.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -29,14 +29,18 @@ def set_sqlite_pragma(dbapi_connection, connection_record):
 
 
 # Ensure data directory exists
-db_path = settings.database_url.replace("sqlite:///", "")
-Path(db_path).parent.mkdir(parents=True, exist_ok=True)
-
-engine = create_engine(
-    settings.database_url,
-    connect_args={"check_same_thread": False},  # Required for Streamlit thread safety
-    echo=settings.debug,
-)
+try:
+    db_path = settings.database_url.replace("sqlite:///", "")
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    engine = create_engine(
+        settings.database_url,
+        connect_args={"check_same_thread": False},  # Required for Streamlit thread safety
+        echo=settings.debug,
+    )
+except Exception as exc:
+    raise DatabaseConfigurationError(
+        "Database configuration error. Check DATABASE_URL and local directory permissions."
+    ) from exc
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -90,6 +94,21 @@ def _ensure_additive_schema_compatibility(eng: Engine) -> None:
             sorted(added),
         )
 
+    # TASK 6.1.14: workflow recovery/activity columns (additive, nullable/default-safe).
+    workflow_run_columns = {
+        "owner_id": "VARCHAR(36)",
+        "heartbeat_at": "DATETIME",
+        "lease_expires_at": "DATETIME",
+        "recovery_state": "VARCHAR(32) DEFAULT 'none'",
+        "recovery_attempted_at": "DATETIME",
+    }
+    added = _add_missing_columns(eng, "workflow_runs", workflow_run_columns)
+    if added:
+        logger.info(
+            "Applied additive database migration for workflow_runs; added columns=%s",
+            sorted(added),
+        )
+
     # Ensure AI risk draft run audit/provenance table exists without recreating other tables.
     try:
         from iso_assistant.db.models import AIRiskDraftRun
@@ -99,6 +118,82 @@ def _ensure_additive_schema_compatibility(eng: Engine) -> None:
         # Table creation is best-effort additive compatibility; strict model checks follow.
         logger.exception("Failed to ensure ai_risk_draft_runs table during additive migration.")
 
+    # TASK 6.2.1: semantic analysis run persistence table (additive, checkfirst).
+    try:
+        from iso_assistant.db.models import SemanticAnalysisRun
+
+        SemanticAnalysisRun.__table__.create(bind=eng, checkfirst=True)
+    except Exception:
+        logger.exception(
+            "Failed to ensure semantic_analysis_runs table during additive migration."
+        )
+
+    # TASK 6.2.2: findings & evidence tables (additive, checkfirst).
+    try:
+        from iso_assistant.db.models import Evidence, Finding
+
+        Finding.__table__.create(bind=eng, checkfirst=True)
+        Evidence.__table__.create(bind=eng, checkfirst=True)
+    except Exception:
+        logger.exception(
+            "Failed to ensure findings/evidence tables during additive migration."
+        )
+
+    # TASK 6.2.4: evidence source provenance (additive, checkfirst).
+    try:
+        from iso_assistant.db.models import EvidenceSourceLocation
+
+        EvidenceSourceLocation.__table__.create(bind=eng, checkfirst=True)
+    except Exception:
+        logger.exception(
+            "Failed to ensure evidence_source_locations table during additive migration."
+        )
+
+    # TASK 6.2.5: assessment report snapshots (additive, checkfirst).
+    try:
+        from iso_assistant.db.models import AssessmentReport
+
+        AssessmentReport.__table__.create(bind=eng, checkfirst=True)
+    except Exception:
+        logger.exception(
+            "Failed to ensure assessment_reports table during additive migration."
+        )
+
+    # TASK 6.2.6: assessment report export artifacts (additive, checkfirst).
+    try:
+        from iso_assistant.db.models import AssessmentReportExport
+
+        AssessmentReportExport.__table__.create(bind=eng, checkfirst=True)
+    except Exception:
+        logger.exception(
+            "Failed to ensure assessment_report_exports table during additive migration."
+        )
+
+    # TASK 6.3.1: risk assessment & treatment (additive, checkfirst).
+    try:
+        from iso_assistant.db.models import Risk, RiskReview, RiskTreatment
+
+        Risk.__table__.create(bind=eng, checkfirst=True)
+        RiskTreatment.__table__.create(bind=eng, checkfirst=True)
+        RiskReview.__table__.create(bind=eng, checkfirst=True)
+    except Exception:
+        logger.exception("Failed to ensure risk tables during additive migration.")
+
+    # TASK 6.3.2: treatment monitoring, reviews, notifications, escalations.
+    try:
+        from iso_assistant.db.models import (
+            RiskEscalation,
+            RiskNotification,
+            RiskReviewRecord,
+            RiskTreatmentAction,
+        )
+
+        RiskTreatmentAction.__table__.create(bind=eng, checkfirst=True)
+        RiskReviewRecord.__table__.create(bind=eng, checkfirst=True)
+        RiskNotification.__table__.create(bind=eng, checkfirst=True)
+        RiskEscalation.__table__.create(bind=eng, checkfirst=True)
+    except Exception:
+        logger.exception("Failed to ensure risk monitoring tables during additive migration.")
 
 
 def get_audit_logs_fk_ondelete(eng: Engine) -> str | None:
@@ -277,7 +372,7 @@ def _check_schema_compatibility(eng: Engine) -> None:
                 f"is missing expected column(s): {sorted(missing_cols)}. "
                 f"Automatic migrations are disabled for this stage. "
                 f"Please recreate your local SQLite database manually "
-                f"(e.g. backup and delete the SQLite database file: '{settings.database_url}')."
+                f"(e.g. back up the configured SQLite database file and recreate it)."
             )
             logger.error(error_msg)
             raise DatabaseSchemaError(error_msg)
@@ -316,8 +411,12 @@ def init_db() -> None:
 
     # Import all models to ensure registration on metadata
     from iso_assistant.db import models  # noqa: F401
+    from iso_assistant.db.migrations import apply_migrations
 
     Base.metadata.create_all(bind=engine)
+    # Record/apply versioned migrations (idempotent; never re-applies a
+    # completed step and blocks a newer-than-code schema).
+    apply_migrations(engine)
     _check_schema_compatibility(engine)
 
 

@@ -1,0 +1,50 @@
+{
+  "dataset_id": "iso_access_control_sample",
+  "dataset_version": "1.0.0",
+  "filename": "access_control_policy.txt",
+  "source_text": "Access Control Policy\n\n1. Access rights are granted based on business need and managerial approval.\n\n2. User access reviews are performed quarterly to verify continued appropriateness.\n\n3. Multi-factor authentication is required for all remote access connections.\n\n4. System owners must review access rights for their systems annually.\n\n5. Access review records are stored in the identity management system.\n\n6. Excessive access rights increase the risk of unauthorized data modification.",
+  "expected_findings": [
+    {
+      "finding_type": "POLICY_STATEMENT",
+      "statement": "Access rights are granted based on business need and managerial approval.",
+      "source_quote": "Access rights are granted based on business need and managerial approval.",
+      "start_offset": 26,
+      "end_offset": 99
+    },
+    {
+      "finding_type": "PROCESS_DESCRIPTION",
+      "statement": "User access reviews are performed quarterly to verify continued appropriateness.",
+      "source_quote": "User access reviews are performed quarterly to verify continued appropriateness.",
+      "start_offset": 104,
+      "end_offset": 184
+    },
+    {
+      "finding_type": "CONTROL_DESCRIPTION",
+      "statement": "Multi-factor authentication is required for all remote access connections.",
+      "source_quote": "Multi-factor authentication is required for all remote access connections.",
+      "start_offset": 189,
+      "end_offset": 263
+    },
+    {
+      "finding_type": "RESPONSIBILITY",
+      "statement": "System owners must review access rights for their systems annually.",
+      "source_quote": "System owners must review access rights for their systems annually.",
+      "start_offset": 268,
+      "end_offset": 335
+    },
+    {
+      "finding_type": "EVIDENCE_REFERENCE",
+      "statement": "Access review records are stored in the identity management system.",
+      "source_quote": "Access review records are stored in the identity management system.",
+      "start_offset": 340,
+      "end_offset": 407
+    },
+    {
+      "finding_type": "RISK_STATEMENT",
+      "statement": "Excessive access rights increase the risk of unauthorized data modification.",
+      "source_quote": "Excessive access rights increase the risk of unauthorized data modification.",
+      "start_offset": 412,
+      "end_offset": 488
+    }
+  ]
+}

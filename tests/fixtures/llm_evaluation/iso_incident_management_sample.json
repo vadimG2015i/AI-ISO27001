@@ -1,0 +1,43 @@
+{
+  "dataset_id": "iso_incident_management_sample",
+  "dataset_version": "1.0.0",
+  "filename": "incident_management_procedure.txt",
+  "source_text": "Incident Management Procedure\n\n1. Security incidents shall be reported within one hour of detection.\n\n2. Incident triage is performed by the security operations team.\n\n3. The incident manager coordinates response activities across teams.\n\n4. Delayed incident response may result in greater business impact.\n\n5. Incident records are retained for a minimum of twelve months.",
+  "expected_findings": [
+    {
+      "finding_type": "POLICY_STATEMENT",
+      "statement": "Security incidents shall be reported within one hour of detection.",
+      "source_quote": "Security incidents shall be reported within one hour of detection.",
+      "start_offset": 34,
+      "end_offset": 100
+    },
+    {
+      "finding_type": "PROCESS_DESCRIPTION",
+      "statement": "Incident triage is performed by the security operations team.",
+      "source_quote": "Incident triage is performed by the security operations team.",
+      "start_offset": 105,
+      "end_offset": 166
+    },
+    {
+      "finding_type": "RESPONSIBILITY",
+      "statement": "The incident manager coordinates response activities across teams.",
+      "source_quote": "The incident manager coordinates response activities across teams.",
+      "start_offset": 171,
+      "end_offset": 237
+    },
+    {
+      "finding_type": "RISK_STATEMENT",
+      "statement": "Delayed incident response may result in greater business impact.",
+      "source_quote": "Delayed incident response may result in greater business impact.",
+      "start_offset": 242,
+      "end_offset": 306
+    },
+    {
+      "finding_type": "OTHER",
+      "statement": "Incident records are retained for a minimum of twelve months.",
+      "source_quote": "Incident records are retained for a minimum of twelve months.",
+      "start_offset": 311,
+      "end_offset": 372
+    }
+  ]
+}

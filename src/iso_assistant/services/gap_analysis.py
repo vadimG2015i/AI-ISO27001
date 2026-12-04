@@ -22,8 +22,11 @@ from iso_assistant.db.models import (
     AuditLog,
     ControlEvidenceLink,
     Document,
+    DocumentPassage,
     GapAssessment,
     ISOControl,
+    PassageEvidence,
+    PassageEvidenceControlLink,
     Project,
 )
 from iso_assistant.domain_config import (
@@ -53,9 +56,17 @@ class GapAnalysisService:
         if not text:
             return ""
         cleaned = "".join(ch for ch in text if ch >= " " or ch in "\n\t\r").strip()
-        if len(cleaned) > max_chars:
-            return cleaned[:max_chars] + "\n[TRUNCATED]"
-        return cleaned
+        neutralized = (
+            cleaned.replace("BEGIN_UNTRUSTED_EVIDENCE", "BEGIN_UNTRUSTED_EVIDENCE_ESCAPED")
+            .replace("END_UNTRUSTED_EVIDENCE", "END_UNTRUSTED_EVIDENCE_ESCAPED")
+            .replace("BEGIN_UNTRUSTED_ADDITIONAL_CONTEXT", "BEGIN_UNTRUSTED_ADDITIONAL_CONTEXT_ESCAPED")
+            .replace("END_UNTRUSTED_ADDITIONAL_CONTEXT", "END_UNTRUSTED_ADDITIONAL_CONTEXT_ESCAPED")
+            .replace("<<<DOCUMENT_TEXT", "<<<DOCUMENT_TEXT_ESCAPED")
+            .replace("DOCUMENT_TEXT>>>", "DOCUMENT_TEXT_ESCAPED>>>")
+        )
+        if len(neutralized) > max_chars:
+            return neutralized[:max_chars] + "\n[TRUNCATED]"
+        return neutralized
 
     @classmethod
     def _build_evidence_prompt_block(cls, docs: list[Document], extra_text: str | None) -> str:
@@ -249,8 +260,28 @@ class GapAnalysisService:
 
             if ai_output.evidence_references:
                 ai_output.evidence_references = [ref for ref in ai_output.evidence_references if ref in verified_evidence_ids]
-            elif verified_evidence_ids and not ai_output.evidence_references:
-                ai_output.evidence_references = verified_evidence_ids
+            else:
+                ai_output.evidence_references = []
+                ai_output.compliance_status = "Insufficient Evidence"
+                ai_output.compliance_score = 0.0
+                ai_output.limitations = (
+                    (ai_output.limitations + " ")
+                    if ai_output.limitations
+                    else ""
+                ) + "AI returned no verified evidence references; no document IDs were substituted."
+            if ai_output.evidence_quote:
+                quote = ai_output.evidence_quote.strip()
+                if not quote or not any(
+                    quote in (doc.raw_text or "") for doc in valid_docs
+                ):
+                    ai_output.evidence_quote = ""
+                    ai_output.compliance_status = "Insufficient Evidence"
+                    ai_output.compliance_score = 0.0
+                    ai_output.limitations = (
+                        (ai_output.limitations + " ")
+                        if ai_output.limitations
+                        else ""
+                    ) + "AI quote could not be verified against the source evidence."
             truncation_markers = []
             if len(valid_docs) > _MAX_EVIDENCE_DOCS:
                 truncation_markers.append("additional_documents_omitted")
@@ -544,7 +575,7 @@ class GapAnalysisService:
 
     @staticmethod
     def compute_evidence_fingerprint(db: Session, project_id: str, control_id: str) -> str:
-        links = (
+        legacy = (
             db.query(ControlEvidenceLink, Document)
             .join(Document, ControlEvidenceLink.evidence_id == Document.id)
             .filter(
@@ -555,13 +586,54 @@ class GapAnalysisService:
             .order_by(Document.id.asc())
             .all()
         )
-        if not links:
-            return "NO_EVIDENCE"
-
+        passage_rows = (
+            db.query(PassageEvidence, PassageEvidenceControlLink, DocumentPassage)
+            .join(
+                PassageEvidenceControlLink,
+                PassageEvidenceControlLink.passage_evidence_id == PassageEvidence.id,
+            )
+            .outerjoin(
+                DocumentPassage,
+                (DocumentPassage.id == PassageEvidence.passage_id)
+                & (DocumentPassage.project_id == project_id),
+            )
+            .filter(
+                PassageEvidence.project_id == project_id,
+                PassageEvidenceControlLink.project_id == project_id,
+                PassageEvidenceControlLink.control_id == control_id,
+                PassageEvidenceControlLink.review_status != "REJECTED",
+            )
+            .order_by(PassageEvidence.id.asc())
+            .all()
+        )
         hasher = hashlib.sha256()
-        for link, doc in links:
-            item_str = f"{doc.id}:{doc.file_hash}:{link.review_status}:{link.mapping_source};"
-            hasher.update(item_str.encode("utf-8"))
+        for link, doc in legacy:
+            hasher.update(
+                f"legacy|{doc.id}:{doc.file_hash}:{link.review_status}:{link.mapping_source};".encode()
+            )
+        for evidence, link, passage in passage_rows:
+            source_status = (
+                "MISSING"
+                if passage is None
+                else "CURRENT"
+                if (
+                    passage.passage_key == evidence.passage_key
+                    and passage.section_key == evidence.section_key
+                    and passage.content_hash == evidence.content_hash
+                    and passage.start_offset == evidence.start_offset
+                    and passage.end_offset == evidence.end_offset
+                    and passage.text == evidence.source_quote
+                )
+                else "STALE"
+            )
+            hasher.update(
+                (
+                    f"passage|{evidence.id}:{evidence.content_hash}:"
+                    f"{evidence.status}:{link.review_status}:{source_status};"
+                ).encode()
+            )
+        if not legacy and not passage_rows:
+            return "NO_EVIDENCE"
         return hasher.hexdigest()
 
     @classmethod
@@ -682,12 +754,27 @@ class GapAnalysisService:
             db.query(ControlEvidenceLink.control_id)
             .filter(
                 ControlEvidenceLink.project_id == project_id,
-                ControlEvidenceLink.review_status != "REJECTED",
+                ControlEvidenceLink.review_status == "ACCEPTED",
             )
             .distinct()
             .all()
         )
         active_mapped_controls = {r[0] for r in controls_with_evidence_query if r[0] in applicable_control_ids}
+        passage_controls = (
+            db.query(PassageEvidenceControlLink.control_id)
+            .join(PassageEvidence, PassageEvidence.id == PassageEvidenceControlLink.passage_evidence_id)
+            .filter(
+                PassageEvidence.project_id == project_id,
+                PassageEvidenceControlLink.project_id == project_id,
+                PassageEvidence.status == "ACCEPTED",
+                PassageEvidenceControlLink.review_status == "ACCEPTED",
+            )
+            .distinct()
+            .all()
+        )
+        active_mapped_controls.update(
+            r[0] for r in passage_controls if r[0] in applicable_control_ids
+        )
         controls_with_accepted_evidence = len(active_mapped_controls)
 
         insufficient_evidence_count = 0

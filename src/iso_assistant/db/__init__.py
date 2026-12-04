@@ -13,21 +13,31 @@ from iso_assistant.db.models import (
     Document,
     GapAssessment,
     ISOControl,
+    PassageEvidence,
+    PassageEvidenceControlLink,
     Project,
     RiskItem,
     StatementOfApplicabilityItem,
+    WorkflowNodeRun,
+    WorkflowRun,
 )
 from iso_assistant.db.repository import ProjectRepository
+from iso_assistant.db.workflow_repository import WorkflowRunRepository
 
 __all__ = [
     "AuditLog",
     "Document",
     "GapAssessment",
     "ISOControl",
+    "PassageEvidence",
+    "PassageEvidenceControlLink",
     "Project",
     "ProjectRepository",
     "RiskItem",
     "StatementOfApplicabilityItem",
+    "WorkflowNodeRun",
+    "WorkflowRun",
+    "WorkflowRunRepository",
     "backup_sqlite_database",
     "get_audit_logs_fk_ondelete",
     "get_database_diagnostics",

@@ -99,7 +99,9 @@ class Permission(str, Enum):
     ACCEPT_RISK = "ACCEPT_RISK"
     UPDATE_SOA = "UPDATE_SOA"
     VERIFY_SOA = "VERIFY_SOA"
+    MANAGE_ASSETS = "MANAGE_ASSETS"
     ADMIN_CONFIG = "ADMIN_CONFIG"
+    RESTORE_EXECUTE = "RESTORE_EXECUTE"
 
 
 # Mapping from UserRole to granted Permissions
@@ -112,12 +114,14 @@ ROLE_PERMISSIONS: dict[UserRole, set[Permission]] = {
         Permission.CREATE_RISK,
         Permission.UPDATE_RISK,
         Permission.UPDATE_SOA,
+        Permission.MANAGE_ASSETS,
     },
     UserRole.RISK_OWNER: {
         Permission.VIEW_PROJECT,
         Permission.CREATE_RISK,
         Permission.UPDATE_RISK,
         Permission.ACCEPT_RISK,
+        Permission.MANAGE_ASSETS,
     },
     UserRole.AUDITOR: {
         Permission.VIEW_PROJECT,
@@ -230,18 +234,139 @@ class CIAProperty(str, Enum):
     ALL = "Confidentiality, Integrity & Availability"
 
 
+class AssetCategory(str, Enum):
+    """Extensible information-asset categories (TASK 7.6.1).
+
+    Categories are a controlled taxonomy, not a risk score. New categories can be
+    added without changing asset business logic; the service treats the value as
+    an opaque, validated string.
+    """
+
+    INFORMATION_DATA = "Information / Data"
+    APPLICATION_SOFTWARE = "Application / Software"
+    HARDWARE = "Hardware"
+    INFRASTRUCTURE = "Infrastructure"
+    NETWORK = "Network"
+    CLOUD_SERVICE = "Cloud Service"
+    BUSINESS_PROCESS = "Business Process"
+    SERVICE = "Service"
+    PERSONNEL_HUMAN_RESOURCE = "Personnel / Human Resource"
+    THIRD_PARTY_SUPPLIER = "Third-party / Supplier"
+    PHYSICAL_ASSET = "Physical Asset"
+    OTHER = "Other"
+
+
+class AssetLifecycleStatus(str, Enum):
+    """Lifecycle states for an information asset (TASK 7.6.1)."""
+
+    DRAFT = "DRAFT"
+    ACTIVE = "ACTIVE"
+    UNDER_REVIEW = "UNDER_REVIEW"
+    INACTIVE = "INACTIVE"
+    DISPOSED = "DISPOSED"
+
+
+class AssetCriticality(str, Enum):
+    """Qualitative business criticality (no invented numeric scale)."""
+
+    VERY_LOW = "Very Low"
+    LOW = "Low"
+    MEDIUM = "Medium"
+    HIGH = "High"
+    CRITICAL = "Critical"
+
+
+class InformationClassification(str, Enum):
+    """Information classification label for an asset."""
+
+    PUBLIC = "Public"
+    INTERNAL = "Internal"
+    CONFIDENTIAL = "Confidential"
+    RESTRICTED = "Restricted"
+
+
+class AssetRelationshipType(str, Enum):
+    """Managed relationship types between assets (TASK 7.6.1)."""
+
+    PARENT_CHILD = "PARENT_CHILD"
+    DEPENDS_ON = "DEPENDS_ON"
+    HOSTED_ON = "HOSTED_ON"
+    SUPPORTS = "SUPPORTS"
+    CONTAINS_STORES_DATA = "CONTAINS_STORES_DATA"
+    CONNECTED_TO = "CONNECTED_TO"
+
+
+class AssetRiskRelationType(str, Enum):
+    """Relation type stored on an Asset-Risk link."""
+
+    AFFECTS = "AFFECTS"
+    DEPENDS_ON = "DEPENDS_ON"
+    SUPPORTS = "SUPPORTS"
+    CONTAINS = "CONTAINS"
+    OTHER = "OTHER"
+
+
+# Explicit, auditable lifecycle transitions. Any transition not listed is rejected.
+ASSET_STATUS_TRANSITIONS: dict[str, set[str]] = {
+    AssetLifecycleStatus.DRAFT.value: {
+        AssetLifecycleStatus.ACTIVE.value,
+        AssetLifecycleStatus.INACTIVE.value,
+        AssetLifecycleStatus.DISPOSED.value,
+    },
+    AssetLifecycleStatus.ACTIVE.value: {
+        AssetLifecycleStatus.UNDER_REVIEW.value,
+        AssetLifecycleStatus.INACTIVE.value,
+        AssetLifecycleStatus.DISPOSED.value,
+    },
+    AssetLifecycleStatus.UNDER_REVIEW.value: {
+        AssetLifecycleStatus.ACTIVE.value,
+        AssetLifecycleStatus.INACTIVE.value,
+        AssetLifecycleStatus.DISPOSED.value,
+    },
+    AssetLifecycleStatus.INACTIVE.value: {
+        AssetLifecycleStatus.ACTIVE.value,
+        AssetLifecycleStatus.DISPOSED.value,
+    },
+    AssetLifecycleStatus.DISPOSED.value: set(),
+}
+
+
 class AuditAction(str, Enum):
     """Action types recorded in the tamper-evident audit log."""
 
     DOCUMENT_UPLOAD = "DOCUMENT_UPLOAD"
     DOCUMENT_DELETE = "DOCUMENT_DELETE"
+    PROJECT_CREATED = "PROJECT_CREATED"
     ASSESSMENT_AI_GENERATED = "ASSESSMENT_AI_GENERATED"
     ASSESSMENT_HUMAN_APPROVED = "ASSESSMENT_HUMAN_APPROVED"
     ASSESSMENT_HUMAN_REVISED = "ASSESSMENT_HUMAN_REVISED"
     ASSESSMENT_HUMAN_REJECTED = "ASSESSMENT_HUMAN_REJECTED"
+    ASSESSMENT_REPORT_GENERATED = "ASSESSMENT_REPORT_GENERATED"
+    ASSESSMENT_REPORT_EXPORTED = "ASSESSMENT_REPORT_EXPORTED"
+    ASSESSMENT_REPORT_EXPORT_DOWNLOADED = "ASSESSMENT_REPORT_EXPORT_DOWNLOADED"
+    ASSESSMENT_REPORT_EXPORT_FAILED = "ASSESSMENT_REPORT_EXPORT_FAILED"
     RISK_CREATED = "RISK_CREATED"
-    RISK_UPDATED = "RISK_UPDATED"
+    RISK_ASSESSED = "RISK_ASSESSED"
+    RISK_TREATMENT_PLANNED = "RISK_TREATMENT_PLANNED"
+    RISK_SUBMITTED_FOR_REVIEW = "RISK_SUBMITTED_FOR_REVIEW"
+    RISK_TREATMENT_REVIEWED = "RISK_TREATMENT_REVIEWED"
     RISK_ACCEPTED = "RISK_ACCEPTED"
+    RISK_CLOSED = "RISK_CLOSED"
+    RISK_FINDING_LINKED = "RISK_FINDING_LINKED"
+    RISK_FINDING_UNLINKED = "RISK_FINDING_UNLINKED"
+    TREATMENT_ACTION_CREATED = "TREATMENT_ACTION_CREATED"
+    TREATMENT_ACTION_UPDATED = "TREATMENT_ACTION_UPDATED"
+    TREATMENT_ACTION_ASSIGNED = "TREATMENT_ACTION_ASSIGNED"
+    TREATMENT_ACTION_STATUS_CHANGED = "TREATMENT_ACTION_STATUS_CHANGED"
+    TREATMENT_ACTION_COMPLETED = "TREATMENT_ACTION_COMPLETED"
+    TREATMENT_ACTION_BLOCKED = "TREATMENT_ACTION_BLOCKED"
+    RISK_REVIEW_SCHEDULED = "RISK_REVIEW_SCHEDULED"
+    RISK_REVIEW_PERFORMED = "RISK_REVIEW_PERFORMED"
+    RESIDUAL_RISK_ASSESSED = "RESIDUAL_RISK_ASSESSED"
+    RISK_ACCEPTANCE_REVIEWED = "RISK_ACCEPTANCE_REVIEWED"
+    RISK_ESCALATED = "RISK_ESCALATED"
+    RISK_ESCALATION_RESOLVED = "RISK_ESCALATION_RESOLVED"
+    RISK_UPDATED = "RISK_UPDATED"
     RISK_TREATED = "RISK_TREATED"
     RISK_AI_DRAFT_GENERATED = "RISK_AI_DRAFT_GENERATED"
     RISK_AI_DRAFT_FAILED = "RISK_AI_DRAFT_FAILED"
@@ -249,16 +374,55 @@ class AuditAction(str, Enum):
     SOA_DECISION_UPDATED = "SOA_DECISION_UPDATED"
     SOA_VERIFIED = "SOA_VERIFIED"
     CONTROL_MAPPED = "CONTROL_MAPPED"
+    WORKFLOW_STARTED = "WORKFLOW_STARTED"
+    WORKFLOW_COMPLETED = "WORKFLOW_COMPLETED"
+    WORKFLOW_FAILED = "WORKFLOW_FAILED"
+    WORKFLOW_RECOVERED = "WORKFLOW_RECOVERED"
+    DATA_LIFECYCLE_DELETION = "DATA_LIFECYCLE_DELETION"
+    DATA_FILE_QUARANTINED = "DATA_FILE_QUARANTINED"
+    DOCUMENT_CLASSIFIED = "DOCUMENT_CLASSIFIED"
+    DOCUMENT_CLASSIFICATION_CORRECTED = "DOCUMENT_CLASSIFICATION_CORRECTED"
+    DOCUMENT_INDEXED = "DOCUMENT_INDEXED"
+    EVIDENCE_CREATED_FROM_PASSAGE = "EVIDENCE_CREATED_FROM_PASSAGE"
+    EVIDENCE_SUGGESTED = "EVIDENCE_SUGGESTED"
+    EVIDENCE_ACCEPTED = "EVIDENCE_ACCEPTED"
+    EVIDENCE_REJECTED = "EVIDENCE_REJECTED"
+    EVIDENCE_CONTROL_ASSOCIATED = "EVIDENCE_CONTROL_ASSOCIATED"
+    EVIDENCE_CONTROL_REMOVED = "EVIDENCE_CONTROL_REMOVED"
+    ASSET_CREATED = "ASSET_CREATED"
+    ASSET_UPDATED = "ASSET_UPDATED"
+    ASSET_STATUS_CHANGED = "ASSET_STATUS_CHANGED"
+    ASSET_ARCHIVED = "ASSET_ARCHIVED"
+    ASSET_RELATIONSHIP_ADDED = "ASSET_RELATIONSHIP_ADDED"
+    ASSET_RELATIONSHIP_REMOVED = "ASSET_RELATIONSHIP_REMOVED"
+    ASSET_RISK_LINKED = "ASSET_RISK_LINKED"
+    ASSET_RISK_UNLINKED = "ASSET_RISK_UNLINKED"
+    ASSET_CONTROL_LINKED = "ASSET_CONTROL_LINKED"
+    ASSET_CONTROL_UNLINKED = "ASSET_CONTROL_UNLINKED"
+    ASSET_EVIDENCE_LINKED = "ASSET_EVIDENCE_LINKED"
+    ASSET_EVIDENCE_UNLINKED = "ASSET_EVIDENCE_UNLINKED"
+    JOURNEY_CREATED = "JOURNEY_CREATED"
+    JOURNEY_STARTED = "JOURNEY_STARTED"
+    JOURNEY_STAGE_STARTED = "JOURNEY_STAGE_STARTED"
+    JOURNEY_STAGE_COMPLETED = "JOURNEY_STAGE_COMPLETED"
+    JOURNEY_STAGE_SKIPPED = "JOURNEY_STAGE_SKIPPED"
+    JOURNEY_STAGE_FAILED = "JOURNEY_STAGE_FAILED"
+    JOURNEY_WAITING_FOR_USER = "JOURNEY_WAITING_FOR_USER"
+    JOURNEY_PAUSED = "JOURNEY_PAUSED"
+    JOURNEY_RESUMED = "JOURNEY_RESUMED"
+    JOURNEY_RECOVERY_REQUIRED = "JOURNEY_RECOVERY_REQUIRED"
+    JOURNEY_CANCELLED = "JOURNEY_CANCELLED"
+    JOURNEY_COMPLETED = "JOURNEY_COMPLETED"
 
 
 class RiskLevel(str, Enum):
     """Qualitative risk categorization based on inherent/residual score."""
 
-    VERY_LOW = "Very Low"    # 1 - 4
-    LOW = "Low"              # 5 - 8
-    MEDIUM = "Medium"        # 9 - 14
-    HIGH = "High"            # 15 - 19
-    CRITICAL = "Critical"    # 20 - 25
+    VERY_LOW = "Very Low"  # 1 - 4
+    LOW = "Low"  # 5 - 8
+    MEDIUM = "Medium"  # 9 - 14
+    HIGH = "High"  # 15 - 19
+    CRITICAL = "Critical"  # 20 - 25
 
 
 def calculate_risk_level(score: int) -> RiskLevel:
@@ -272,4 +436,3 @@ def calculate_risk_level(score: int) -> RiskLevel:
     if score >= 5:
         return RiskLevel.LOW
     return RiskLevel.VERY_LOW
-

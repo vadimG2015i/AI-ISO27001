@@ -28,8 +28,18 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from iso_assistant.config import settings
-from iso_assistant.constants import AuthMethod, MembershipStatus, SecurityEventType, UserRole
-from iso_assistant.db.models import AuthSession, LocalUser, ProjectMembership, SecurityEvent
+from iso_assistant.constants import (
+    AuthMethod,
+    MembershipStatus,
+    SecurityEventType,
+    UserRole,
+)
+from iso_assistant.db.models import (
+    AuthSession,
+    LocalUser,
+    ProjectMembership,
+    SecurityEvent,
+)
 from iso_assistant.domain_config import UserContext
 from iso_assistant.security.password_hasher import PasswordHasher
 from iso_assistant.utils.logger import get_logger
@@ -44,6 +54,17 @@ GENERIC_SESSION_ERROR = "Invalid or expired session."
 _MAX_USERNAME_LENGTH = 64
 _SESSION_TOKEN_BYTES = 32  # 256 bits of entropy
 
+# A valid Argon2id hash of a value no real account uses. Verifying a candidate
+# against it keeps the unknown-user path's cost close to the real-verification
+# path, mitigating username-enumeration timing differences. It is not a secret.
+_DUMMY_PASSWORD_HASH = (
+    "$argon2id$v=19$m=65536,t=3,p=2$TYLAVacOVD8mgJldX/aiyA$"
+    "Ghe7OMgh0jXmQkbJ0XvcNZpod4irBOMcck8Ma65vYQM"
+)
+
+
+class UnauthorizedActionError(Exception):
+    """Raised when an unauthorized action is attempted, e.g., when a user has an inactive membership."""
 
 class AuthenticationError(Exception):
     """Raised when authentication cannot be completed.
@@ -218,6 +239,8 @@ class AuthenticationService:
             )
 
             if user is None:
+                # Equalize timing with the real-verification path.
+                self._passwords.verify_password(password, _DUMMY_PASSWORD_HASH)
                 self._record_failed_login(None, normalized, "unknown username")
                 self.db.commit()
                 raise AuthenticationError(GENERIC_LOGIN_ERROR)
@@ -241,6 +264,7 @@ class AuthenticationService:
                 user.failed_login_count = 0
 
             if user.auth_method != AuthMethod.LOCAL_PASSWORD.value or not user.password_hash:
+                self._passwords.verify_password(password, _DUMMY_PASSWORD_HASH)
                 self._record_failed_login(user, user.username, "non-local identity")
                 self.db.commit()
                 raise AuthenticationError(GENERIC_LOGIN_ERROR)

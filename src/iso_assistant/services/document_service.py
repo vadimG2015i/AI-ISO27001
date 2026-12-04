@@ -318,6 +318,48 @@ class DocumentService:
         return doc
 
     @classmethod
+    def read_document_bytes(
+        cls,
+        db: Session,
+        document_id: str,
+        user_context: UserContext | None = None,
+    ) -> bytes:
+        """Return the stored source bytes for a document after access checks.
+
+        The path is resolved inside the configured upload directory. Symlinks and
+        paths outside that directory are rejected. No path or storage detail is
+        included in raised errors.
+        """
+        user_context = require_trusted_context(user_context, db=db)
+        user_context.require_permission(Permission.VIEW_PROJECT)
+
+        doc = DocumentRepository.find_by_id(db, document_id)
+        if doc is None:
+            raise DocumentValidationError("Document not found.")
+        user_context.require_project_access(doc.project_id)
+
+        if not doc.stored_path:
+            raise DocumentValidationError("Document content is not available.")
+
+        raw_path = Path(doc.stored_path)
+        allowed_base = Path(settings.upload_dir).resolve()
+        candidate = (allowed_base / raw_path) if not raw_path.is_absolute() else raw_path
+        try:
+            resolved = candidate.resolve()
+        except OSError as err:
+            raise DocumentValidationError("Document content is not available.") from err
+
+        if resolved == allowed_base or not resolved.is_relative_to(allowed_base):
+            raise DocumentValidationError("Document content is not available.")
+        if not resolved.is_file():
+            raise DocumentValidationError("Document content is not available.")
+
+        try:
+            return resolved.read_bytes()
+        except OSError as err:
+            raise DocumentValidationError("Document content is not available.") from err
+
+    @classmethod
     def list_documents(
         cls,
         db: Session,
