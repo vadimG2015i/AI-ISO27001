@@ -1,0 +1,4 @@
+Command: python docs\reports\milestone_7_8\task_7_8_4_r6_a\T7_verify_package_r6_a.py docs\reports\milestone_7_8\task_7_8_4_r6_a --manifest TASK_7_8_4_R6_A_MANIFEST.txt --bundle TASK_7_8_4_R6_A_COMPLETE_BUNDLE.md
+embedded=29 external=2 problems=0
+exit=0
+exit=0

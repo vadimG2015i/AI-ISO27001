@@ -1,0 +1,14 @@
+﻿Archive inventory (supplied src.zip; no src(2).zip present)
+archive: C:\projects\backup\1511\AI-ISO27001\src.zip
+size: 5285289 bytes
+extracted files: 617
+tests/ present: False
+docs/reports/milestone_7_8/r1_appendices present: False
+src/iso_assistant/services/project_service.py present: False
+archive SCHEMA_VERSION: 3
+archive migration count: 3
+archive uq_projects_name_org occurrences: 0
+archive docs files: 264
+
+Note: the task references src(2).zip; only src.zip exists in the workspace.
+Classification for the name difference: NOT_VERIFIABLE (exact file absent).

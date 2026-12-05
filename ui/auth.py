@@ -618,6 +618,7 @@ def render_sidebar(trusted: TrustedSession, project: AccessibleProject | None) -
                     "Document Workspace",
                     "Control Monitoring",
                     "Asset Inventory",
+                    "ISMS Governance",
                     "Automation Center",
                     "ISO Controls",
                     "Gap Analysis",

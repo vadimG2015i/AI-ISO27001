@@ -30,6 +30,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Testing & QA Strategy (`docs/TESTING.md`)**:
   - Status of Phase 1 suite (38 passed, 2 skipped on Windows) and test specifications for Phase 2 implementation.
 
+## [Unreleased] - Milestone 7.10 Architecture Consolidation & Contract Hardening
+
+### Added
+- Immutable ISMS governance service facade; governance UI now resolves objectives, internal audits, corrective actions, management reviews and dashboard services through one explicit boundary.
+- Versioned document-intelligence pipeline contract v1.0 with typed ingestion, indexing and passage-evidence stage results, safe errors and partial-completion semantics.
+- Twelve-workflow service/page boundary contract inventory and parameterized dispatch-boundary tests.
+- Pydantic v2 `model_copy(update=...)` cleanup for the identified automation workflow test.
+- Milestone 7.10 architecture, task specifications, completion reports and acceptance matrix.
+- Missing Milestone 7.9 architecture, completion, test-evidence, acceptance and residual-action documents from the Library delivery package.
+
+### Verification
+- Focused regression: 193 passed, 11 skipped, 0 failed.
+- Python compilation passed.
+- Full repository regression, Ruff and browser acceptance remain unverified in the preparation environment; see `docs/reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md`.
+
+## [Unreleased] - Milestone 7.9 ISMS Governance & Continual Improvement
+
+### Added
+- ISMS objectives and measurements, risk-based internal audit, nonconformity/corrective-action lifecycle, management review and continual-improvement dashboard documentation and implementation evidence.
+- Governance architecture, task completion reports, test evidence, acceptance matrix and residual-action register.
+- Additive database migration 17 and governance service/UI implementation (see the Milestone 7.9 completion and closure reports).
+
+### Verification
+- Historical final closure reports 2520 passed, 23 skipped, 0 failed after 7.9 hardening. See `docs/reports/TASK_7_9_FINAL_CLOSURE_REPORT.md`.
+
 ---
 
 ## [0.1.0] - 2026-11-06 - Phase 1: Document Ingestion & Storage Baseline

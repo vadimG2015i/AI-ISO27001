@@ -60,8 +60,13 @@ class AuditLogger:
             entity_type=entity_type,
             entity_id=entity_id,
             performed_by=performed_by,
-            previous_state=json.dumps(previous_state) if previous_state else None,
-            new_state=json.dumps(new_state) if new_state else None,
+            # Preserve an explicitly supplied empty snapshot: ``{}`` means
+            # the entity state was observed and contained no fields, whereas
+            # ``None`` means that no snapshot was supplied.
+            previous_state=(
+                json.dumps(previous_state) if previous_state is not None else None
+            ),
+            new_state=json.dumps(new_state) if new_state is not None else None,
             comment=comment,
             timestamp=datetime.now(UTC),
         )

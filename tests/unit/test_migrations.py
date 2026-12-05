@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import pytest
-from sqlalchemy import create_engine, text
+from sqlalchemy import create_engine, inspect, text
 
 from iso_assistant.db.migrations import (
     MIGRATIONS,
@@ -120,3 +120,63 @@ def test_verify_integrity_ok_on_fresh_database():
     result = verify_integrity(engine)
     assert result["ok"] is True
     assert result["integrity_check"] == ["ok"]
+
+
+def test_migration_16_creates_isms_objective_governance_tables():
+    engine = _engine()
+    result = apply_migrations(engine, target=16)
+    assert result.to_version == 16
+    tables = set(inspect(engine).get_table_names())
+    assert {
+        "isms_objectives",
+        "isms_objective_revisions",
+        "isms_objective_metrics",
+        "isms_objective_measurements",
+        "isms_objective_links",
+    }.issubset(tables)
+    assert verify_integrity(engine)["ok"] is True
+
+
+def test_migration_16_upgrades_a_version_15_database():
+    engine = _engine()
+    apply_migrations(engine, target=15)
+    before = set(inspect(engine).get_table_names())
+    assert "isms_objectives" not in before
+    result = apply_migrations(engine, target=16)
+    after = set(inspect(engine).get_table_names())
+    assert result.applied == (16,)
+    assert {
+        "isms_objectives",
+        "isms_objective_revisions",
+        "isms_objective_metrics",
+        "isms_objective_measurements",
+        "isms_objective_links",
+    }.issubset(after)
+    assert verify_integrity(engine)["ok"] is True
+
+
+def test_migration_17_creates_audit_capa_and_management_review_tables():
+    engine = _engine()
+    result = apply_migrations(engine)
+    assert result.to_version == 17
+    tables = set(inspect(engine).get_table_names())
+    assert {
+        "internal_audit_programs", "internal_audit_engagements", "internal_audit_assignments",
+        "internal_audit_criterion_results", "internal_audit_findings", "isms_nonconformities",
+        "isms_corrective_actions", "isms_management_reviews", "isms_management_review_snapshots",
+        "isms_management_review_decisions", "isms_management_review_decision_links",
+        "isms_governance_evidence_links", "internal_audit_program_coverage_links",
+        "internal_audit_engagement_scope_links",
+    }.issubset(tables)
+    assert verify_integrity(engine)["ok"] is True
+
+
+def test_migration_17_upgrades_a_version_16_database_without_dropping_existing_tables():
+    engine = _engine()
+    apply_migrations(engine, target=16)
+    before = set(inspect(engine).get_table_names())
+    result = apply_migrations(engine, target=17)
+    after = set(inspect(engine).get_table_names())
+    assert result.applied == (17,)
+    assert before.issubset(after)
+    assert verify_integrity(engine)["ok"] is True

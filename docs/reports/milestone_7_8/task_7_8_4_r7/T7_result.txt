@@ -1,0 +1,8 @@
+TASK 7.8.4-R7 T7 RESULT RECORD
+STATUS=NOT RUN
+stdout=NONE
+exit_code=NONE
+reason=Runtime verifier execution was not authorized after the user selected read-only/static continuation.
+provenance=This is an explicit non-execution record, not verifier output or a successful result.
+final_manifest_binding=NOT VERIFIED
+final_bundle_binding=NOT VERIFIED

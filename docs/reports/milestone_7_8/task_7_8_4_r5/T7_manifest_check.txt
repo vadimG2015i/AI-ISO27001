@@ -1,0 +1,11 @@
+{
+  "artifacts": 10,
+  "hash_verified": 10,
+  "included_in_bundle": 10,
+  "manifest_included": true,
+  "sidecar_ok": true,
+  "bundle_bytes": 67980,
+  "bundle_sha256": "6C14DC1B50D199486EB2BA140F8A6F38DE02FA08E2A1CB2A84B7290682508EC1",
+  "manifest_sha256": "6BDC8D501B6346DF19DF860044BE75BEF46E7A09DCC6BC9B6A3EF57AD5ED8422",
+  "sidecar_sha256": "56898D48DE3D7790E54948F6863C6E4EB0E8AD78FAB6D31B54F9DEA1131B9994"
+}

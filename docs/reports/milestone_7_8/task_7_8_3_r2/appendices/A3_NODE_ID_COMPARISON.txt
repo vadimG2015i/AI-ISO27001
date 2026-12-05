@@ -1,0 +1,62 @@
+TASK 7.8.3-R2 A3 - NODE ID COMPARISON
+
+Sources
+  A1: docs/reports/milestone_7_8/task_7_8_3_r1/appendices/A1_collect_only.txt
+  B4: docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B4_TASK_7_8_3_full_regression.txt
+
+Selection
+  A1 command: pytest tests/unit tests/integration --collect-only -q --continue-on-collection-errors --tb=line -p no:cacheprovider
+  B4 command: pytest tests/unit tests/integration -q --continue-on-collection-errors --tb=line -p no:cacheprovider
+  Same testpaths (tests/unit, tests/integration), same pytest 9.2.0, same interpreter, same working tree.
+  Deselected: 0 in both (no -k / -m / --deselect).
+
+Counts
+  A1 collected node IDs: 2030
+  A1 collection-error entries: 19
+  A1 collect summary also reports: 4 skipped (module-level skips, not counted as items)
+  B4 failed node IDs: 8
+  B4 error node IDs: 27 (19 file-level collection errors + 8 node-level setup errors)
+  B4 passed node IDs: NOT AVAILABLE (quiet mode)
+  B4 skipped node IDs: NOT AVAILABLE (quiet mode)
+  B4 outcomes: 1996 passed + 22 skipped + 8 failed = 2026
+
+Set comparisons (all directly verified)
+  B4 failed IDs present in A1: 8 / 8
+  B4 node-level error IDs present in A1: 8 / 8
+  B4 file-level error entries identical to A1 error entries: 19 / 19
+
+B4 failed IDs (all in A1)
+  tests/unit/runtime/test_default_analyzer.py::test_mock_provider_fails_closed
+  tests/unit/runtime/test_default_analyzer.py::test_unsupported_provider_fails_closed
+  tests/unit/runtime/test_default_analyzer.py::test_ollama_provider_builds_analyzer
+  tests/unit/runtime/test_default_analyzer.py::test_ollama_requires_base_url
+  tests/unit/runtime/test_default_analyzer.py::test_ollama_requires_model
+  tests/unit/runtime/test_default_analyzer.py::test_invalid_provider_value_fails_closed
+  tests/unit/test_config_safety.py::test_invalid_ollama_url_is_rejected_without_leaking_secret
+  tests/unit/test_diagnostics_service.py::test_ai_configuration_check_does_not_use_network
+
+B4 node-level error IDs (all in A1, all setup errors)
+  tests/integration/browser/test_backup_restore_browser_journeys.py::test_admin_backup_restore_journey
+  tests/integration/browser/test_backup_restore_browser_journeys.py::test_auditor_cannot_access_admin_controls
+  tests/integration/browser/test_streamlit_browser_smoke.py::test_browser_smoke_all_modules
+  tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_admin_full_browser_journey
+  tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_persisted_document_browser_journey
+  tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_document_workspace_browser_journey
+  tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_document_workspace_read_only_browser_scenario
+  tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_rbac_and_negative_browser_scenarios
+
+Modules with 0 collected node IDs in A1 (module-level pytest.importorskip("streamlit"))
+  tests/integration/ui/test_compliance_workspace.py
+  tests/integration/ui/test_create_project_ui.py
+  tests/integration/ui/test_navigation_ui.py
+  tests/integration/ui/test_project_switch_isolation_apptest.py
+  Direct evidence: appendices/C2_module_level_skips.txt -> "4 skipped in 0.05s"
+
+Parameterization
+  tests/unit/ui/test_context_isolation.py: 9 functions, 1 parametrized x3 -> 11 collected cases (A2_new_tests_collect.txt).
+  No other new parameterization. No existing test was renamed or removed.
+
+Unresolved
+  Passed/skipped node IDs cannot be listed from B4 (quiet mode). The 18 non-module-level
+  skipped outcomes are inferred as 22 total skipped minus 4 module-level skips; their
+  individual IDs are NOT AVAILABLE without a non-quiet rerun (not performed).

@@ -1,0 +1,7 @@
+# TASK 7.10.V / 7.10.V-F — SHA-256 Manifest
+# Format: <sha256>  <bytes>  <path>
+# Generated 2026-12-05 (UTC) on branch feature/milestone-7-10, HEAD 66c94f8d1721abc62bd17c7ed06cdea723ffe7ad
+
+915563e3a132eac7e42973c85e7482ce2b275ce3048d5c832837a498fcba5fd8  9488   docs/reports/TASK_7_10_V_DEPENDENCY_INTEGRITY_REPORT.md
+bad2de8c998326272dac9464e1e59fa29561e7605f3110b7b49a552a6c6b8ee3  17937  docs/reports/TASK_7_10_V_APPENDIX_A_test_isms_governance_service.md
+9716409cb70a84077e4de863468067928b874864a6636ad740b6a58141f97bdc  18125  tests/unit/governance/test_isms_governance_service.py

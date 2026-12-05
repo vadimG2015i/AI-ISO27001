@@ -1,0 +1,13 @@
+﻿tests/unit/ui/test_context_isolation.py::test_switch_from_a_to_b_removes_every_a_scoped_key
+tests/unit/ui/test_context_isolation.py::test_switch_to_b_does_not_expose_a_document
+tests/unit/ui/test_context_isolation.py::test_global_and_auth_state_survive_every_switch
+tests/unit/ui/test_context_isolation.py::test_document_switch_isolates_document_state_but_keeps_project
+tests/unit/ui/test_context_isolation.py::test_widget_keys_are_isolated_per_project_and_document
+tests/unit/ui/test_context_isolation.py::test_repeated_switches_never_accumulate_scoped_state[sequence0]
+tests/unit/ui/test_context_isolation.py::test_repeated_switches_never_accumulate_scoped_state[sequence1]
+tests/unit/ui/test_context_isolation.py::test_repeated_switches_never_accumulate_scoped_state[sequence2]
+tests/unit/ui/test_context_isolation.py::test_clear_project_context_is_idempotent
+tests/unit/ui/test_context_isolation.py::test_every_inventoried_prefix_is_detected
+tests/unit/ui/test_context_isolation.py::test_unknown_keys_are_not_treated_as_scoped
+
+11 tests collected in 0.25s

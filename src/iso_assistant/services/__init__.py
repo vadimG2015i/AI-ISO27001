@@ -32,6 +32,11 @@ from iso_assistant.services.data_lifecycle_service import (
     ReconciliationResult,
     lifecycle_map,
 )
+from iso_assistant.services.isms_governance_service import ISMSGovernanceService
+from iso_assistant.services.internal_audit_service import InternalAuditService
+from iso_assistant.services.corrective_action_service import CorrectiveActionService
+from iso_assistant.services.management_review_service import ManagementReviewService
+from iso_assistant.services.governance_dashboard_service import GovernanceDashboardService
 from iso_assistant.services.document_service import DocumentService
 from iso_assistant.services.gap_analysis import GapAnalysisService
 from iso_assistant.services.report_service import ReportService
@@ -52,6 +57,8 @@ from iso_assistant.services.workflow_recovery_service import (
     WorkflowRecoveryService,
     WorkflowRunRecoveryDiagnostics,
 )
+
+from iso_assistant.services.governance_facade import GovernanceServiceFacade, get_governance_services, governance_services
 
 __all__ = [
     "RECOVERY_ACTIVE",
@@ -88,4 +95,12 @@ __all__ = [
     "WorkflowRunNotFoundError",
     "WorkflowRunRecoveryDiagnostics",
     "lifecycle_map",
+    "ISMSGovernanceService",
+    "InternalAuditService",
+    "CorrectiveActionService",
+    "ManagementReviewService",
+    "GovernanceDashboardService",
+    "GovernanceServiceFacade",
+    "get_governance_services",
+    "governance_services",
 ]

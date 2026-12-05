@@ -1,0 +1,240 @@
+# TASK 7.8.4-R8 initial Git state
+
+Captured before creating any R8 files.
+Branch: feature/document-ingestion
+HEAD: 6616788c5d4cd59bc9c989ad10a8fcd5c7157354
+Staged tracked files: 0
+Modified tracked files: 40
+Untracked paths: 1511
+
+## Exact `git status --short` output
+
+ M .env.example
+ M README.md
+ D docs/AI_PIPELINE.md
+ D docs/ARCHITECTURE.md
+ D docs/AUTOMATION_ENGINE_SPECIFICATION.md
+ D docs/DATABASE.md
+ D docs/PHASE1_SPECIFICATION.md
+ D docs/PHASE2_SPECIFICATION.md
+ D docs/PHASE3_SPECIFICATION.md
+ D docs/SECURITY.md
+ D docs/TESTING.md
+ M pyproject.toml
+ M src/iso_assistant/cli.py
+ M src/iso_assistant/config.py
+ M src/iso_assistant/constants.py
+ M src/iso_assistant/db/__init__.py
+ M src/iso_assistant/db/connection.py
+ M src/iso_assistant/db/models.py
+ M src/iso_assistant/db/repository.py
+ M src/iso_assistant/domain_config.py
+ M src/iso_assistant/extractors/base.py
+ M src/iso_assistant/extractors/docx_extractor.py
+ M src/iso_assistant/extractors/pdf_extractor.py
+ M src/iso_assistant/extractors/xlsx_extractor.py
+ M src/iso_assistant/security/authentication.py
+ M src/iso_assistant/services/__init__.py
+ M src/iso_assistant/services/document_service.py
+ M src/iso_assistant/services/gap_analysis.py
+ M src/iso_assistant/soa/models.py
+ M src/iso_assistant/soa/service.py
+ M src/iso_assistant/utils/logger.py
+ M tests/conftest.py
+ M tests/unit/test_document_pipeline.py
+ M tests/unit/test_migration_and_safety.py
+ M tests/unit/test_risk_service.py
+ M tests/unit/test_security.py
+ M ui/app.py
+ M ui/auth.py
+ M ui/evidence.py
+ M "ui/pages/4_\360\237\223\213_Statement_of_Applicability.py"
+?? .kilo/
+?? TASK_6.1.7.3_EXECUTION_STATE_OBSERVER_DESIGN.md
+?? TASK_6.6.1_SOURCE_DELIVERY.md
+?? TASK_6.6.3_SOURCE_PRODUCTION.md
+?? _evidence_05_6a_final/
+?? _evidence_06_2_7/
+?? data/exports/
+?? docs/ACCEPTANCE_MATRIX.md
+?? docs/CLI_BACKUP_RESTORE.md
+?? docs/DATABASE_MIGRATIONS.md
+?? docs/DEPLOYMENT.md
+?? docs/DOCUMENTATION_INDEX.md
+?? docs/IMPLEMENTATION_STATUS.md
+?? docs/INSTALLATION.md
+?? docs/MASTER_ROADMAP.md
+?? docs/MILESTONE_7_PRODUCT_ROADMAP.md
+?? docs/OPERATIONS_RUNBOOK.md
+?? docs/RECOVERY.md
+?? docs/REQUIREMENTS_TRACEABILITY.md
+?? docs/SUPPORTED_ENVIRONMENTS.md
+?? docs/UPGRADE.md
+?? docs/USER_GUIDE_BACKUP_RESTORE.md
+?? docs/architecture/
+?? docs/deployment/
+?? docs/guides/
+?? docs/operations/
+?? docs/reports/
+?? isolation_test.py
+?? src/iso_assistant/analysis/
+?? src/iso_assistant/asset/
+?? src/iso_assistant/automation/
+?? src/iso_assistant/backup_cli.py
+?? src/iso_assistant/db/migrations.py
+?? src/iso_assistant/db/workflow_repository.py
+?? src/iso_assistant/journey/
+?? src/iso_assistant/llm/
+?? src/iso_assistant/reports/
+?? src/iso_assistant/risk/
+?? src/iso_assistant/runtime/
+?? src/iso_assistant/services/assessment_report_export_service.py
+?? src/iso_assistant/services/assessment_report_service.py
+?? src/iso_assistant/services/asset_inventory_service.py
+?? src/iso_assistant/services/automation_center_service.py
+?? src/iso_assistant/services/automation_service.py
+?? src/iso_assistant/services/backup_operations_service.py
+?? src/iso_assistant/services/backup_restore_app_service.py
+?? src/iso_assistant/services/backup_set_service.py
+?? src/iso_assistant/services/compliance_assessment_service.py
+?? src/iso_assistant/services/data_integrity_app_service.py
+?? src/iso_assistant/services/data_integrity_service.py
+?? src/iso_assistant/services/data_lifecycle_service.py
+?? src/iso_assistant/services/database_backup_service.py
+?? src/iso_assistant/services/diagnostics_service.py
+?? src/iso_assistant/services/document_intelligence_service.py
+?? src/iso_assistant/services/document_taxonomy.py
+?? src/iso_assistant/services/document_workspace_service.py
+?? src/iso_assistant/services/findings_service.py
+?? src/iso_assistant/services/journey_orchestrator_service.py
+?? src/iso_assistant/services/passage_evidence_service.py
+?? src/iso_assistant/services/project_service.py
+?? src/iso_assistant/services/readiness_service.py
+?? src/iso_assistant/services/restore_activation_service.py
+?? src/iso_assistant/services/restore_staging_service.py
+?? src/iso_assistant/services/risk_assessment_service.py
+?? src/iso_assistant/services/risk_governance_service.py
+?? src/iso_assistant/services/upgrade_service.py
+?? src/iso_assistant/services/workflow_history_service.py
+?? src/iso_assistant/services/workflow_persistence_observer.py
+?? src/iso_assistant/services/workflow_recovery_service.py
+?? src/iso_assistant/soa/implementation_service.py
+?? src/iso_assistant/utils/correlation.py
+?? src/iso_assistant/verification/
+?? tasks/
+?? tests/fixtures/
+?? tests/integration/analysis/
+?? tests/integration/automation/
+?? tests/integration/browser/
+?? tests/integration/compliance_workspace/
+?? tests/integration/llm/
+?? tests/integration/llm_live/
+?? tests/integration/services/
+?? tests/integration/test_assessment_reports_ui.py
+?? tests/integration/test_backup_cli.py
+?? tests/integration/test_backup_operations_service.py
+?? tests/integration/test_backup_restore_ui.py
+?? tests/integration/test_backup_restore_workspace.py
+?? tests/integration/test_backup_set_service.py
+?? tests/integration/test_compliance_assessment_e2e.py
+?? tests/integration/test_control_implementation_chain.py
+?? tests/integration/test_criterion_provenance_e2e.py
+?? tests/integration/test_data_integrity_ui.py
+?? tests/integration/test_data_integrity_workspace.py
+?? tests/integration/test_deployment_upgrade.py
+?? tests/integration/test_e2e_assessment_pipeline.py
+?? tests/integration/test_findings_review_ui.py
+?? tests/integration/test_operational_acceptance.py
+?? tests/integration/test_restore_activation_service.py
+?? tests/integration/test_restore_staging_service.py
+?? tests/integration/test_risk_e2e_journey.py
+?? tests/integration/test_risk_register_ui.py
+?? tests/integration/test_soa_assessment_integration.py
+?? tests/integration/test_task_05_6a_streamlit_shell.py
+?? tests/integration/test_task_05_6b_e2e_08c2_valid_pdf.py
+?? tests/integration/test_task_05_6b_evidence_ui.py
+?? tests/integration/test_task_6_3_8_operator_journey.py
+?? tests/integration/test_ui_rbac.py
+?? tests/integration/ui/
+?? tests/unit/analysis/
+?? tests/unit/automation/
+?? tests/unit/journey/
+?? tests/unit/llm/
+?? tests/unit/reports/
+?? tests/unit/risk/
+?? tests/unit/runtime/
+?? tests/unit/services/
+?? tests/unit/test_ai_provider_selection.py
+?? tests/unit/test_ai_schema_migration.py
+?? tests/unit/test_authentication.py
+?? tests/unit/test_automation_center_service.py
+?? tests/unit/test_automation_service.py
+?? tests/unit/test_backup_cli.py
+?? tests/unit/test_backup_operations_service.py
+?? tests/unit/test_backup_restore_app_service.py
+?? tests/unit/test_backup_set_service.py
+?? tests/unit/test_bootstrap.py
+?? tests/unit/test_cli_startup.py
+?? tests/unit/test_config.py
+?? tests/unit/test_config_safety.py
+?? tests/unit/test_control_implementation_migration.py
+?? tests/unit/test_control_implementation_service.py
+?? tests/unit/test_control_mapping.py
+?? tests/unit/test_control_monitoring_service.py
+?? tests/unit/test_correlation.py
+?? tests/unit/test_data_integrity_app_service.py
+?? tests/unit/test_data_integrity_service.py
+?? tests/unit/test_data_lifecycle_service.py
+?? tests/unit/test_database_backup_service.py
+?? tests/unit/test_diagnostics_cli.py
+?? tests/unit/test_diagnostics_runtime_smoke.py
+?? tests/unit/test_diagnostics_service.py
+?? tests/unit/test_document_intelligence_service.py
+?? tests/unit/test_domain_config.py
+?? tests/unit/test_e2e08_cleanup_helpers.py
+?? tests/unit/test_e2e08_runtime_context.py
+?? tests/unit/test_e2e08_smoke.py
+?? tests/unit/test_e2e_harness_integrity.py
+?? tests/unit/test_export_download_path.py
+?? tests/unit/test_gap_analysis_service.py
+?? tests/unit/test_helpers.py
+?? tests/unit/test_identity_models.py
+?? tests/unit/test_logging.py
+?? tests/unit/test_migrations.py
+?? tests/unit/test_ollama_provider.py
+?? tests/unit/test_passage_evidence_service.py
+?? tests/unit/test_provenance_extraction.py
+?? tests/unit/test_readiness_service.py
+?? tests/unit/test_restore_activation_service.py
+?? tests/unit/test_restore_staging_service.py
+?? tests/unit/test_risk_treatment_migration.py
+?? tests/unit/test_security_regression.py
+?? tests/unit/test_soa_lifecycle.py
+?? tests/unit/test_task_05_4_ai_integrity.py
+?? tests/unit/test_task_05_5_db_integrity.py
+?? tests/unit/test_task_05_6b_e2e_34_session_revocation.py
+?? tests/unit/test_upgrade_service.py
+?? tests/unit/test_user_context_factory.py
+?? tests/unit/test_user_management.py
+?? tests/unit/test_user_management_cli.py
+?? tests/unit/test_workflow_correlation.py
+?? tests/unit/test_workflow_history_and_concurrency.py
+?? tests/unit/test_workflow_persistence.py
+?? tests/unit/test_workflow_recovery_service.py
+?? tests/unit/ui/
+?? tests/unit/verification/
+?? ui/assessment_reports.py
+?? ui/asset_inventory.py
+?? ui/automation_center.py
+?? ui/backup_restore.py
+?? ui/compliance_workspace.py
+?? ui/compliance_workspace_helpers.py
+?? ui/context.py
+?? ui/control_monitoring.py
+?? ui/control_monitoring_contracts.py
+?? ui/data_integrity.py
+?? ui/document_workspace.py
+?? ui/findings_review.py
+?? ui/navigation.py
+?? ui/risk_register.py
+?? ui/runtime.py

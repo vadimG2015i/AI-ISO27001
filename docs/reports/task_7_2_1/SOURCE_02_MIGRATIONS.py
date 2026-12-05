@@ -1,0 +1,524 @@
+"""Minimal, versioned, SQLite-safe schema migration mechanism (Milestone 6.4.6).
+
+The project deliberately does not depend on Alembic. This module provides the
+smallest reliable mechanism that satisfies the deployment/upgrade contract:
+
+* a ``schema_migrations`` table records every applied migration exactly once;
+* migrations are ordered, explicit and idempotent (a completed migration is never
+  re-applied);
+* each migration runs in its own transaction together with its bookkeeping row,
+  so a failure leaves no half-applied migration and no silent drift;
+* a database whose recorded version is newer than the code (``downgrade``) is
+  rejected with an explicit, actionable error;
+* integrity is verified with SQLite ``PRAGMA integrity_check`` and
+  ``foreign_key_check`` after migration.
+
+The module never drops tables or columns and never performs destructive data
+transformations. Additive, backward-compatible changes belong in the model
+metadata; this mechanism versions them.
+"""
+
+from __future__ import annotations
+
+import hashlib
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Any
+
+from sqlalchemy import text
+from sqlalchemy.engine import Connection, Engine
+
+from iso_assistant.utils.logger import get_logger
+
+logger = get_logger(__name__)
+
+__all__ = [
+    "MIGRATIONS",
+    "SCHEMA_VERSION",
+    "IncompatibleSchemaError",
+    "Migration",
+    "MigrationError",
+    "MigrationResult",
+    "apply_migrations",
+    "ensure_migrations_table",
+    "get_applied_migrations",
+    "get_schema_version",
+    "pending_migrations",
+    "verify_integrity",
+]
+
+# Bump this constant (and append a Migration) whenever the model changes in a
+# way that requires an explicit, versioned migration step.
+SCHEMA_VERSION = 3
+
+_MIGRATIONS_TABLE = "schema_migrations"
+
+
+class MigrationError(RuntimeError):
+    """Raised when a migration cannot be applied; the schema is left unchanged."""
+
+
+class IncompatibleSchemaError(MigrationError):
+    """Raised when the database schema is newer than the running code."""
+
+
+@dataclass(frozen=True)
+class Migration:
+    """One ordered, named migration step.
+
+    ``func`` receives the active :class:`Connection`; it must not commit or
+    close it. The caller wraps ``func`` and the bookkeeping insert in one
+    transaction.
+    """
+
+    version: int
+    name: str
+    func: Callable[[Connection], None]
+
+
+@dataclass(frozen=True)
+class MigrationResult:
+    """Explicit, structured outcome of a migration run."""
+
+    from_version: int
+    to_version: int
+    applied: tuple[int, ...]
+    skipped: tuple[int, ...]
+    pending: tuple[int, ...]
+    dry_run: bool
+    integrity: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def changed(self) -> bool:
+        return bool(self.applied)
+
+
+def _baseline(_conn: Connection) -> None:
+    """Version 1 baseline: tables are created from model metadata.
+
+    Kept as an explicit no-op so a fresh database and a pre-versioning database
+    both converge on the same recorded version without touching data.
+    """
+
+    return
+
+
+def _document_intelligence(conn: Connection) -> None:
+    """Version 2: document classification, sections and passages (7.1.2).
+
+    Additive and idempotent. ``CREATE TABLE IF NOT EXISTS`` keeps fresh
+    databases (where ``Base.metadata.create_all`` already created the tables)
+    and pre-existing databases on the same schema without touching data.
+    """
+
+    conn.execute(
+        text(
+            "CREATE TABLE IF NOT EXISTS document_classifications ("
+            "id VARCHAR(36) NOT NULL PRIMARY KEY, "
+            "project_id VARCHAR(36) NOT NULL, "
+            "document_id VARCHAR(36) NOT NULL, "
+            "category VARCHAR(64) NOT NULL, "
+            "secondary_categories TEXT NOT NULL DEFAULT '[]', "
+            "confidence FLOAT, "
+            "method VARCHAR(32) NOT NULL DEFAULT 'RULE', "
+            "explanation TEXT, "
+            "status VARCHAR(32) NOT NULL DEFAULT 'PENDING', "
+            "review_status VARCHAR(32) NOT NULL DEFAULT 'PROPOSED', "
+            "provider VARCHAR(32), "
+            "model VARCHAR(128), "
+            "classifier_version VARCHAR(32) NOT NULL DEFAULT '1.0', "
+            "reviewed_by VARCHAR(128), "
+            "reviewed_at DATETIME, "
+            "created_at DATETIME NOT NULL, "
+            "updated_at DATETIME NOT NULL, "
+            "FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE, "
+            "FOREIGN KEY(document_id) REFERENCES documents(id) ON DELETE CASCADE)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE UNIQUE INDEX IF NOT EXISTS "
+            "uq_document_classification_document "
+            "ON document_classifications(document_id)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_document_classifications_project "
+            "ON document_classifications(project_id)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE TABLE IF NOT EXISTS document_sections ("
+            "id VARCHAR(36) NOT NULL PRIMARY KEY, "
+            "project_id VARCHAR(36) NOT NULL, "
+            "document_id VARCHAR(36) NOT NULL, "
+            "section_key VARCHAR(64) NOT NULL, "
+            "title VARCHAR(255), "
+            "level INTEGER NOT NULL DEFAULT 0, "
+            "parent_key VARCHAR(64), "
+            "order_index INTEGER NOT NULL DEFAULT 0, "
+            "start_offset INTEGER NOT NULL, "
+            "end_offset INTEGER NOT NULL, "
+            "page_number INTEGER, "
+            "extraction_version VARCHAR(32) NOT NULL DEFAULT '1.0', "
+            "created_at DATETIME NOT NULL, "
+            "FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE, "
+            "FOREIGN KEY(document_id) REFERENCES documents(id) ON DELETE CASCADE)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE UNIQUE INDEX IF NOT EXISTS uq_document_section_key "
+            "ON document_sections(document_id, section_key)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_document_sections_document_order "
+            "ON document_sections(document_id, order_index)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_document_sections_project "
+            "ON document_sections(project_id)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE TABLE IF NOT EXISTS document_passages ("
+            "id VARCHAR(36) NOT NULL PRIMARY KEY, "
+            "project_id VARCHAR(36) NOT NULL, "
+            "document_id VARCHAR(36) NOT NULL, "
+            "section_key VARCHAR(64), "
+            "passage_key VARCHAR(64) NOT NULL, "
+            "text TEXT NOT NULL, "
+            "order_index INTEGER NOT NULL DEFAULT 0, "
+            "start_offset INTEGER NOT NULL, "
+            "end_offset INTEGER NOT NULL, "
+            "page_number INTEGER, "
+            "content_hash VARCHAR(64) NOT NULL, "
+            "segmentation_version VARCHAR(32) NOT NULL DEFAULT '1.0', "
+            "created_at DATETIME NOT NULL, "
+            "FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE, "
+            "FOREIGN KEY(document_id) REFERENCES documents(id) ON DELETE CASCADE)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE UNIQUE INDEX IF NOT EXISTS uq_document_passage_key "
+            "ON document_passages(document_id, passage_key)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_document_passages_document_order "
+            "ON document_passages(document_id, order_index)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_document_passages_project_order "
+            "ON document_passages(project_id, order_index)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_document_passages_section "
+            "ON document_passages(section_key)"
+        )
+    )
+
+
+def _passage_evidence(conn: Connection) -> None:
+    """Version 3: passage-backed evidence and control links (7.2.1).
+
+    Additive and idempotent. Existing ``evidence`` and
+    ``control_evidence_links`` tables are not modified. The new tables preserve
+    an immutable source snapshot so reprocessing cannot silently rewrite the
+    passage behind accepted evidence.
+    """
+
+    conn.execute(
+        text(
+            "CREATE TABLE IF NOT EXISTS passage_evidence ("
+            "id VARCHAR(36) NOT NULL PRIMARY KEY, "
+            "project_id VARCHAR(36) NOT NULL, "
+            "document_id VARCHAR(36), "
+            "passage_id VARCHAR(36), "
+            "finding_id VARCHAR(36), "
+            "passage_key VARCHAR(64) NOT NULL, "
+            "section_key VARCHAR(64), "
+            "source_quote TEXT NOT NULL, "
+            "start_offset INTEGER NOT NULL, "
+            "end_offset INTEGER NOT NULL, "
+            "content_hash VARCHAR(64) NOT NULL, "
+            "origin VARCHAR(32) NOT NULL DEFAULT 'MANUAL', "
+            "status VARCHAR(32) NOT NULL DEFAULT 'PROPOSED', "
+            "review_notes TEXT, "
+            "created_by VARCHAR(128) NOT NULL, "
+            "created_at DATETIME NOT NULL, "
+            "reviewed_by VARCHAR(128), "
+            "reviewed_at DATETIME, "
+            "updated_at DATETIME NOT NULL, "
+            "FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE, "
+            "FOREIGN KEY(document_id) REFERENCES documents(id) ON DELETE SET NULL, "
+            "FOREIGN KEY(passage_id) REFERENCES document_passages(id) ON DELETE SET NULL, "
+            "FOREIGN KEY(finding_id) REFERENCES findings(id) ON DELETE SET NULL)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE UNIQUE INDEX IF NOT EXISTS uq_passage_evidence_identity "
+            "ON passage_evidence(project_id, passage_key, content_hash, origin)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_passage_evidence_project_status "
+            "ON passage_evidence(project_id, status)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_passage_evidence_document "
+            "ON passage_evidence(document_id)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_passage_evidence_passage "
+            "ON passage_evidence(passage_id)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_passage_evidence_review "
+            "ON passage_evidence(project_id, status)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE TABLE IF NOT EXISTS passage_evidence_control_links ("
+            "id VARCHAR(36) NOT NULL PRIMARY KEY, "
+            "project_id VARCHAR(36) NOT NULL, "
+            "passage_evidence_id VARCHAR(36) NOT NULL, "
+            "control_id VARCHAR(32) NOT NULL, "
+            "mapping_source VARCHAR(64) NOT NULL DEFAULT 'MANUAL_AUDITOR', "
+            "mapping_reason TEXT NOT NULL, "
+            "confidence_score FLOAT, "
+            "review_status VARCHAR(32) NOT NULL DEFAULT 'PROPOSED', "
+            "reviewed_by VARCHAR(128), "
+            "reviewed_at DATETIME, "
+            "review_notes TEXT, "
+            "created_by VARCHAR(128) NOT NULL, "
+            "created_at DATETIME NOT NULL, "
+            "updated_at DATETIME NOT NULL, "
+            "FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE, "
+            "FOREIGN KEY(passage_evidence_id) REFERENCES passage_evidence(id) ON DELETE CASCADE, "
+            "FOREIGN KEY(control_id) REFERENCES iso_controls(id) ON DELETE CASCADE)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE UNIQUE INDEX IF NOT EXISTS uq_passage_evidence_control "
+            "ON passage_evidence_control_links(passage_evidence_id, control_id)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_passage_evidence_control_project "
+            "ON passage_evidence_control_links(project_id)"
+        )
+    )
+    conn.execute(
+        text(
+            "CREATE INDEX IF NOT EXISTS ix_passage_evidence_control_control "
+            "ON passage_evidence_control_links(control_id)"
+        )
+    )
+
+
+MIGRATIONS: tuple[Migration, ...] = (
+    Migration(version=1, name="baseline", func=_baseline),
+    Migration(version=2, name="document_intelligence", func=_document_intelligence),
+    Migration(version=3, name="passage_evidence", func=_passage_evidence),
+)
+
+
+def _checksum(migration: Migration) -> str:
+    payload = f"{migration.version}:{migration.name}".encode()
+    return hashlib.sha256(payload).hexdigest()
+
+
+def ensure_migrations_table(engine: Engine) -> None:
+    """Create the bookkeeping table if it does not exist (idempotent)."""
+
+    with engine.begin() as conn:
+        conn.execute(
+            text(
+                f"CREATE TABLE IF NOT EXISTS {_MIGRATIONS_TABLE} ("
+                "version INTEGER PRIMARY KEY, "
+                "name TEXT NOT NULL, "
+                "applied_at TEXT NOT NULL, "
+                "checksum TEXT NOT NULL)"
+            )
+        )
+
+
+def get_applied_migrations(engine: Engine) -> dict[int, str]:
+    """Return ``{version: applied_at}`` for all recorded migrations."""
+
+    ensure_migrations_table(engine)
+    with engine.connect() as conn:
+        rows = conn.execute(
+            text(f"SELECT version, applied_at FROM {_MIGRATIONS_TABLE}")
+        ).fetchall()
+    return {int(row[0]): str(row[1]) for row in rows}
+
+
+def get_schema_version(engine: Engine) -> int:
+    """Return the highest applied migration version (0 when none)."""
+
+    applied = get_applied_migrations(engine)
+    return max(applied) if applied else 0
+
+
+def pending_migrations(
+    engine: Engine, *, target: int | None = None
+) -> tuple[Migration, ...]:
+    """Return migrations not yet applied, in ascending version order."""
+
+    target = SCHEMA_VERSION if target is None else target
+    applied = set(get_applied_migrations(engine))
+    return tuple(
+        sorted(
+            (m for m in MIGRATIONS if m.version not in applied and m.version <= target),
+            key=lambda m: m.version,
+        )
+    )
+
+
+def verify_integrity(engine: Engine) -> dict[str, Any]:
+    """Run read-only SQLite integrity checks.
+
+    Returns a dict with ``integrity_check``, ``foreign_key_check`` and ``ok``.
+    Non-SQLite engines are reported as skipped (not failed).
+    """
+
+    result: dict[str, Any] = {
+        "dialect": engine.dialect.name,
+        "integrity_check": [],
+        "foreign_key_check": [],
+        "ok": True,
+    }
+    if engine.dialect.name != "sqlite":
+        result["integrity_check"] = ["skipped_non_sqlite"]
+        result["foreign_key_check"] = ["skipped_non_sqlite"]
+        return result
+    with engine.connect() as conn:
+        result["integrity_check"] = [
+            str(row[0]) for row in conn.execute(text("PRAGMA integrity_check")).fetchall()
+        ]
+        result["foreign_key_check"] = [
+            str(tuple(row)) for row in conn.execute(text("PRAGMA foreign_key_check")).fetchall()
+        ]
+    result["ok"] = result["integrity_check"] in (["ok"], []) and not result["foreign_key_check"]
+    return result
+
+
+def _sorted_migrations(migrations: Sequence[Migration]) -> tuple[Migration, ...]:
+    ordered = tuple(sorted(migrations, key=lambda m: m.version))
+    versions = [m.version for m in ordered]
+    if len(versions) != len(set(versions)):
+        raise MigrationError("Duplicate migration versions are not allowed.")
+    return ordered
+
+
+def apply_migrations(
+    engine: Engine,
+    *,
+    target: int | None = None,
+    migrations: Sequence[Migration] | None = None,
+    dry_run: bool = False,
+) -> MigrationResult:
+    """Apply all pending migrations up to ``target`` (default ``SCHEMA_VERSION``).
+
+    The operation is idempotent: already-applied versions are skipped. Each
+    migration and its bookkeeping row share one transaction. A failure rolls the
+    step back and raises :class:`MigrationError` with the explicit result.
+    """
+
+    target = SCHEMA_VERSION if target is None else target
+    ordered = _sorted_migrations(MIGRATIONS if migrations is None else migrations)
+
+    ensure_migrations_table(engine)
+    applied_map = get_applied_migrations(engine)
+    current = max(applied_map) if applied_map else 0
+
+    if current > target:
+        raise IncompatibleSchemaError(
+            f"Database schema version {current} is newer than the supported "
+            f"version {target}. Downgrade is not supported; restore a matching "
+            "Backup Set or upgrade the application."
+        )
+
+    pending = tuple(m for m in ordered if m.version not in applied_map and m.version <= target)
+    skipped = tuple(m.version for m in ordered if m.version in applied_map)
+
+    if dry_run or not pending:
+        return MigrationResult(
+            from_version=current,
+            to_version=current,
+            applied=(),
+            skipped=skipped,
+            pending=tuple(m.version for m in pending),
+            dry_run=dry_run,
+            integrity=verify_integrity(engine),
+        )
+
+    applied: list[int] = []
+    now = datetime.now(UTC).isoformat()
+    for migration in pending:
+        try:
+            with engine.begin() as conn:
+                migration.func(conn)
+                conn.execute(
+                    text(
+                        f"INSERT INTO {_MIGRATIONS_TABLE} "
+                        "(version, name, applied_at, checksum) "
+                        "VALUES (:version, :name, :applied_at, :checksum)"
+                    ),
+                    {
+                        "version": migration.version,
+                        "name": migration.name,
+                        "applied_at": now,
+                        "checksum": _checksum(migration),
+                    },
+                )
+        except Exception as exc:
+            logger.error(
+                "Migration %s (%s) failed: %s",
+                migration.version,
+                migration.name,
+                type(exc).__name__,
+            )
+            raise MigrationError(
+                f"Migration {migration.version} ({migration.name}) failed: "
+                f"{type(exc).__name__}. The database was not partially changed."
+            ) from exc
+        applied.append(migration.version)
+        logger.info("Applied migration %s (%s)", migration.version, migration.name)
+
+    return MigrationResult(
+        from_version=current,
+        to_version=max([current, *applied]) if applied else current,
+        applied=tuple(applied),
+        skipped=skipped,
+        pending=(),
+        dry_run=False,
+        integrity=verify_integrity(engine),
+    )

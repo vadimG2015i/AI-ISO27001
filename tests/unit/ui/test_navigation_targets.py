@@ -15,18 +15,20 @@ from ui.navigation import (
 )
 
 
-def test_four_entries_map_to_existing_pages():
+def test_navigation_entries_map_to_existing_pages():
     assert set(NAV_PAGE_TARGETS) == {
         "ISO Controls",
         "Gap Analysis",
         "Risk Register",
         "Reports",
+        "ISMS Governance",
     }
     expected = {
         "ISO Controls": ("ui.control_monitoring", "render_control_monitoring"),
         "Gap Analysis": ("ui.document_workspace", "render_document_workspace"),
         "Risk Register": ("ui.risk_register", "render_risk_register"),
         "Reports": ("ui.assessment_reports", "render_assessment_reports"),
+        "ISMS Governance": ("ui.isms_governance", "render_isms_governance"),
     }
     assert NAV_PAGE_TARGETS == expected
 
@@ -121,6 +123,7 @@ def test_main_page_targets_cover_every_main_page():
         "Gap Analysis",
         "Risk Register",
         "Reports",
+        "ISMS Governance",
     }
     assert expected.issubset(MAIN_PAGE_TARGETS)
 

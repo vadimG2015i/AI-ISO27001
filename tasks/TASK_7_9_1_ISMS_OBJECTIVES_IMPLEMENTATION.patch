@@ -1,0 +1,3345 @@
+diff --git a/docs/DOCUMENTATION_INDEX.md b/docs/DOCUMENTATION_INDEX.md
+index b49aafa011b5a23957dccb57885f8b6801290efa..45262c116264df24e6d08359d76aac3e50cf1a8d 100644
+--- a/docs/DOCUMENTATION_INDEX.md
++++ b/docs/DOCUMENTATION_INDEX.md
+@@ -28,6 +28,13 @@ Map of AI-ISO27001 documentation and the most important implementation evidence.
+ - [`architecture/MILESTONE_7_DATA_AND_TRACEABILITY_MODEL.md`](architecture/MILESTONE_7_DATA_AND_TRACEABILITY_MODEL.md) — end-to-end traceability and additive schema.
+ - [`architecture/MILESTONE_7_AI_PIPELINE.md`](architecture/MILESTONE_7_AI_PIPELINE.md) — staged AI pipeline and compliance status model.
+ - [`reports/TASK_7_0_0_ARCHITECTURE_ROADMAP.md`](reports/TASK_7_0_0_ARCHITECTURE_ROADMAP.md) — task 7.0.0 evidence report.
++- [`MILESTONE_7_9_PRODUCT_ROADMAP.md`](MILESTONE_7_9_PRODUCT_ROADMAP.md) — ISMS governance and continual-improvement delivery plan.
++- [`architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md`](architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md) — objectives, internal audit, corrective action and management-review architecture.
++- [`architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md`](architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md) — implemented objectives and measurement slice.
++- [`reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md`](reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md) — architecture discovery and roadmap report.
++- [`reports/TASK_7_9_1_COMPLETION_REPORT.md`](reports/TASK_7_9_1_COMPLETION_REPORT.md) — implementation and verification report for objectives and measurements.
++- [`reports/TASK_7_9_1_TEST_EVIDENCE.md`](reports/TASK_7_9_1_TEST_EVIDENCE.md) — targeted test results and verification boundaries.
++- [`reports/TASK_7_9_1_SHA256SUMS.txt`](reports/TASK_7_9_1_SHA256SUMS.txt) — SHA-256 and byte-size manifest for TASK 7.9.1 changed files.
+ 
+ ## 3. Engineering
+ - [`deployment/CONFIGURATION.md`](deployment/CONFIGURATION.md) — environment, settings, provider, and path configuration.
+@@ -64,4 +71,4 @@ Key evidence locations:
+ 
+ ## Change log
+ - Created during documentation reconciliation (TASK 6.1.15). Existing reports/evidence were **not**
+-  modified or deleted; this index only points at them.
+\ No newline at end of file
++  modified or deleted; this index only points at them.
+diff --git a/docs/MILESTONE_7_9_PRODUCT_ROADMAP.md b/docs/MILESTONE_7_9_PRODUCT_ROADMAP.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..271a390bffa98da9b0fb1ca172cdc8b708230196
+--- /dev/null
++++ b/docs/MILESTONE_7_9_PRODUCT_ROADMAP.md
+@@ -0,0 +1,212 @@
++# Milestone 7.9 — ISMS Governance & Continual Improvement Product Roadmap
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9
++**Status:** TASK 7.9.1 implementation prepared on supplied source snapshot; live-checkout application and verification pending
++**Date:** 2026-12-04
++**Architecture:** [`architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md`](architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md)
++
++---
++
++## 1. Why 7.9 follows 7.8
++
++Milestone 7.8 closed the current quality, integrity and traceability work with `ACCEPTED WITH LIMITATIONS`. Its residual actions are retained for risk-based release gates; they are not a reason to create another cycle of blanket audits.
++
++The next product gap is the operational ISMS cycle. The existing product snapshot already contains Information Asset Inventory, risk governance/treatment, versioned SoA, control implementation and effectiveness monitoring, compliance assessment snapshots, evidence provenance and report snapshots. The inspected source snapshot does not contain dedicated domain components for ISMS objectives/measurements, internal-audit programme/engagements, nonconformity/corrective-action lifecycle or management reviews.
++
++Milestone 7.9 therefore adds these capabilities as integrated domain workflows. It is not a replacement for Milestone 7.8 and does not promote its residual limitations to PASS.
++
++## 2. Product outcome
++
++A project can operate a recurring, auditable improvement cycle:
++
++**Objectives → Measurements → Internal Audits → Nonconformities → Corrective Actions → Management Review → Improvement Actions**
++
++The cycle reuses existing asset, risk, SoA, control implementation, evidence and assessment records. Every metric and decision has an explicit scope, period, owner, source and history.
++
++## 3. Capability scope
++
++| Capability | Current baseline in inspected snapshot | Milestone 7.9 target |
++|---|---|---|
++| Objectives (6.2) | No dedicated objective model/service found | Owned, measurable, versioned objectives with target, baseline and plan |
++| Monitoring/measurement (9.1) | Existing control effectiveness, risk reviews and operational status data | Explicit metric definitions, periodic measurements, provenance and evaluation |
++| Internal audit (9.2) | Technical `AuditLog` exists; it is not an internal audit programme | Risk-based programme, engagement planning, criteria, auditor independence, findings and report |
++| Nonconformity/corrective action (10.2) | Existing findings and risk treatment are separate domains | Human-controlled nonconformity and corrective-action lifecycle with effectiveness verification |
++| Management review (9.3) | Existing assessment/report snapshots, but no dedicated review record found | Immutable input snapshots, meeting record, decisions, assigned actions and revisions |
++| Continual improvement (10.1) | Existing risk, effectiveness and treatment monitoring | Traceable improvement opportunities and cross-domain action overview |
++
++## 4. Ordered implementation plan
++
++Tasks are sequential at the contract and persistence boundaries. A dependent task starts only after its predecessor is accepted. The implementation agent must not expand a slice into the entire milestone.
++
++### TASK 7.9.0 — Architecture & Roadmap (this task)
++
++- Reconcile current source snapshot and product gaps.
++- Define domain boundaries, lifecycle contracts, data model, security and migration constraints.
++- Produce this roadmap and the architecture specification.
++- **Status:** COMPLETE — architecture and roadmap baseline prepared; see `reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md`.
++
++### TASK 7.9.1 — ISMS Objectives & Measurement Foundation
++
++**Outcome:** project owners can define, approve, assign and periodically measure information-security objectives.
++
++Scope:
++- objective and objective-revision records;
++- metric definition, unit, baseline, target, direction, period and frequency;
++- owner assignment to active project members;
++- immutable measurement records with evidence/source references;
++- deterministic progress evaluation and overdue/off-track/not-measured states;
++- project-scoped service, RBAC and thin UI.
++
++Excludes: internal audits, corrective actions, management review, AI-generated performance values and external BI integrations.
++
++**Depends on:** TASK 7.9.0 architecture approval.
++
++**Implementation status (2026-12-04):** implementation and targeted service/migration/navigation tests have been completed against the supplied `docs(3).zip` source snapshot. The delivery patch is not yet applied or verified in the user's live Windows working tree. The current slice includes objective revisions, metric definitions, immutable measurement records, independent verification, evidence/document links, links to existing ISMS entities, project-scoped RBAC, audit events, a Streamlit workspace and additive schema migration 16. See `reports/TASK_7_9_1_COMPLETION_REPORT.md`.
++
++### TASK 7.9.2 — Risk-Based Internal Audit Programme & Engagements
++
++**Outcome:** audit leads can plan and execute internal audits with traceable scope, criteria, independence and results.
++
++Scope:
++- programme and engagement models/services;
++- scope and criteria references to controls, SoA version, assets, risks and processes;
++- auditor assignment and conflict detection against known owners/implementers;
++- criterion results, objective evidence links, findings/observations/opportunities;
++- report and closure record with immutable version history;
++- thin UI and targeted service/UI tests.
++
++Excludes: external auditor portal, automatic audit conclusions and automatic conversion of findings to nonconformities.
++
++**Depends on:** TASK 7.9.1 shared project/owner/measurement conventions and TASK 7.9.0.
++
++### TASK 7.9.3 — Nonconformity & Corrective Action Lifecycle
++
++**Outcome:** identified nonconformities can be corrected, analyzed, assigned, implemented and independently checked for effectiveness.
++
++Scope:
++- source-linked nonconformity records;
++- explicit distinction between correction, cause analysis and corrective action;
++- one-to-many corrective actions with owner, due date and completion evidence;
++- effectiveness verification by an authorized reviewer;
++- close/reject/reopen transitions and full audit history;
++- optional links to risk/SoA/control implementation without duplicating those domains.
++
++Excludes: replacing RiskTreatmentAction, automatic closure, AI-only root-cause decisions and generic ticketing integrations.
++
++**Depends on:** TASK 7.9.2 finding/source contracts and TASK 7.9.0.
++
++### TASK 7.9.4 — Management Review & Decision Records
++
++**Outcome:** management can conduct and preserve a review of ISMS performance and decisions for a defined project period.
++
++Scope:
++- review period, scope, chair, attendees and meeting metadata;
++- configurable inputs from objectives, measurements, audit results, nonconformities, corrective actions, risks, SoA, control effectiveness and assessment snapshots;
++- immutable input snapshot with schema/source versions and completeness state;
++- decisions, resource needs, improvement actions, owners and due dates;
++- prepared/held/approved/superseded lifecycle and revision support.
++
++Excludes: automatic meeting creation, inferred management approval and mutation of source domain records.
++
++**Depends on:** TASKS 7.9.1, 7.9.2 and 7.9.3.
++
++### TASK 7.9.5 — Continual Improvement Overview & Cross-Domain Integration
++
++**Outcome:** project users can see the status of the improvement cycle and act on overdue or ineffective items.
++
++Scope:
++- read-model/dashboard over authoritative services;
++- traceable objective progress, audit coverage, open nonconformities, corrective-action effectiveness and management decisions;
++- explicit denominators, periods, exclusions, source and freshness for every KPI;
++- navigation from every aggregate to its source records;
++- integration with existing workspace and report snapshot/export architecture.
++
++Excludes: a new analytics warehouse, opaque composite compliance scores and duplicate persistence of domain status.
++
++**Depends on:** TASKS 7.9.1–7.9.4.
++
++### TASK 7.9.6 — End-to-End Acceptance & Milestone Closure
++
++**Outcome:** the governance journey is accepted on real service/UI paths and remaining limitations are explicit.
++
++Scope:
++- targeted end-to-end journey from objective to management-review action;
++- project isolation, RBAC, auditor independence, approval separation and transaction tests;
++- migration and snapshot reproducibility checks;
++- risk-based browser acceptance;
++- residual-action register and final acceptance matrix.
++
++Full regression is run only at the agreed milestone/release gate, not after every small change.
++
++**Depends on:** TASK 7.9.5.
++
++## 5. Dependency graph
++
++```text
++7.9.0 Architecture & Roadmap
++        |
++        v
++7.9.1 Objectives & Measurement
++        |
++        v
++7.9.2 Internal Audit Programme & Engagements
++        |
++        v
++7.9.3 Nonconformity & Corrective Action
++        |
++        v
++7.9.4 Management Review
++        |
++        v
++7.9.5 Continual Improvement Overview
++        |
++        v
++7.9.6 End-to-End Acceptance & Closure
++```
++
++The sequence is intentionally conservative. Some implementation work may be parallelized only after shared contracts and schema boundaries are accepted; no parallel work is assumed in this plan.
++
++## 6. Architecture and delivery rules
++
++1. Reuse `Project`, trusted `UserContext`, `AuditLogger`, existing risk/SoA/asset/control/evidence services and report snapshot architecture.
++2. Do not create another risk, evidence, compliance or workflow engine.
++3. Distinguish technical audit events (`AuditLog`) from internal audit domain records.
++4. Distinguish corrective actions from risk-treatment actions.
++5. Keep AI outputs as proposals; human decisions remain explicit and attributable.
++6. Use project-scoped foreign keys/association tables for authoritative links; do not rely on JSON-only identifiers.
++7. Use additive migrations only; preserve all historical snapshots and records.
++8. No dependency additions, deployment changes, external integrations or destructive Git operations without explicit approval.
++9. Each task is one-pass implementation + focused verification + completion report; no separate preparation/review/commit loop unless a material defect requires it.
++10. Every Kilo report must include complete contents of created/modified source and relevant test files, or named complete appendices with an inventory, sizes and SHA-256 values. Never truncate.
++11. Reports should target 10–20 KB and stay below 30 KB; split logs above 20 KB. Exclude reports/temp artifacts from checkpoint commits unless explicitly required.
++12. No commit or push without explicit project-owner authorization.
++
++## 7. Milestone acceptance criteria
++
++- **AC-01 Objectives:** objective definitions, owners, metric versions and measurement periods are explicit and reproducible.
++- **AC-02 Measurement:** values have sources, denominators/scope and time windows; missing data is not interpreted as zero or success.
++- **AC-03 Internal audit:** programmes and engagements preserve scope, criteria, methods, auditors, independence decisions and results.
++- **AC-04 Nonconformity:** source, requirement, evidence, classification and immediate correction are retained.
++- **AC-05 Corrective action:** cause analysis, assigned actions, due dates, completion evidence and independent effectiveness verification are preserved.
++- **AC-06 Management review:** input snapshots are versioned; held/approved decisions and resulting actions are attributable and immutable.
++- **AC-07 Integration:** links to assets, risks, SoA, control implementation, evidence and assessment snapshots resolve within the same project.
++- **AC-08 Security:** all operations enforce trusted context, least privilege, project isolation and transactionally consistent audit events.
++- **AC-09 Reporting:** every report identifies scope, period, schema version, source records and limitations.
++- **AC-10 Acceptance:** agreed targeted service/UI journey passes; unexecuted checks are not represented as verified.
++
++## 8. Milestone 7.8 residual actions carried forward
++
++The following remain governed by the existing `MILESTONE_7_8_RESIDUAL_ACTIONS.md`; they are not silently closed by 7.9 planning:
++
++- runtime audit evidence across the 99 `AuditLogger` call sites remains risk-based and trigger-driven;
++- full regression after the final 7.8.5 patch is run at the next justified release gate;
++- browser/UI acceptance is performed where a release or changed UI path requires it;
++- historical overwritten browser artifacts are not reconstructed;
++- pre-task Git provenance limitations remain historical and do not justify rewriting history.
++
++## 9. First implementation task
++
++The first implementation slice is **TASK 7.9.1 — ISMS Objectives & Measurement Foundation**. It establishes project ownership, immutable objective revisions, metric definitions and measurement provenance before internal-audit and management-review snapshots depend on them.
++
++The implementation was prepared against the supplied source archive, which does not contain `.git` metadata and cannot prove identity with the live working tree. The patch must therefore be checked and applied in the user's current branch before any live acceptance claim. No commit or push is authorized.
+diff --git a/docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md b/docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..228ecdab921a6eb253d2951b9419daa5b4849ecf
+--- /dev/null
++++ b/docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md
+@@ -0,0 +1,413 @@
++# Milestone 7.9 — ISMS Governance & Continual Improvement Architecture
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Architecture task:** TASK 7.9.0
++**Status:** Architecture baseline; TASK 7.9.1 implementation prepared against supplied source snapshot; live verification pending
++**Date:** 2026-12-04
++**Standards baseline:** ISO/IEC 27001:2022 clauses 6.2, 9.1, 9.2, 9.3, 10.1 and 10.2
++
++---
++
++## 1. Executive intent
++
++Milestone 7.9 extends AI-ISO27001 from a system that supports assessment, risk treatment and control implementation into a system that supports the **ongoing operation and improvement of an Information Security Management System (ISMS)**.
++
++The product already has substantial operational foundations: information assets and their relationships, risk governance and treatment, versioned Statement of Applicability (SoA), control implementation ownership and effectiveness reviews, compliance assessment snapshots, reports, project-scoped authorization and audit logging. The next coherent capability is to connect those foundations to the recurring governance cycle:
++
++1. set measurable information-security objectives;
++2. monitor and evaluate performance;
++3. plan and conduct risk-based internal audits;
++4. record nonconformities and manage corrective action through effectiveness verification;
++5. prepare and preserve management-review inputs, decisions and actions;
++6. use those outcomes to drive continual improvement.
++
++This is a product milestone, not a new infrastructure or quality-only milestone. It must deliver usable domain workflows, not just more test harnesses or dashboards.
++
++### 1.1 Intended outcome
++
++A project owner can demonstrate a traceable, time-bounded ISMS operating cycle in which objectives, measurements, audit findings, nonconformities, corrective actions, risks, control effectiveness and management decisions are linked to their source records and retained as auditable history.
++
++### 1.2 Explicit non-goals
++
++Milestone 7.9 does not introduce:
++
++- a second workflow, risk, evidence, compliance or audit-event engine;
++- a general-purpose BPMN engine or external ticketing platform;
++- automated certification decisions or claims of certification readiness;
++- AI approval of objectives, audit conclusions, nonconformities, corrective actions or management decisions;
++- automatic closure of corrective actions based only on an AI recommendation;
++- a replacement for `AuditLogger` / `AuditLog`;
++- external auditor portals, multi-tenant hosting or distributed deployment;
++- mandatory live-LLM calls, embeddings, vector databases or new runtime dependencies;
++- automatic creation or acceptance of risks;
++- destructive schema migrations or rewrites of historical SoA, risk or assessment records.
++
++---
++
++## 2. As-built capability baseline and gap boundary
++
++This section reflects a static inspection of the supplied `docs(3).zip` project snapshot. It is not a claim that the user's live working tree was independently inspected. The source snapshot did not include `.git` metadata.
++
++### 2.1 Existing capabilities to reuse
++
++| Existing capability | Source evidence in snapshot | Reuse boundary |
++|---|---|---|
++| Project-scoped trusted identity and permissions | `domain_config.py`, `constants.py`, project membership services | Every new read/write must revalidate trusted context and project access. |
++| Append-only application audit events | `security/audit_logger.py`, `db/models.py::AuditLog`, `AuditAction` | Records who changed an application record; it is not the internal-audit program or audit engagement record. |
++| Information asset inventory and relationships | `services/asset_inventory_service.py`, `InformationAsset`, `AssetRelationship`, `AssetRiskLink`, `AssetControlLink`, `AssetEvidenceLink` | Reuse asset IDs and project scope; do not duplicate asset records in governance tables. |
++| Risk governance and treatment | `services/risk_governance_service.py`, `Risk`, `RiskTreatment`, review/effectiveness/acceptance models | Link governance outcomes to existing risk records; do not create a second risk lifecycle. |
++| Versioned SoA | `soa/service.py::StatementOfApplicabilityService`, `SoAVersion`, `SoAVersionItem`, `StatementOfApplicabilityItem` | Treat approved SoA versions as controlled inputs and preserve version references. |
++| Control implementation and effectiveness | `soa/implementation_service.py::ControlImplementationService`, `ControlImplementation`, `ControlEffectivenessReview` | Use existing owner, plan, evidence freshness, status and effectiveness data. |
++| Compliance assessment history | `AssessmentSnapshot`, `ComplianceAssessmentService` | Use snapshots and fingerprints as evidence inputs; never rewrite approved snapshots. |
++| Reports and immutable report snapshots | `AssessmentReport`, report services and renderers | Extend reporting through explicit, versioned snapshot contracts; reading a report must not recompute its data. |
++| Evidence and passage provenance | `PassageEvidence`, `PassageEvidenceControlLink`, evidence services | Reference verified evidence using existing project-scoped services. |
++
++### 2.2 Gaps confirmed in the supplied source snapshot
++
++A source-tree scan found no dedicated domain model/service classes named for `ISMSObjective`, `ObjectiveMeasurement`, `InternalAuditProgram`, `InternalAuditEngagement`, `Nonconformity`, `CorrectiveAction` or `ManagementReview`. The existing `AuditLog` is an application event log and must not be presented as evidence that internal audits are implemented.
++
++The current `Permission` enum contains project, assessment, risk, SoA and asset permissions, but no dedicated permissions for objective management, internal audit execution, corrective-action verification or management-review approval.
++
++This gap statement is intentionally narrow: it records the absence of these dedicated domain components in the inspected source snapshot, not the absence of every possible related document, manual process or future unmerged change.
++
++### 2.3 Architectural consequence
++
++Milestone 7.9 adds a small set of domain modules and persistence models, while reusing the existing project, asset, risk, SoA, control implementation, evidence, assessment snapshot and audit infrastructure. It must not duplicate those existing domains.
++
++---
++
++## 3. Standards and product scope
++
++| ISO/IEC 27001:2022 clause | Product capability | Required outcome |
++|---|---|---|
++| 6.2 | Information security objectives | Objectives are measurable where practicable, owned, planned, monitored and retained with evidence of progress. |
++| 9.1 | Monitoring, measurement, analysis and evaluation | Measurement definitions, periods, actual results, sources, analysis and evaluation are explicit and reproducible. |
++| 9.2 | Internal audit | A risk-based audit programme and individual audit engagements have defined scope, criteria, methods, independence, results and retained records. |
++| 9.3 | Management review | Management-review inputs are captured from a defined period and scope; outputs include decisions and assigned actions. |
++| 10.1 | Continual improvement | Improvement opportunities are traceable to their source and progress is visible without conflating opportunity with nonconformity. |
++| 10.2 | Nonconformity and corrective action | Nonconformities are corrected, causes are evaluated, actions are assigned and effectiveness is verified before closure. |
++
++The implementation must use the current licensed standard and the organization's approved interpretation as the source of normative requirements. This architecture describes software capabilities; it does not reproduce the standard or provide legal/certification advice.
++
++---
++
++## 4. Domain boundaries and components
++
++The following components are proposed. They are service-layer modules, not independent engines.
++
++### 4.1 `ISMSObjectiveService`
++
++Owns objective definition, ownership, target/baseline configuration, periodic measurements, progress evaluation and history.
++
++Responsibilities:
++
++- create and revise project-scoped objectives;
++- define metric type, unit, direction, baseline, target, measurement frequency and reporting period;
++- assign an active project member as owner;
++- record measurements with source/evidence references and measurement provenance;
++- evaluate progress deterministically against the objective's approved metric definition;
++- expose overdue, off-track, achieved and not-measured states;
++- preserve revisions and measurements rather than overwriting history.
++
++It does not invent performance values, infer success from missing measurements or change risk/SoA/control status automatically.
++
++### 4.2 `InternalAuditService`
++
++Owns internal-audit programme planning and engagement records.
++
++Responsibilities:
++
++- maintain a risk-based audit programme with period, frequency, rationale and coverage;
++- create audit engagements with objective, scope, criteria, method, planned dates and assigned auditor(s);
++- support checklist/criterion execution and record objective evidence references;
++- record findings, observations and improvement opportunities as audit outcomes;
++- produce a versioned audit report/closure record;
++- retain auditor, reviewer, timestamps and changes.
++
++Independence rule: a person must not audit their own work or be assigned as the sole auditor of a control/process they own or operate. The service must detect known ownership conflicts from existing project records. Any exception requires a documented, separately authorized independence decision; the UI must not silently bypass the conflict.
++
++### 4.3 `CorrectiveActionService`
++
++Owns nonconformity and corrective-action lifecycle.
++
++Responsibilities:
++
++- register a nonconformity from an internal-audit finding, control-effectiveness review, assessment finding or authorized manual source;
++- record requirement/criterion, objective evidence, impact, immediate correction/containment and accountable owner;
++- record cause analysis and distinguish correction from corrective action;
++- create one or more assigned actions with due dates and evidence requirements;
++- verify implementation and effectiveness using an authorized reviewer;
++- close, reject closure or reopen with rationale and audit history.
++
++An improvement opportunity is not automatically a nonconformity. A finding does not become a nonconformity solely because an AI model labels it as one. Classification and closure require an authorized human decision.
++
++### 4.4 `ManagementReviewService`
++
++Owns preparation, controlled capture and approval of management-review records.
++
++Responsibilities:
++
++- define a review period, project scope, attendees and chair;
++- assemble a read-only input snapshot from objectives/measurements, audit programme/results, nonconformities/corrective actions, risk and treatment, SoA, control effectiveness, assessment changes, incidents or other configured inputs where supported;
++- show missing, stale or unavailable inputs explicitly;
++- record management decisions, resource needs, improvement opportunities and assigned actions;
++- preserve meeting minutes and an immutable approved review version;
++- create a new revision for corrections instead of mutating an approved record.
++
++The service must not claim a meeting occurred merely because a snapshot was generated. `PREPARED`, `HELD` and `APPROVED` are distinct states.
++
++### 4.5 `ISMSPerformanceService` (read model only)
++
++Provides cross-domain, period-scoped measures and summaries for the workspace and management review. It must derive data from authoritative services and snapshots; it must not maintain a competing copy of objective, risk, audit or corrective-action state.
++
++Every KPI must expose its definition, numerator/denominator where applicable, population/scope, time window, exclusions, source and last refresh. A percentage without a defined denominator is not an acceptable metric.
++
++---
++
++## 5. Proposed data model
++
++All new entities are project-scoped and use the repository's existing SQLAlchemy conventions, UUID/string ID conventions, timestamp conventions and migration registry. Exact column types and constraints are to be finalized against the live repository during each implementation task.
++
++### 5.1 Objectives and measurements
++
++- `ISMSObjective`: project, code, title, description, rationale, owner, status, metric definition, unit, direction, baseline, target, start/due dates, frequency, scope and revision metadata.
++- `ObjectiveMeasurement`: objective, period start/end, measured value, measurement timestamp, measured by, evidence/source references, denominator/population where relevant, commentary and source fingerprint.
++- Optional relational links to controls, risks, assets or SoA items must use explicit association tables where many-to-many relationships are needed. Do not store authoritative foreign-key relationships only as JSON ID arrays.
++
++A measurement is immutable once submitted. Corrections are new measurement revisions or explicit superseding records with actor and rationale. A missing measurement is `NOT_MEASURED`, not zero and not a pass.
++
++### 5.2 Internal audit
++
++- `InternalAuditProgram`: project, period, risk-based rationale, programme owner, approval state and revision.
++- `InternalAuditEngagement`: programme, title, objective, scope, criteria, method, planned/actual dates, lead auditor, status and report version.
++- `InternalAuditAssignment`: engagement, auditor, role and independence/conflict assessment.
++- `InternalAuditCriterionResult`: engagement, criterion/control reference, result, evidence references, rationale and reviewer.
++- `InternalAuditFinding`: engagement, finding type (`NONCONFORMITY`, `OBSERVATION`, `IMPROVEMENT_OPPORTUNITY`), criterion, evidence, severity/priority, disposition and optional link to a `Nonconformity`.
++
++Audit evidence must resolve to existing project-scoped source records. The internal-audit result is not the same entity as the generic AI-generated `Finding` or the application `AuditLog`.
++
++### 5.3 Nonconformity and corrective action
++
++- `Nonconformity`: project, source type/reference, requirement/criterion, description, evidence references, classification, impact, detected date, owner, immediate correction/containment, cause-analysis status, lifecycle status and closure metadata.
++- `CorrectiveAction`: nonconformity, action description, owner, due date, implementation status, completion evidence, verification result, verifier, verification date and reopen rationale.
++- If a nonconformity requires several actions, use one-to-many records. Do not overload the existing `RiskTreatmentAction` model: risk treatment and corrective action have different triggers, acceptance criteria and closure semantics.
++
++### 5.4 Management review
++
++- `ManagementReview`: project, period, scope, meeting metadata, chair, status, current version, superseded version and approval metadata.
++- `ManagementReviewSnapshot`: schema version, captured-at timestamp, source IDs/versions/fingerprints, input completeness and serialized immutable input payload.
++- `ManagementReviewDecision`: review, decision category, rationale, owner, due date, status and links to source objectives, risks, audits or corrective actions.
++
++A management-review snapshot is reproducible from retained source references and its schema version. If a source changes after preparation, the review is marked stale and must be refreshed before approval. Approval never rewrites the source records it summarizes.
++
++### 5.5 Referential integrity and retention
++
++- Use foreign keys and explicit association tables for authoritative relationships.
++- Enforce project consistency for every linked record; cross-project references are rejected.
++- Preserve approved review/audit/measurement history when source records are archived or superseded, using the repository's established retention and snapshot conventions.
++- Avoid cascading deletion of governance history. Deletion/retention behavior must be explicitly designed and tested before implementation.
++- Use additive migrations only. No destructive migration is permitted in Milestone 7.9.
++
++---
++
++## 6. Lifecycle contracts
++
++### 6.1 Objective lifecycle
++
++Proposed states: `DRAFT → ACTIVE → UNDER_REVIEW → ACHIEVED | OFF_TRACK | CLOSED`; `ON_HOLD` may be used only with a reason. A revision of an approved objective creates a new revision; it does not silently rewrite historical measurements.
++
++Objective progress is computed from the metric definition and submitted measurements. State transitions are explicit and audited. `NOT_MEASURED` is a measurement coverage state, not an objective success state.
++
++### 6.2 Internal audit lifecycle
++
++Proposed engagement states: `DRAFT → APPROVED → PLANNED → IN_PROGRESS → REPORT_DRAFT → COMPLETED → CLOSED`; `CANCELLED` requires rationale. Programme approval and engagement approval are distinct. Findings remain open until disposition is recorded; completion of an engagement does not imply closure of its nonconformities.
++
++### 6.3 Corrective-action lifecycle
++
++Proposed nonconformity states:
++
++`OPEN → CONTAINED → CAUSE_ANALYSIS → ACTION_PLANNED → IMPLEMENTING → EFFECTIVENESS_REVIEW → CLOSED`
++
++A failed effectiveness review returns the record to `ACTION_PLANNED` or `IMPLEMENTING` with rationale. A closed record can be reopened only through an explicit authorized transition. Corrections, corrective actions and effectiveness verification are separate facts.
++
++### 6.4 Management-review lifecycle
++
++Proposed states: `DRAFT → PREPARED → HELD → APPROVED → SUPERSEDED`. A meeting record cannot move to `HELD` without meeting metadata; it cannot move to `APPROVED` without a chair/approver, date and retained minutes/decision record. Approved versions are immutable.
++
++---
++
++## 7. Security, authorization and audit
++
++### 7.1 Security invariants
++
++- Every service call obtains a trusted `UserContext`, checks the specific permission and validates project access.
++- Every linked source record is loaded through a project-scoped query; caller-supplied project IDs do not establish authority.
++- Assignment requires an active project membership and active user.
++- Auditor independence is validated by the service, not only by UI controls.
++- Approval/verification permissions are separated from authoring and execution permissions.
++- AI-generated suggestions remain drafts and cannot satisfy human approval requirements.
++- User-visible errors are sanitized; sensitive data and credentials are excluded from logs and snapshots.
++
++### 7.2 Proposed permission families
++
++The implementation tasks must add only the permissions needed by their vertical slice and update the role/permission matrix explicitly. Candidate permission names:
++
++- `MANAGE_ISMS_OBJECTIVES`, `RECORD_OBJECTIVE_MEASUREMENT`;
++- `MANAGE_INTERNAL_AUDITS`, `CONDUCT_INTERNAL_AUDIT`, `APPROVE_INTERNAL_AUDIT`;
++- `MANAGE_NONCONFORMITIES`, `MANAGE_CORRECTIVE_ACTIONS`, `VERIFY_CORRECTIVE_ACTION`;
++- `PREPARE_MANAGEMENT_REVIEW`, `APPROVE_MANAGEMENT_REVIEW`.
++
++These are proposals, not pre-approved role assignments. The implementation must not grant them broadly by default without a documented role matrix and negative tests.
++
++### 7.3 Audit event semantics
++
++Use the existing `AuditLogger` and `AuditLog` for application events, with typed actions for create/update/submit/approve/assign/measure/record finding/close/reopen/verify. Audit events and domain changes must share the caller-owned transaction. The logger must not commit independently.
++
++Internal audit programme/engagement/finding records are domain records; they are not substitutes for the technical audit trail that records who changed those records.
++
++---
++
++## 8. Integration with existing domains
++
++| New governance capability | Existing authoritative source | Integration rule |
++|---|---|---|
++| Objective planning | Project, assets, risks, controls, SoA | Objectives may reference these records; they do not duplicate or mutate them. |
++| Measurement | Control effectiveness reviews, risk reviews, treatment actions, assessment snapshots and explicit objective measurements | Each measure declares source, period, scope and calculation; unavailable data is shown as unavailable. |
++| Internal audit | ISO control catalog, SoA version, control implementation, evidence and project membership | Engagement records freeze criteria/scope references; evidence links remain project-scoped. |
++| Nonconformity | Internal audit finding, existing Finding, control-effectiveness review, assessment decision or authorized manual source | Store source type and exact source ID; never rely on an unvalidated JSON ID list. |
++| Corrective action | Nonconformity and existing evidence services | Corrective action is distinct from risk treatment; link to a risk only where a real relationship exists. |
++| Management review | Objectives, measurements, audit results, nonconformities, risks, SoA, control implementation/effectiveness, assessment snapshots and reports | Capture immutable input snapshots with source versions/fingerprints and explicit completeness. |
++| Continual improvement | Management decisions, improvement opportunities and corrective actions | Every action has owner, due date, state and closure evidence. |
++
++---
++
++## 9. UI and user journey
++
++Add an **ISMS Governance** workspace using the existing navigation and page composition conventions. Do not replace the current document workspace, Risk Register, SoA or Automation Center.
++
++Target navigation areas:
++
++1. Objectives & Metrics;
++2. Internal Audit Programme;
++3. Audit Engagements;
++4. Nonconformities & Corrective Actions;
++5. Management Reviews;
++6. Improvement Overview.
++
++The UI is a thin presentation layer. Queries, state transitions, RBAC, metric calculations and snapshot creation remain in services. Each page must show project scope and the source records behind a metric or decision.
++
++### Reference journey
++
++1. Project owner creates an objective, assigns an owner and approves its metric definition.
++2. Owner records a measurement with period, denominator/scope and evidence.
++3. Audit lead approves a risk-based audit programme and creates an engagement.
++4. Auditor completes criteria, records evidence and findings; independence conflicts are blocked or explicitly dispositioned.
++5. An authorized reviewer classifies a finding as a nonconformity or other outcome.
++6. Owner records correction, cause analysis and corrective actions.
++7. Independent verifier checks completion evidence and effectiveness; ineffective actions are reopened.
++8. Management prepares a review snapshot, sees missing/stale inputs, holds the review and records decisions/actions.
++9. Improvement overview shows open actions, overdue objectives, audit coverage and effectiveness without inventing aggregate scores.
++
++---
++
++## 10. Reporting and reproducibility
++
++- Management-review inputs are frozen into a versioned snapshot; later source changes do not mutate an approved review.
++- Audit reports preserve the exact programme, engagement scope, criteria, evidence references and finding disposition used at completion.
++- Objective measurements preserve metric-definition revision, period, value, unit, denominator/scope and evidence source.
++- Corrective-action closure preserves cause analysis, implementation evidence, verifier and effectiveness result.
++- Exported reports use existing snapshot-only export architecture. Rendering must not query live services to reconstruct old report content.
++- All reports must identify the applicable project, period, schema version, generated-at time and limitations.
++
++---
++
++## 11. Migration and implementation constraints
++
++1. Inspect the live migration registry, current schema version, naming conventions and model relationships before every schema change.
++2. Add new tables and indexes only; preserve all existing rows and historical versions.
++3. Make migrations idempotent according to repository conventions and test upgrade from the current supported schema.
++4. Do not infer or backfill historical internal audits, objective measurements, nonconformities or management reviews from generic `AuditLog` rows.
++5. Do not convert `Finding`, `RiskTreatmentAction`, `ControlEffectivenessReview` or `AuditLog` into new domain entities by renaming or destructive migration.
++6. Do not add a new dependency unless a specific requirement cannot be met by the current stack and the project owner approves it.
++7. Do not add asynchronous workers, schedules, external integrations or parallel execution as a prerequisite for the first governance slices.
++
++---
++
++## 12. Testing and acceptance strategy
++
++Tests are part of each vertical slice; they are not a separate milestone-sized substitute for product functionality.
++
++### Required test layers
++
++- **Unit:** metric evaluation, legal state transitions, date/period validation, stale-snapshot detection, independence rules, cause/action/effectiveness contracts.
++- **Service integration:** real SQLite fixtures, caller-owned transactions, audit atomicity, project scoping, foreign-key integrity, revision immutability.
++- **Security:** missing permission, forged identity, inactive membership, cross-project source references, self-audit conflict, unauthorized approval/verification, stale/revoked session.
++- **Migration:** fresh database, upgrade from supported prior schema, idempotent rerun where supported, rollback on migration failure.
++- **UI acceptance:** objective create/measure, audit plan/engagement, finding disposition, corrective-action verification, management-review preparation/approval, project switch isolation.
++- **Snapshot/export:** approved review/audit/report content remains stable after source changes; stale inputs are visible before approval.
++
++### Run policy
++
++Run focused tests after a change and component-level unit/integration tests at each slice boundary. Full regression is reserved for milestone acceptance or a justified release gate. Historical test counts are not evidence for changed code. Do not create repeated audit-only tasks without a concrete risk or release trigger.
++
++### Milestone-level acceptance
++
++Milestone 7.9 is acceptable only when:
++
++- objectives and measurements are usable and reproducible;
++- internal audits can be planned and executed with independence controls;
++- nonconformities and corrective actions have a complete, human-controlled lifecycle;
++- management-review inputs and outputs are versioned and attributable;
++- improvement actions are traceable to their origin and owner;
++- all operations enforce project scope, RBAC and atomic audit logging;
++- reports preserve source versions and explicit limitations;
++- the end-to-end governance journey passes the agreed targeted UI/service acceptance suite;
++- remaining gaps are listed with owners and triggers, not hidden behind an overall percentage.
++
++---
++
++## 13. Proposed architecture decisions
++
++| ID | Decision | Proposed disposition |
++|---|---|---|
++| M79-ADR-01 | Governance is a set of domain services over existing project/security/audit infrastructure, not a new engine. | ACCEPT for implementation planning |
++| M79-ADR-02 | Internal audit records are distinct from `AuditLog` technical events. | ACCEPT |
++| M79-ADR-03 | Corrective actions are distinct from risk-treatment actions. | ACCEPT |
++| M79-ADR-04 | Approved objective revisions, audit reports and management reviews are immutable; corrections create revisions. | ACCEPT |
++| M79-ADR-05 | Human authorization is required for classification, approval and closure; AI can only prepare drafts. | ACCEPT |
++| M79-ADR-06 | All authoritative relationships use project-scoped foreign keys/association tables, not JSON-only IDs. | ACCEPT |
++| M79-ADR-07 | First release remains synchronous/in-process and uses the existing service/UI architecture. | ACCEPT |
++| M79-ADR-08 | No external dependencies, distributed workers or integrations are required for Milestone 7.9. | ACCEPT |
++
++These are architecture proposals for owner review. They do not authorize implementation or change the existing approved architecture until accepted.
++
++---
++
++## 14. Open decisions before implementation
++
++The following must be resolved in TASK 7.9.1 or the relevant slice, not hidden as defaults:
++
++1. Objective metric types supported in the first release (numeric only vs numeric + Boolean/qualitative).
++2. Organization-specific objective status thresholds and who approves metric definitions.
++3. Audit-program approval authority and the required independence exception process.
++4. Which source finding categories may be converted to a nonconformity and who may authorize conversion.
++5. Whether corrective-action effectiveness verification requires a different person from the action owner (recommended: yes).
++6. Management-review approval role and minimum required attendees/meeting metadata.
++7. Retention and deletion policy for governance records under the project's data-retention policy.
++8. Which management-review input categories are mandatory vs configurable, and how unavailable inputs are represented.
++9. Whether objective/management-review exports require a new report type or an extension of the existing report snapshot contract.
++
++---
++
++## 15. Definition of Done for TASK 7.9.0
++
++- The current product baseline and the specific missing governance capabilities are documented.
++- Domain boundaries, data contracts, lifecycles, security, migration and snapshot rules are specified.
++- The milestone is split into ordered implementation slices with explicit dependencies and exclusions.
++- Existing Risk, SoA, Asset Inventory, Control Implementation, Evidence, Assessment Snapshot and AuditLog services are reused rather than duplicated.
++- No application source, tests, migrations, dependencies or configuration are changed.
++- The roadmap and documentation index point to this architecture.
++- A completion report records source-snapshot provenance and verification limits.
++
++**TASK 7.9.0 is planning-only.** The first code task is TASK 7.9.1 and requires a separate implementation authorization.
+diff --git a/docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md b/docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..8b6fb61f27f09edc8b7bc221a188df1d05b75f4b
+--- /dev/null
++++ b/docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md
+@@ -0,0 +1,132 @@
++# TASK 7.9.1 — ISMS Objectives & Measurement Foundation
++
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Status:** Implemented on supplied source snapshot; live-checkout verification pending
++**Date:** 2026-12-04
++**Schema:** 16 (additive migration)
++
++## 1. Purpose
++
++Provide a project-scoped, auditable lifecycle for information-security objectives and their performance indicators. Objectives are human-owned, reviewed before activation, monitored through immutable measurements and evaluated using deterministic rules. This is a first operational slice of Milestone 7.9; it does not claim that internal audit, corrective action or management review is implemented.
++
++## 2. Domain records
++
++### 2.1 ISMSObjective
++
++- Stable project-unique `objective_code`.
++- Title, description, intended outcome and scope.
++- Optional owner, validated as an active project member.
++- Priority and lifecycle status: `DRAFT`, `ACTIVE`, `ON_HOLD`, `ACHIEVED`, `CANCELLED`.
++- Optional start/due dates; due date cannot precede start date.
++- `revision_number` and approval/closure attribution.
++- Content revisions are stored in `ISMSObjectiveRevision`; old snapshots are never overwritten.
++
++### 2.2 ISMSObjectiveRevision
++
++Every objective is born with revision 1. Each material content update creates the next immutable revision with a canonical JSON snapshot, reason, actor and timestamp. No-op updates are rejected. Lifecycle-only transitions are captured by `AuditLog`; they do not create duplicate content revisions.
++
++### 2.3 ISMSObjectiveMetric
++
++A metric belongs to one objective and is project-scoped. It defines a stable code, name, unit, optional baseline, required target, target operator (`AT_LEAST`, `AT_MOST`, `EQUALS`), reporting frequency and aggregation (`LATEST`, `AVERAGE`, `SUM`, `MIN`, `MAX`).
++
++Aggregation is applied to all independently verified measurements currently retained for that metric, ordered newest first. The selected aggregation is explicit in the metric definition; it is not inferred by AI. A future task may add bounded reporting windows and metric-definition revisions.
++
++### 2.4 ISMSObjectiveMeasurement
++
++Measurements are append-only events containing metric/objective/project identity, numeric value, period start/end, observation timestamp, source, notes, evidence document IDs and recorder. A measurement date must fall within its declared period. Evidence document references are validated against the same project.
++
++`verified_by` and `verified_at` are separate from recording. Only a principal with `REVIEW_ISMS_GOVERNANCE` can verify, and self-verification is rejected even for administrators. Unverified measurements remain visible in history but are excluded from performance evaluation.
++
++### 2.5 ISMSObjectiveLink
++
++An objective may link to an existing project-scoped asset, risk, gap assessment, SoA item or document, or to a global ISO control. The service validates that the target exists and belongs to the requested project where applicable. The link table intentionally uses a typed target reference because the supported target entities have different parent tables; target validation is enforced at the service boundary.
++
++## 3. Service boundary
++
++`ISMSGovernanceService` provides:
++
++- create, update and list objectives;
++- immutable revision history;
++- independent approval/activation;
++- explicit lifecycle transitions;
++- create and list metrics;
++- record and list measurements;
++- independent measurement verification;
++- project-safe links to existing ISMS entities;
++- metric performance and project dashboard read models.
++
++Every service operation revalidates the trusted session, permission and project access. Every query includes `project_id`; nested objective/metric IDs are checked against that same project. Mutations flush but never commit. The caller owns the transaction, so the domain row and its `AuditLog` event commit or roll back together.
++
++## 4. Authorization
++
++- `MANAGE_ISMS_GOVERNANCE`: granted to `ISMS_ANALYST` and `ADMINISTRATOR`; allows objective/metric authoring, measurement recording and linking.
++- `REVIEW_ISMS_GOVERNANCE`: granted to `ISMS_AUDITOR` and `ADMINISTRATOR`; allows objective approval and measurement verification.
++- `VIEW_PROJECT`: required for reads.
++
++The separation prevents the recorder from verifying their own measurement. The administrator role retains all permissions through the existing `set(Permission)` rule.
++
++## 5. Lifecycle and evaluation rules
++
++- New objectives start in `DRAFT`.
++- Approval requires an active project-member owner, due date and at least one active metric.
++- Only `DRAFT` objectives can be approved to `ACTIVE`; the approver must differ from both the objective creator and its owner.
++- `ACTIVE` may move to `ON_HOLD`, `ACHIEVED` or `CANCELLED`; `ON_HOLD` may return to `ACTIVE` or be cancelled; an achieved objective may be explicitly reopened to `ACTIVE`.
++- An objective can be marked `ACHIEVED` only when every active metric has independently verified data and its configured aggregate meets the target.
++- Metrics can be added to draft or active objectives. Measurements can be recorded only while the objective is active and the metric is active.
++- Dashboard states distinguish no verified data from off-target performance. Missing data is never silently treated as zero.
++- `AT_LEAST` means aggregate >= target; `AT_MOST` means aggregate <= target; `EQUALS` uses a small floating-point tolerance.
++
++## 6. Persistence and migration
++
++Migration 16 creates five additive tables:
++
++1. `isms_objectives`
++2. `isms_objective_revisions`
++3. `isms_objective_metrics`
++4. `isms_objective_measurements`
++5. `isms_objective_links`
++
++It adds project/objective/metric foreign keys, uniqueness constraints and project-scoped indexes. It does not alter or rewrite historical rows. The migration is idempotent and uses `CREATE TABLE/INDEX IF NOT EXISTS`, consistent with the repository migration mechanism.
++
++## 7. UI
++
++`ui/isms_governance.py` provides a thin Streamlit workspace with:
++
++- project objective list and summary metrics;
++- draft objective creation;
++- objective approval for reviewers;
++- metric creation and configuration;
++- measurement recording with optional evidence document IDs;
++- independent measurement verification;
++- objective revision and measurement history;
++- links to existing ISMS records.
++
++The page is registered in the existing navigation/dispatch boundary. Business logic, RBAC and writes remain in the service layer.
++
++## 8. Verification scope
++
++Targeted checks cover:
++
++- objective creation, uniqueness, date validation and project isolation;
++- revision creation, immutable history and no-op rejection;
++- approval preconditions and role separation;
++- metric target operators and aggregation;
++- measurement period/evidence validation;
++- independent verification and no self-verification;
++- achievement gating and explicit reopening;
++- dashboard treatment of unverified data;
++- additive migration 16 and upgrade from schema 15;
++- navigation mapping and project-scoped state key.
++
++The source archive does not include `.git` metadata. The live Windows checkout, browser rendering and full project regression remain unverified until the patch is applied and checked there.
++
++## 9. Explicit exclusions / follow-up
++
++- Internal audit programme and engagements (TASK 7.9.2).
++- Nonconformity and corrective-action workflow (TASK 7.9.3).
++- Management review snapshots and decisions (TASK 7.9.4).
++- Continual-improvement overview (TASK 7.9.5).
++- Metric-definition revisioning, scheduled reminders, external data connectors, numerator/denominator KPI builders and bounded evaluation windows.
++- Objective/metric deletion and full edit/deactivation UI for metrics.
++
++These exclusions are intentional; no claim is made that the complete Milestone 7.9 governance cycle is already delivered.
+diff --git a/docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md b/docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..c40b63f3e9fd2cc33793993a75378e1329b7bb4f
+--- /dev/null
++++ b/docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md
+@@ -0,0 +1,99 @@
++# TASK 7.9.0 — ISMS Governance & Continual Improvement Architecture Roadmap
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Task:** 7.9.0
++**Status:** COMPLETE — PLANNING BASELINE PROPOSED
++**Type:** Architecture discovery, product-gap definition and implementation roadmap
++**Date:** 2026-12-04
++
++---
++
++## 1. Executive summary
++
++Prepared the architecture baseline for the next product stage: ISMS Governance & Continual Improvement. The objective is to move beyond one-time compliance assessment and support the recurring governance activities of an operating ISMS: objectives and measurement, internal audits, nonconformities/corrective actions, management review and continual improvement.
++
++The proposed scope follows ISO/IEC 27001:2022 clauses 6.2, 9.1, 9.2, 9.3, 10.1 and 10.2. It reuses existing asset inventory, risk governance, versioned SoA, control implementation/effectiveness, assessment snapshots, evidence provenance, project security and report snapshots.
++
++This task is planning-only. It does not implement source code, tests, migrations, UI, dependencies or configuration.
++
++## 2. Source snapshot and evidence boundary
++
++Architecture discovery used the user-provided `docs(3).zip` Library artifact (15,457,104 bytes, uploaded 2026-12-04). The archive contains `src/`, `tests/`, `ui/`, `docs/` and historical reports, but no `.git` directory. The branch and HEAD were supplied by the current project context (`feature/document-ingestion`, `66c94f8d1721abc62bd17c7ed06cdea723ffe7ad`) and were not independently verified from this archive.
++
++A static source scan confirmed these existing components:
++
++- `InformationAsset` and asset relationship/link models, plus `AssetInventoryService`;
++- `Risk`, `RiskTreatment` and risk review/treatment/governance models, plus `RiskGovernanceService`;
++- `SoAVersion`, `SoAVersionItem`, `StatementOfApplicabilityItem` and `StatementOfApplicabilityService`;
++- `ControlImplementation`, `ControlEffectivenessReview` and `ControlImplementationService`;
++- `AssessmentSnapshot`, `PassageEvidence`, `PassageEvidenceControlLink`, `AssessmentReport` and `AuditLog`;
++- project-scoped permissions and trusted `UserContext` enforcement.
++
++A source-tree search found no dedicated classes/modules for `ISMSObjective`, `ObjectiveMeasurement`, `InternalAuditProgram`, `InternalAuditEngagement`, `Nonconformity`, `CorrectiveAction` or `ManagementReview` in the inspected `src/iso_assistant` snapshot. Existing `AuditLog` is a technical application event log and is not an internal-audit programme or engagement. Existing `RiskTreatmentAction` is risk treatment and must not be repurposed as a generic corrective-action entity.
++
++This is a snapshot-based discovery, not a claim that the live working tree has no later changes.
++
++## 3. Architecture decision
++
++Use a small set of project-scoped domain services over existing foundations:
++
++- `ISMSObjectiveService`;
++- `InternalAuditService`;
++- `CorrectiveActionService`;
++- `ManagementReviewService`;
++- `ISMSPerformanceService` as a derived read model.
++
++No new general-purpose engine is proposed. Services reuse trusted context, project access, AuditLogger, existing evidence and risk/SoA/control services, and immutable report snapshot conventions.
++
++The technical audit trail and internal-audit domain records remain distinct. AI may draft suggestions but cannot approve, classify or close governance records. Authoritative links use foreign keys/association tables rather than JSON-only IDs.
++
++## 4. Proposed delivery sequence
++
++| Task | Scope | Dependency |
++|---|---|---|
++| 7.9.0 | Architecture and roadmap | Current task |
++| 7.9.1 | Objectives and measurement | 7.9.0 approval |
++| 7.9.2 | Risk-based internal audit programme and engagements | 7.9.1 contracts |
++| 7.9.3 | Nonconformity and corrective-action lifecycle | 7.9.2 finding/source contracts |
++| 7.9.4 | Management review and immutable input/decision snapshots | 7.9.1–7.9.3 |
++| 7.9.5 | Continual-improvement overview and cross-domain integration | 7.9.1–7.9.4 |
++| 7.9.6 | End-to-end acceptance and milestone closure | 7.9.5 |
++
++## 5. Key design controls
++
++- All new records are project-scoped and all service operations revalidate trusted context and permissions.
++- Auditor independence is checked by the service against known ownership/implementation assignments.
++- Corrective-action effectiveness is verified by an authorized reviewer; the action owner cannot silently self-approve.
++- Management-review snapshots capture source versions/fingerprints and expose missing/stale inputs.
++- Approved objective revisions, audit reports and management reviews are immutable; corrections create revisions.
++- Migrations are additive only; no historical audit/SoA/risk/assessment data is rewritten.
++- KPI definitions expose period, population, numerator/denominator, exclusions and source. Missing data is not zero.
++- Full regression is reserved for the agreed milestone/release gate; no repeated blanket audit cycle is introduced.
++
++## 6. Deliverables
++
++1. `docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md`
++2. `docs/MILESTONE_7_9_PRODUCT_ROADMAP.md`
++3. `docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md`
++4. `docs/DOCUMENTATION_INDEX.md` — links to the new architecture, roadmap and task report.
++
++## 7. Verification and limitations
++
++- Source archive inventory: completed.
++- Existing model/service symbol scan: completed.
++- Documentation scope and cross-links: checked in the delivery patch.
++- Application tests: NOT RUN — no application code changed.
++- Ruff/formatters: NOT RUN — no Python code changed.
++- Live Git status/branch/HEAD: NOT independently verified because the source archive contains no `.git` metadata.
++- Existing user working-tree preservation: cannot be proven from the archive; patch is additive except for a documentation-index link insertion.
++
++## 8. Git and safety disposition
++
++No commit, push, reset, clean, checkout, stash, rebase or branch switch was performed. No dependency, database, source, test, UI or configuration file was modified while preparing this patch. The patch must be checked with `git apply --check` in the user's live working tree before application. No commit or push is authorized.
++
++## 9. Final disposition
++
++**TASK 7.9.0: COMPLETE — PLANNING BASELINE PROPOSED.**
++
++The next implementation task is TASK 7.9.1 — ISMS Objectives & Measurement Foundation. It must be separately authorized and begin with read-only inspection of the live repository; this architecture patch itself does not authorize implementation.
+diff --git a/docs/reports/TASK_7_9_1_COMPLETION_REPORT.md b/docs/reports/TASK_7_9_1_COMPLETION_REPORT.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..3256f83112307e3ec850cb1144537ba2ac22550a
+--- /dev/null
++++ b/docs/reports/TASK_7_9_1_COMPLETION_REPORT.md
+@@ -0,0 +1,169 @@
++# TASK 7.9.1 — ISMS Objectives & Measurement Foundation
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Task status:** IMPLEMENTED AND TARGETED-TESTED ON SUPPLIED SOURCE SNAPSHOT — LIVE CHECKOUT VERIFICATION PENDING
++**Date:** 2026-12-04
++**Schema version:** 16
++**Commit / push:** Not performed
++
++---
++
++## 1. Executive summary
++
++Implemented the first functional slice of Milestone 7.9: project-scoped ISMS objectives, immutable objective content revisions, KPI/metric definitions, append-only measurements, independent approval/verification, links to existing ISMS records, performance evaluation and a Streamlit workspace.
++
++The implementation is based on the user-provided `docs(3).zip` project snapshot (15,457,104 bytes). That archive contains source, tests, UI and documentation but no `.git` metadata. Therefore, this report does **not** claim that the source archive is byte-identical to the current Windows working tree or that the patch has already been applied there.
++
++The implementation intentionally does not attempt to deliver the entire Milestone 7.9. Internal audits, nonconformities/corrective actions, management reviews and the cross-domain continual-improvement overview remain subsequent tasks.
++
++## 2. Delivered capabilities
++
++### 2.1 Objectives
++
++- Project-unique objective codes, title, description, intended outcome and scope.
++- Active project-member owner validation.
++- Priority and explicit lifecycle (`DRAFT`, `ACTIVE`, `ON_HOLD`, `ACHIEVED`, `CANCELLED`).
++- Start and due dates with validation.
++- Immutable revision snapshots; initial revision 1 and incremented content revisions.
++- No-op edits rejected; closed objectives cannot be edited.
++- Approval requires an owner, due date and at least one active metric.
++- Approver must differ from both creator and owner.
++
++### 2.2 Metrics and measurements
++
++- Metric definitions with unit, optional baseline, target, target operator, frequency and aggregation.
++- Supported target operators: `AT_LEAST`, `AT_MOST`, `EQUALS`.
++- Supported aggregation: `LATEST`, `AVERAGE`, `SUM`, `MIN`, `MAX` over retained independently verified measurements.
++- Append-only measurement history with declared reporting period, source, notes and optional evidence document IDs.
++- Evidence documents must belong to the same project.
++- Observation date must fall within the declared measurement period.
++- Non-finite values are rejected.
++
++### 2.3 Review and evaluation
++
++- Objective approval and measurement verification use a separate reviewer permission.
++- A measurement recorder cannot verify their own measurement, including when the recorder is an administrator.
++- Unverified measurements remain visible but are excluded from performance and dashboard calculations.
++- An objective cannot be marked `ACHIEVED` unless every active metric has verified on-target data.
++- Objective reopen is explicit and audited.
++- Dashboard distinguishes no verified data from off-target performance; missing values are never silently treated as zero.
++
++### 2.4 Traceability and UI
++
++- Objectives can link to project-scoped assets, risks, gap assessments, SoA items and documents, or global ISO controls.
++- All writes create `AuditLog` events in the caller's transaction.
++- Added an `ISMS Governance` workspace to existing navigation and dispatch.
++- UI includes objective creation, reviewer approval, metric definition, measurement recording, independent verification, revision history, measurement history and record linking.
++
++## 3. Persistence
++
++Added schema migration **16 — `isms_objectives_and_measurements`**. It creates five additive tables:
++
++1. `isms_objectives`
++2. `isms_objective_revisions`
++3. `isms_objective_metrics`
++4. `isms_objective_measurements`
++5. `isms_objective_links`
++
++The migration is idempotent and non-destructive. It adds foreign keys, uniqueness constraints, check constraints and project-scoped indexes. No existing records are rewritten.
++
++## 4. Security and transaction boundaries
++
++- Every service operation revalidates the trusted session.
++- Reads require `VIEW_PROJECT`; writes require `MANAGE_ISMS_GOVERNANCE`; approval/verification require `REVIEW_ISMS_GOVERNANCE`.
++- Analyst receives the management permission; Auditor receives the review permission; Administrator retains all permissions.
++- Project ID is included in all objective/metric/measurement queries.
++- Nested IDs are validated against the requested project.
++- Service methods flush but do not commit. The caller owns the transaction, so business records and audit events commit or roll back together.
++- No new runtime dependency was introduced.
++
++## 5. Files changed
++
++### New application files
++
++- `src/iso_assistant/governance/__init__.py`
++- `src/iso_assistant/governance/contracts.py`
++- `src/iso_assistant/governance/errors.py`
++- `src/iso_assistant/services/isms_governance_service.py`
++- `ui/isms_governance.py`
++- `tests/unit/governance/__init__.py`
++- `tests/unit/governance/test_isms_governance_service.py`
++
++### Modified application files
++
++- `src/iso_assistant/db/models.py`
++- `src/iso_assistant/db/migrations.py`
++- `src/iso_assistant/constants.py`
++- `src/iso_assistant/services/__init__.py`
++- `ui/navigation.py`
++- `ui/auth.py`
++- `tests/unit/test_migrations.py`
++- `tests/unit/ui/test_navigation_targets.py`
++
++### New / updated documentation
++
++- `docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md`
++- `docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md`
++- `docs/MILESTONE_7_9_PRODUCT_ROADMAP.md`
++- `docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md`
++- `docs/reports/TASK_7_9_1_COMPLETION_REPORT.md`
++- `docs/reports/TASK_7_9_1_TEST_EVIDENCE.md`
++- `docs/reports/TASK_7_9_1_SHA256SUMS.txt`
++- `docs/reports/TASK_7_9_1_SHA256SUMS.txt`
++- `docs/DOCUMENTATION_INDEX.md`
++
++The delivery ZIP also contains full copies of every created or modified Python source/test file as audit appendices, and the exact patch contains the complete additions and modifications.
++
++## 6. Verification results
++
++**Targeted regression command:**
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/governance/test_isms_governance_service.py tests/unit/test_migrations.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++**Result:** 108 passed, exit code 0 (20.88 seconds on the final run before documentation-only report generation; 108 tests collected).
++
++Covered:
++
++- authentication and project service regression;
++- objective creation, validation, duplicate codes and project isolation;
++- revision history and no-op revision rejection;
++- approval preconditions and four-eyes separation;
++- metric target rules and aggregation;
++- evidence project isolation and link validation;
++- measurement period validation, independent verification and self-verification rejection;
++- achievement gating and reopening;
++- dashboard exclusion of unverified measurements;
++- migration 16 on fresh schema and upgrade from schema 15;
++- navigation mapping and project-scoped state keys.
++
++**Syntax check:** `python -m compileall -q ...` — PASS on all new/modified Python modules. Runtime: Python 3.13.5.
++
++### Environment limitations
++
++- The execution container does not have the OpenAI SDK installed. A temporary, external test stub was placed outside the repository solely to satisfy the existing eager `services` package import. No OpenAI provider behavior was tested or changed.
++- Streamlit and Ruff are not installed in the execution container. UI source passed Python compilation and navigation mapping tests, but no Streamlit runtime/browser test was performed. Ruff was not run.
++- Full pytest was not run.
++- The source archive has no Git metadata; live branch/HEAD, live working-tree preservation and `git apply --check` against the user's Windows checkout remain to be verified after delivery.
++
++## 7. Known limitations and follow-up
++
++- Metric-definition revisioning is not yet implemented; objective content revisions are implemented.
++- Aggregation is across all retained verified measurements for a metric, not a configurable rolling/reporting window.
++- Metric update/deactivation workflow and objective deletion are intentionally not provided in this slice.
++- Evidence is linked by existing project document IDs; this task does not add evidence upload or passage-evidence creation.
++- No automated schedule/reminder or external measurement connector is included.
++- TASK 7.9.2–7.9.5 remain planned: internal audit, corrective action, management review and continual-improvement overview.
++- Milestone 7.8 residual actions remain governed by its own residual-action register and are not closed by this task.
++
++## 8. Git and delivery disposition
++
++No commit, push, reset, clean, checkout, stash, rebase or branch switch was performed during patch preparation. No dependency was installed or updated. The patch is intended for manual application only after the user verifies its applicability in the live working tree.
++
++## 9. Final disposition
++
++**TASK 7.9.1: IMPLEMENTED AND TARGETED-TESTED ON THE SUPPLIED SOURCE SNAPSHOT.**
++
++**Live application acceptance: PENDING.** The user should run `git apply --check` in the current Windows checkout, review `git status --short`, then apply the patch only if the check passes. Do not commit or push until the live application and acceptance checks have been reviewed.
+diff --git a/docs/reports/TASK_7_9_1_SHA256SUMS.txt b/docs/reports/TASK_7_9_1_SHA256SUMS.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..e96534ec1a70bd0dcaf814bbafbe8dc45025513c
+--- /dev/null
++++ b/docs/reports/TASK_7_9_1_SHA256SUMS.txt
+@@ -0,0 +1,26 @@
++# TASK 7.9.1 SHA-256 manifest
++
++Format: SHA256  SIZE_BYTES  REPOSITORY_PATH
++
++1447b6b233c4e7afa61493466eb4a960ce0361d611bdc1ddb71648ab4944bbde  117846  src/iso_assistant/db/models.py
++5a763b253080bdac614adcc9296447c1834411eb9c83b28f57c41f06a60aade1  74103  src/iso_assistant/db/migrations.py
++f8f29697d34c1ebcb33fcaf9f225ad479487f30b04b2111b8eb3c4a43fd28e17  15944  src/iso_assistant/constants.py
++047691d905161bd6fd789d12fa836665d9c267a43033d675c8a8bfc1a20553b4  2841  src/iso_assistant/services/__init__.py
++7893136ac72becb9ca865139177778c0a098a6b9f28bdb80634003520c10617f  35166  src/iso_assistant/services/isms_governance_service.py
++17abc20e3ac4942785fcd5919df8fecd3160ae7bd460c6bbdc6c3d4d59220c51  838  src/iso_assistant/governance/__init__.py
++f177e7774e99c58dbadf3ca4619892d934ffbaaeb312c0cd951b5407f77310f6  2300  src/iso_assistant/governance/contracts.py
++00fbfdb5456f633db43df80049b188080fa8bda2bf86f1a3bf8830173bc65307  697  src/iso_assistant/governance/errors.py
++3c7c55ef13e8140a0b8c4242f0feb0fc863f1331d88764bd8a2b8734c941eb85  32314  ui/auth.py
++82514bed432a82bb8043393d686578e33f1da3142e07eb173557dae0b68100b3  4322  ui/navigation.py
++f532751f184aaf42f251036c2d56b777e2ff1511876117e73043bfe98bfd2430  17573  ui/isms_governance.py
++4546c06d8f45e5258d160d7f51bfe8b90396b39278194892b08573b7e295d3cb  4388  tests/unit/test_migrations.py
++597b9187c3514c6231cd6e29d2c38b57efcdaad853aa032f23d136e7fd8c7953  5019  tests/unit/ui/test_navigation_targets.py
++7ec7a7965216ab41094e128ba40cc880c6fd4a6d737162daa1fe451945cf55c5  37  tests/unit/governance/__init__.py
++c177949faba64dd60f26b1ccfaf3b36673d396a69a9032ea95378b59eea6e754  17252  tests/unit/governance/test_isms_governance_service.py
++3abf25b13e4bb9fe3e36417d6de72c0a1e86335990300a7162ffbf77b56e22ee  6021  docs/DOCUMENTATION_INDEX.md
++e443ee0567f7f2d9e4dd0cce38f6d7c35fa6524e804cabc9412cf318156a9d9b  13268  docs/MILESTONE_7_9_PRODUCT_ROADMAP.md
++6527fafd31e819f9e235adc3b63e6797e8d3326bfb83971318c3eb67433c9e19  29856  docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md
++2bb7da9cd228a7d49d776a31361050e32ff42ac5f5471f8a5487695bc718a1f6  7785  docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md
++6d53c663e5d341b586cdf7d9a43a14a983b7564ee69bff6d6826e7b7b433eb94  6542  docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md
++9812ba5a0fd9a571f8d776f9b7a4e29e491fff9f31c6157e376df16e35ee3a73  9368  docs/reports/TASK_7_9_1_COMPLETION_REPORT.md
++5b3b2cbe2830a259bc4244f68b46d565a288ab1c60497e0f1ea6e1b58bc69964  2857  docs/reports/TASK_7_9_1_TEST_EVIDENCE.md
+diff --git a/docs/reports/TASK_7_9_1_TEST_EVIDENCE.md b/docs/reports/TASK_7_9_1_TEST_EVIDENCE.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..11b0f131c97c3da51fd5c444726a05f514f07739
+--- /dev/null
++++ b/docs/reports/TASK_7_9_1_TEST_EVIDENCE.md
+@@ -0,0 +1,65 @@
++# TASK 7.9.1 — Targeted Test Evidence
++
++**Runtime:** Python 3.13.5
++**Test runner:** pytest
++**Final targeted run:** 108 passed, exit code 0
++**Full regression:** NOT RUN
++
++## Command
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/governance/test_isms_governance_service.py tests/unit/test_migrations.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++## Result
++
++```text
++........................................................................ [ 66%]
++....................................                                     [100%]
++108 passed in 19.04s
++```
++
++## Covered test modules
++
++- `tests/unit/test_authentication.py`
++- `tests/unit/services/test_project_service.py`
++- `tests/unit/governance/test_isms_governance_service.py`
++- `tests/unit/test_migrations.py`
++- `tests/unit/ui/test_navigation_targets.py`
++
++## New governance test scenarios
++
++- Project-scoped objective creation and audit event.
++- Invalid date range and duplicate objective code rejection.
++- Approval requires an owner, due date and active metric.
++- Creator/owner cannot approve their own objective.
++- Measurements do not count until independently verified.
++- Administrator cannot self-verify a measurement they recorded.
++- Objective achievement requires verified on-target measurements.
++- Cross-project objective lookup rejection.
++- Read/write permission separation.
++- Explicit reopen transition.
++- Dashboard does not count unverified data as off-target or zero.
++- Metric aggregation uses all verified records as configured.
++- Objective links validate target existence and record provenance.
++- Evidence documents from another project are rejected.
++- Objective updates create immutable revisions; no-op updates do not.
++- Caller rollback removes objective, revision and audit event together.
++
++## Migration checks
++
++- Fresh schema migration reaches version 16 and creates all five governance tables.
++- Existing schema version 15 upgrades by applying migration 16 only.
++- SQLite integrity check passes after migration.
++
++## Additional checks
++
++- `python -m compileall -q` over new and modified Python modules: PASS.
++- Navigation mapping unit tests: included in the 108 passing tests.
++- Ruff: NOT RUN (not installed in execution container).
++- Streamlit runtime/browser tests: NOT RUN (Streamlit not installed in execution container).
++- Full pytest: NOT RUN by design for this delivery stage.
++
++## Test environment caveat
++
++The container lacks the OpenAI SDK, while the repository's `services` package eagerly imports its OpenAI adapter. The test process used a temporary stub module located outside the repository (`/mnt/data/m79_test_stubs/openai.py`) to allow import-time collection. The stub does not implement provider behavior and no OpenAI functionality was exercised.
+diff --git a/src/iso_assistant/constants.py b/src/iso_assistant/constants.py
+index 01168d80884924c270493e8b2fd87ffb0668b8f4..19c2b7c71611686fcfe60bd5a2cbc8b6ba218936 100644
+--- a/src/iso_assistant/constants.py
++++ b/src/iso_assistant/constants.py
+@@ -100,6 +100,8 @@ class Permission(str, Enum):
+     UPDATE_SOA = "UPDATE_SOA"
+     VERIFY_SOA = "VERIFY_SOA"
+     MANAGE_ASSETS = "MANAGE_ASSETS"
++    MANAGE_ISMS_GOVERNANCE = "MANAGE_ISMS_GOVERNANCE"
++    REVIEW_ISMS_GOVERNANCE = "REVIEW_ISMS_GOVERNANCE"
+     ADMIN_CONFIG = "ADMIN_CONFIG"
+     RESTORE_EXECUTE = "RESTORE_EXECUTE"
+ 
+@@ -115,6 +117,7 @@ ROLE_PERMISSIONS: dict[UserRole, set[Permission]] = {
+         Permission.UPDATE_RISK,
+         Permission.UPDATE_SOA,
+         Permission.MANAGE_ASSETS,
++        Permission.MANAGE_ISMS_GOVERNANCE,
+     },
+     UserRole.RISK_OWNER: {
+         Permission.VIEW_PROJECT,
+@@ -128,6 +131,7 @@ ROLE_PERMISSIONS: dict[UserRole, set[Permission]] = {
+         Permission.REVIEW_GAP_ASSESSMENT,
+         Permission.APPROVE_GAP_ASSESSMENT,
+         Permission.VERIFY_SOA,
++        Permission.REVIEW_ISMS_GOVERNANCE,
+     },
+     UserRole.ADMINISTRATOR: set(Permission),
+ }
+@@ -413,6 +417,15 @@ class AuditAction(str, Enum):
+     JOURNEY_RECOVERY_REQUIRED = "JOURNEY_RECOVERY_REQUIRED"
+     JOURNEY_CANCELLED = "JOURNEY_CANCELLED"
+     JOURNEY_COMPLETED = "JOURNEY_COMPLETED"
++    ISMS_OBJECTIVE_CREATED = "ISMS_OBJECTIVE_CREATED"
++    ISMS_OBJECTIVE_UPDATED = "ISMS_OBJECTIVE_UPDATED"
++    ISMS_OBJECTIVE_APPROVED = "ISMS_OBJECTIVE_APPROVED"
++    ISMS_OBJECTIVE_STATUS_CHANGED = "ISMS_OBJECTIVE_STATUS_CHANGED"
++    ISMS_OBJECTIVE_LINKED = "ISMS_OBJECTIVE_LINKED"
++    ISMS_METRIC_CREATED = "ISMS_METRIC_CREATED"
++    ISMS_METRIC_UPDATED = "ISMS_METRIC_UPDATED"
++    ISMS_MEASUREMENT_RECORDED = "ISMS_MEASUREMENT_RECORDED"
++    ISMS_MEASUREMENT_VERIFIED = "ISMS_MEASUREMENT_VERIFIED"
+ 
+ 
+ class RiskLevel(str, Enum):
+diff --git a/src/iso_assistant/db/migrations.py b/src/iso_assistant/db/migrations.py
+index 707390bd60226c47183578502dcc0cb3efc162ea..0f00f5da0e59186ddd9d8b22d77a452ba0461905 100644
+--- a/src/iso_assistant/db/migrations.py
++++ b/src/iso_assistant/db/migrations.py
+@@ -50,7 +50,7 @@ __all__ = [
+ 
+ # Bump this constant (and append a Migration) whenever the model changes in a
+ # way that requires an explicit, versioned migration step.
+-SCHEMA_VERSION = 15
++SCHEMA_VERSION = 16
+ 
+ _MIGRATIONS_TABLE = "schema_migrations"
+ 
+@@ -1507,6 +1507,122 @@ def _remove_redundant_project_index(conn: Connection) -> None:
+         conn.execute(text("DROP INDEX IF EXISTS uq_projects_name_org"))
+ 
+ 
++def _isms_objectives_and_measurements(conn: Connection) -> None:
++    """Version 16: ISMS objectives, metrics, measurement history and traceability."""
++    statements = (
++        """CREATE TABLE IF NOT EXISTS isms_objectives (
++            id VARCHAR(36) NOT NULL PRIMARY KEY,
++            project_id VARCHAR(36) NOT NULL,
++            objective_code VARCHAR(64) NOT NULL,
++            title VARCHAR(255) NOT NULL,
++            description TEXT NOT NULL DEFAULT '',
++            intended_outcome TEXT NOT NULL DEFAULT '',
++            scope TEXT NOT NULL DEFAULT '',
++            owner_user_id VARCHAR(36),
++            priority VARCHAR(16) NOT NULL DEFAULT 'MEDIUM',
++            status VARCHAR(24) NOT NULL DEFAULT 'DRAFT',
++            revision_number INTEGER NOT NULL DEFAULT 1,
++            start_date DATE,
++            due_date DATE,
++            approved_by VARCHAR(128),
++            approved_at DATETIME,
++            closed_at DATETIME,
++            created_by VARCHAR(128) NOT NULL,
++            created_at DATETIME NOT NULL,
++            updated_at DATETIME NOT NULL,
++            CONSTRAINT uq_isms_objectives_project_code UNIQUE (project_id, objective_code),
++            CONSTRAINT ck_isms_objectives_priority CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
++            CONSTRAINT ck_isms_objectives_status CHECK (status IN ('DRAFT', 'ACTIVE', 'ON_HOLD', 'ACHIEVED', 'CANCELLED')),
++            CONSTRAINT ck_isms_objectives_revision_positive CHECK (revision_number >= 1),
++            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
++            FOREIGN KEY(owner_user_id) REFERENCES local_users(id) ON DELETE SET NULL
++        )""",
++        """CREATE TABLE IF NOT EXISTS isms_objective_revisions (
++            id VARCHAR(36) NOT NULL PRIMARY KEY,
++            project_id VARCHAR(36) NOT NULL,
++            objective_id VARCHAR(36) NOT NULL,
++            revision_number INTEGER NOT NULL,
++            snapshot_json TEXT NOT NULL,
++            change_reason TEXT NOT NULL DEFAULT '',
++            changed_by VARCHAR(128) NOT NULL,
++            created_at DATETIME NOT NULL,
++            CONSTRAINT uq_isms_objective_revisions_number UNIQUE (project_id, objective_id, revision_number),
++            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
++            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE
++        )""",
++        """CREATE TABLE IF NOT EXISTS isms_objective_metrics (
++            id VARCHAR(36) NOT NULL PRIMARY KEY,
++            project_id VARCHAR(36) NOT NULL,
++            objective_id VARCHAR(36) NOT NULL,
++            metric_code VARCHAR(64) NOT NULL,
++            name VARCHAR(255) NOT NULL,
++            description TEXT NOT NULL DEFAULT '',
++            unit VARCHAR(64) NOT NULL,
++            baseline_value FLOAT,
++            target_value FLOAT NOT NULL,
++            target_operator VARCHAR(16) NOT NULL DEFAULT 'AT_LEAST',
++            frequency VARCHAR(24) NOT NULL DEFAULT 'MONTHLY',
++            aggregation VARCHAR(16) NOT NULL DEFAULT 'LATEST',
++            is_active BOOLEAN NOT NULL DEFAULT 1,
++            created_by VARCHAR(128) NOT NULL,
++            created_at DATETIME NOT NULL,
++            updated_at DATETIME NOT NULL,
++            CONSTRAINT uq_isms_objective_metrics_code UNIQUE (project_id, objective_id, metric_code),
++            CONSTRAINT ck_isms_objective_metrics_operator CHECK (target_operator IN ('AT_LEAST', 'AT_MOST', 'EQUALS')),
++            CONSTRAINT ck_isms_objective_metrics_frequency CHECK (frequency IN ('WEEKLY', 'MONTHLY', 'QUARTERLY', 'ANNUALLY', 'AD_HOC')),
++            CONSTRAINT ck_isms_objective_metrics_aggregation CHECK (aggregation IN ('LATEST', 'AVERAGE', 'SUM', 'MIN', 'MAX')),
++            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
++            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE
++        )""",
++        """CREATE TABLE IF NOT EXISTS isms_objective_measurements (
++            id VARCHAR(36) NOT NULL PRIMARY KEY,
++            project_id VARCHAR(36) NOT NULL,
++            objective_id VARCHAR(36) NOT NULL,
++            metric_id VARCHAR(36) NOT NULL,
++            measured_value FLOAT NOT NULL,
++            period_start DATE NOT NULL,
++            period_end DATE NOT NULL,
++            measured_at DATETIME NOT NULL,
++            source VARCHAR(64) NOT NULL DEFAULT 'MANUAL',
++            notes TEXT NOT NULL DEFAULT '',
++            evidence_document_ids_json TEXT NOT NULL DEFAULT '[]',
++            recorded_by VARCHAR(128) NOT NULL,
++            verified_by VARCHAR(128),
++            verified_at DATETIME,
++            created_at DATETIME NOT NULL,
++            CONSTRAINT ck_isms_objective_measurements_period CHECK (period_end >= period_start),
++            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
++            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE,
++            FOREIGN KEY(metric_id) REFERENCES isms_objective_metrics(id) ON DELETE CASCADE
++        )""",
++        """CREATE TABLE IF NOT EXISTS isms_objective_links (
++            id VARCHAR(36) NOT NULL PRIMARY KEY,
++            project_id VARCHAR(36) NOT NULL,
++            objective_id VARCHAR(36) NOT NULL,
++            entity_type VARCHAR(32) NOT NULL,
++            entity_id VARCHAR(36) NOT NULL,
++            relationship VARCHAR(32) NOT NULL DEFAULT 'SUPPORTS',
++            rationale TEXT NOT NULL DEFAULT '',
++            created_by VARCHAR(128) NOT NULL,
++            created_at DATETIME NOT NULL,
++            CONSTRAINT uq_isms_objective_links_identity UNIQUE (project_id, objective_id, entity_type, entity_id),
++            CONSTRAINT ck_isms_objective_links_entity_type CHECK (entity_type IN ('ASSET', 'RISK', 'GAP_ASSESSMENT', 'SOA_ITEM', 'DOCUMENT', 'CONTROL')),
++            CONSTRAINT ck_isms_objective_links_relationship CHECK (relationship IN ('SUPPORTS', 'MEASURES', 'MITIGATES', 'DEPENDS_ON', 'EVIDENCES')),
++            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
++            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE
++        )""",
++        "CREATE INDEX IF NOT EXISTS ix_isms_objectives_project_status ON isms_objectives(project_id, status)",
++        "CREATE INDEX IF NOT EXISTS ix_isms_objectives_project_due ON isms_objectives(project_id, due_date)",
++        "CREATE INDEX IF NOT EXISTS ix_isms_objective_revisions_objective ON isms_objective_revisions(project_id, objective_id, revision_number)",
++        "CREATE INDEX IF NOT EXISTS ix_isms_objective_metrics_project_objective ON isms_objective_metrics(project_id, objective_id)",
++        "CREATE INDEX IF NOT EXISTS ix_isms_objective_measurements_metric_time ON isms_objective_measurements(project_id, metric_id, measured_at)",
++        "CREATE INDEX IF NOT EXISTS ix_isms_objective_measurements_objective ON isms_objective_measurements(project_id, objective_id, measured_at)",
++        "CREATE INDEX IF NOT EXISTS ix_isms_objective_links_entity ON isms_objective_links(project_id, entity_type, entity_id)",
++    )
++    for statement in statements:
++        conn.execute(text(statement))
++
++
+ MIGRATIONS: tuple[Migration, ...] = (
+     Migration(version=1, name="baseline", func=_baseline),
+     Migration(version=2, name="document_intelligence", func=_document_intelligence),
+@@ -1567,6 +1683,7 @@ MIGRATIONS: tuple[Migration, ...] = (
+         name="project_index_dedup",
+         func=_remove_redundant_project_index,
+     ),
++    Migration(version=16, name="isms_objectives_and_measurements", func=_isms_objectives_and_measurements),
+ )
+ 
+ 
+diff --git a/src/iso_assistant/db/models.py b/src/iso_assistant/db/models.py
+index a452eac7324920517ecfe8ef49c4bfbbacc0b1cf..7ac8bfcf41afbae423093ed89ceddb4f3b7fe23d 100644
+--- a/src/iso_assistant/db/models.py
++++ b/src/iso_assistant/db/models.py
+@@ -1,4 +1,4 @@
+-﻿"""SQLAlchemy 2.0 declarative database entities for ISO 27001 compliance management."""
++"""SQLAlchemy 2.0 declarative database entities for ISO 27001 compliance management."""
+ 
+ import uuid
+ from datetime import UTC, datetime
+@@ -7,6 +7,7 @@ from sqlalchemy import (
+     Boolean,
+     CheckConstraint,
+     Column,
++    Date,
+     DateTime,
+     Float,
+     ForeignKey,
+@@ -2070,8 +2071,8 @@ class PassageEvidenceControlLink(Base):
+         onupdate=lambda: datetime.now(UTC),
+         nullable=False,
+     )
+-
+-
++
++
+ class AssessmentCriterionSet(Base):
+     """Versioned criterion set with source provenance and completeness review.
+ 
+@@ -2204,46 +2205,46 @@ class AssessmentCriterionEvidenceLink(Base):
+     )
+ 
+ 
+-class AssessmentSnapshot(Base):
+-    """Immutable, versioned control assessment decision (Task 7.3.1).
+-
+-    A snapshot is never updated or deleted through the application. Reassessment
+-    and human approval create a new row with the next version. The unique
+-    constraint makes version allocation safe for one project/control pair.
+-    """
+-
+-    __tablename__ = "assessment_snapshots"
+-    __table_args__ = (
+-        UniqueConstraint(
+-            "project_id",
+-            "control_id",
+-            "snapshot_version",
+-            name="uq_assessment_snapshots_project_control_version",
+-        ),
+-        Index("ix_assessment_snapshots_project_control", "project_id", "control_id"),
+-        Index("ix_assessment_snapshots_project_created", "project_id", "created_at"),
+-    )
+-
+-    id = Column(String(36), primary_key=True, default=generate_uuid)
+-    project_id = Column(
+-        String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+-    )
+-    control_id = Column(
+-        String(32), ForeignKey("iso_controls.id", ondelete="CASCADE"), nullable=False
+-    )
+-    supersedes_snapshot_id = Column(
+-        String(36),
+-        ForeignKey("assessment_snapshots.id", ondelete="SET NULL"),
+-        nullable=True,
+-    )
+-
+-    snapshot_version = Column(Integer, nullable=False)
+-    schema_version = Column(String(32), nullable=False)
+-    algorithm_version = Column(String(32), nullable=False)
+-
++class AssessmentSnapshot(Base):
++    """Immutable, versioned control assessment decision (Task 7.3.1).
++
++    A snapshot is never updated or deleted through the application. Reassessment
++    and human approval create a new row with the next version. The unique
++    constraint makes version allocation safe for one project/control pair.
++    """
++
++    __tablename__ = "assessment_snapshots"
++    __table_args__ = (
++        UniqueConstraint(
++            "project_id",
++            "control_id",
++            "snapshot_version",
++            name="uq_assessment_snapshots_project_control_version",
++        ),
++        Index("ix_assessment_snapshots_project_control", "project_id", "control_id"),
++        Index("ix_assessment_snapshots_project_created", "project_id", "created_at"),
++    )
++
++    id = Column(String(36), primary_key=True, default=generate_uuid)
++    project_id = Column(
++        String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
++    )
++    control_id = Column(
++        String(32), ForeignKey("iso_controls.id", ondelete="CASCADE"), nullable=False
++    )
++    supersedes_snapshot_id = Column(
++        String(36),
++        ForeignKey("assessment_snapshots.id", ondelete="SET NULL"),
++        nullable=True,
++    )
++
++    snapshot_version = Column(Integer, nullable=False)
++    schema_version = Column(String(32), nullable=False)
++    algorithm_version = Column(String(32), nullable=False)
++
+     status = Column(String(32), nullable=False)
+     preliminary_status = Column(String(32), nullable=True)
+-    rationale = Column(Text, nullable=False)
++    rationale = Column(Text, nullable=False)
+     evidence_fingerprint = Column(String(64), nullable=False)
+     evidence_provenance_json = Column(Text, nullable=False, default="[]")
+     finding_ids_json = Column(Text, nullable=False, default="[]")
+@@ -2268,22 +2269,22 @@ class AssessmentSnapshot(Base):
+     implementation_fingerprint = Column(String(64), nullable=True)
+     implementation_status = Column(String(32), nullable=True)
+     control_owner_id = Column(String(36), nullable=True)
+-    effectiveness_result = Column(String(32), nullable=True)
+-
+-    approval_status = Column(String(32), nullable=False, default="PENDING_HUMAN")
+-    approved_by = Column(String(128), nullable=True)
+-    approved_at = Column(DateTime, nullable=True)
+-    approval_notes = Column(Text, nullable=True)
+-
+-    created_by = Column(String(128), nullable=False)
+-    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+-
+-
+-@event.listens_for(AssessmentSnapshot, "before_update")
+-def _assessment_snapshot_immutable(mapper, connection, target):
+-    raise RuntimeError("AssessmentSnapshot rows are immutable; create a new version.")
+-
+-
++    effectiveness_result = Column(String(32), nullable=True)
++
++    approval_status = Column(String(32), nullable=False, default="PENDING_HUMAN")
++    approved_by = Column(String(128), nullable=True)
++    approved_at = Column(DateTime, nullable=True)
++    approval_notes = Column(Text, nullable=True)
++
++    created_by = Column(String(128), nullable=False)
++    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++
++
++@event.listens_for(AssessmentSnapshot, "before_update")
++def _assessment_snapshot_immutable(mapper, connection, target):
++    raise RuntimeError("AssessmentSnapshot rows are immutable; create a new version.")
++
++
+ @event.listens_for(AssessmentSnapshot, "before_delete")
+ def _assessment_snapshot_delete_protected(mapper, connection, target):
+     raise RuntimeError("AssessmentSnapshot rows cannot be deleted through the ORM.")
+@@ -2589,7 +2590,7 @@ class AssessmentJobOperation(Base):
+         nullable=False,
+     )
+ 
+-    journey = relationship("AssessmentJob", back_populates="operations")
++    journey = relationship("AssessmentJob", back_populates="operations")
+ 
+ 
+ class AssetEvidenceLink(Base):
+@@ -2629,4 +2630,136 @@ class AssetEvidenceLink(Base):
+     purpose = Column(Text, nullable=False, default="")
+     provenance = Column(String(64), nullable=False, default="MANUAL")
+     created_by = Column(String(128), nullable=False)
+-    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++
++
++class ISMSObjective(Base):
++    """A measurable, project-scoped information-security objective."""
++
++    __tablename__ = "isms_objectives"
++    __table_args__ = (
++        UniqueConstraint("project_id", "objective_code", name="uq_isms_objectives_project_code"),
++        CheckConstraint("priority IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')", name="ck_isms_objectives_priority"),
++        CheckConstraint("status IN ('DRAFT', 'ACTIVE', 'ON_HOLD', 'ACHIEVED', 'CANCELLED')", name="ck_isms_objectives_status"),
++        CheckConstraint("revision_number >= 1", name="ck_isms_objectives_revision_positive"),
++        Index("ix_isms_objectives_project_status", "project_id", "status"),
++        Index("ix_isms_objectives_project_due", "project_id", "due_date"),
++    )
++
++    id = Column(String(36), primary_key=True, default=generate_uuid)
++    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
++    objective_code = Column(String(64), nullable=False)
++    title = Column(String(255), nullable=False)
++    description = Column(Text, nullable=False, default="")
++    intended_outcome = Column(Text, nullable=False, default="")
++    scope = Column(Text, nullable=False, default="")
++    owner_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
++    priority = Column(String(16), nullable=False, default="MEDIUM")
++    status = Column(String(24), nullable=False, default="DRAFT")
++    revision_number = Column(Integer, nullable=False, default=1)
++    start_date = Column(Date, nullable=True)
++    due_date = Column(Date, nullable=True)
++    approved_by = Column(String(128), nullable=True)
++    approved_at = Column(DateTime, nullable=True)
++    closed_at = Column(DateTime, nullable=True)
++    created_by = Column(String(128), nullable=False)
++    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
++
++
++class ISMSObjectiveRevision(Base):
++    """Immutable content snapshot for each objective revision."""
++
++    __tablename__ = "isms_objective_revisions"
++    __table_args__ = (
++        UniqueConstraint("project_id", "objective_id", "revision_number", name="uq_isms_objective_revisions_number"),
++        Index("ix_isms_objective_revisions_objective", "project_id", "objective_id", "revision_number"),
++    )
++
++    id = Column(String(36), primary_key=True, default=generate_uuid)
++    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
++    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
++    revision_number = Column(Integer, nullable=False)
++    snapshot_json = Column(Text, nullable=False)
++    change_reason = Column(Text, nullable=False, default="")
++    changed_by = Column(String(128), nullable=False)
++    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++
++
++class ISMSObjectiveMetric(Base):
++    """A quantitative or qualitative indicator used to evaluate an objective."""
++
++    __tablename__ = "isms_objective_metrics"
++    __table_args__ = (
++        UniqueConstraint("project_id", "objective_id", "metric_code", name="uq_isms_objective_metrics_code"),
++        CheckConstraint("target_operator IN ('AT_LEAST', 'AT_MOST', 'EQUALS')", name="ck_isms_objective_metrics_operator"),
++        CheckConstraint("frequency IN ('WEEKLY', 'MONTHLY', 'QUARTERLY', 'ANNUALLY', 'AD_HOC')", name="ck_isms_objective_metrics_frequency"),
++        CheckConstraint("aggregation IN ('LATEST', 'AVERAGE', 'SUM', 'MIN', 'MAX')", name="ck_isms_objective_metrics_aggregation"),
++        Index("ix_isms_objective_metrics_project_objective", "project_id", "objective_id"),
++    )
++
++    id = Column(String(36), primary_key=True, default=generate_uuid)
++    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
++    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
++    metric_code = Column(String(64), nullable=False)
++    name = Column(String(255), nullable=False)
++    description = Column(Text, nullable=False, default="")
++    unit = Column(String(64), nullable=False)
++    baseline_value = Column(Float, nullable=True)
++    target_value = Column(Float, nullable=False)
++    target_operator = Column(String(16), nullable=False, default="AT_LEAST")
++    frequency = Column(String(24), nullable=False, default="MONTHLY")
++    aggregation = Column(String(16), nullable=False, default="LATEST")
++    is_active = Column(Boolean, nullable=False, default=True)
++    created_by = Column(String(128), nullable=False)
++    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
++
++
++class ISMSObjectiveMeasurement(Base):
++    """An immutable measurement event with optional evidence references."""
++
++    __tablename__ = "isms_objective_measurements"
++    __table_args__ = (
++        CheckConstraint("period_end >= period_start", name="ck_isms_objective_measurements_period"),
++        Index("ix_isms_objective_measurements_metric_time", "project_id", "metric_id", "measured_at"),
++        Index("ix_isms_objective_measurements_objective", "project_id", "objective_id", "measured_at"),
++    )
++
++    id = Column(String(36), primary_key=True, default=generate_uuid)
++    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
++    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
++    metric_id = Column(String(36), ForeignKey("isms_objective_metrics.id", ondelete="CASCADE"), nullable=False)
++    measured_value = Column(Float, nullable=False)
++    period_start = Column(Date, nullable=False)
++    period_end = Column(Date, nullable=False)
++    measured_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++    source = Column(String(64), nullable=False, default="MANUAL")
++    notes = Column(Text, nullable=False, default="")
++    evidence_document_ids_json = Column(Text, nullable=False, default="[]")
++    recorded_by = Column(String(128), nullable=False)
++    verified_by = Column(String(128), nullable=True)
++    verified_at = Column(DateTime, nullable=True)
++    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
++
++
++class ISMSObjectiveLink(Base):
++    """A validated, project-scoped link from an objective to an ISMS entity."""
++
++    __tablename__ = "isms_objective_links"
++    __table_args__ = (
++        UniqueConstraint("project_id", "objective_id", "entity_type", "entity_id", name="uq_isms_objective_links_identity"),
++        CheckConstraint("entity_type IN ('ASSET', 'RISK', 'GAP_ASSESSMENT', 'SOA_ITEM', 'DOCUMENT', 'CONTROL')", name="ck_isms_objective_links_entity_type"),
++        CheckConstraint("relationship IN ('SUPPORTS', 'MEASURES', 'MITIGATES', 'DEPENDS_ON', 'EVIDENCES')", name="ck_isms_objective_links_relationship"),
++        Index("ix_isms_objective_links_entity", "project_id", "entity_type", "entity_id"),
++    )
++
++    id = Column(String(36), primary_key=True, default=generate_uuid)
++    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
++    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
++    entity_type = Column(String(32), nullable=False)
++    entity_id = Column(String(36), nullable=False)
++    relationship = Column(String(32), nullable=False, default="SUPPORTS")
++    rationale = Column(Text, nullable=False, default="")
++    created_by = Column(String(128), nullable=False)
++    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+diff --git a/src/iso_assistant/governance/__init__.py b/src/iso_assistant/governance/__init__.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d98a08ab2ede96a194a9f62365959d898b29cba0
+--- /dev/null
++++ b/src/iso_assistant/governance/__init__.py
+@@ -0,0 +1,31 @@
++"""ISMS governance domain: objectives, performance indicators and measurements."""
++
++from iso_assistant.governance.contracts import (
++    MetricPerformanceView,
++    ObjectiveDashboardView,
++    ObjectiveMeasurementView,
++    ObjectiveMetricView,
++    ObjectiveRevisionView,
++    ObjectiveView,
++)
++from iso_assistant.governance.errors import (
++    ISMSGovernanceConflictError,
++    ISMSGovernanceError,
++    ISMSMeasurementNotFoundError,
++    ISMSMetricNotFoundError,
++    ISMSObjectiveNotFoundError,
++)
++
++__all__ = [
++    "ISMSGovernanceConflictError",
++    "ISMSGovernanceError",
++    "ISMSMeasurementNotFoundError",
++    "ISMSMetricNotFoundError",
++    "ISMSObjectiveNotFoundError",
++    "MetricPerformanceView",
++    "ObjectiveDashboardView",
++    "ObjectiveMeasurementView",
++    "ObjectiveMetricView",
++    "ObjectiveRevisionView",
++    "ObjectiveView",
++]
+diff --git a/src/iso_assistant/governance/contracts.py b/src/iso_assistant/governance/contracts.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a4605f0a17ae19f93af72e3437f4390da14189f1
+--- /dev/null
++++ b/src/iso_assistant/governance/contracts.py
+@@ -0,0 +1,102 @@
++"""Immutable read contracts for ISMS objective governance."""
++
++from datetime import date, datetime
++
++from pydantic import BaseModel, ConfigDict
++
++
++class _FrozenView(BaseModel):
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++
++class ObjectiveView(_FrozenView):
++    id: str
++    project_id: str
++    objective_code: str
++    title: str
++    description: str
++    intended_outcome: str
++    scope: str
++    owner_user_id: str | None
++    priority: str
++    status: str
++    revision_number: int
++    start_date: date | None
++    due_date: date | None
++    approved_by: str | None
++    approved_at: datetime | None
++    closed_at: datetime | None
++    created_by: str
++    created_at: datetime
++    updated_at: datetime
++
++
++class ObjectiveRevisionView(_FrozenView):
++    id: str
++    project_id: str
++    objective_id: str
++    revision_number: int
++    snapshot: dict[str, object]
++    change_reason: str
++    changed_by: str
++    created_at: datetime
++
++
++class ObjectiveMetricView(_FrozenView):
++    id: str
++    project_id: str
++    objective_id: str
++    metric_code: str
++    name: str
++    description: str
++    unit: str
++    baseline_value: float | None
++    target_value: float
++    target_operator: str
++    frequency: str
++    aggregation: str
++    is_active: bool
++    created_by: str
++    created_at: datetime
++    updated_at: datetime
++
++
++class ObjectiveMeasurementView(_FrozenView):
++    id: str
++    project_id: str
++    objective_id: str
++    metric_id: str
++    measured_value: float
++    period_start: date
++    period_end: date
++    measured_at: datetime
++    source: str
++    notes: str
++    evidence_document_ids: tuple[str, ...]
++    recorded_by: str
++    verified_by: str | None
++    verified_at: datetime | None
++    created_at: datetime
++
++
++class MetricPerformanceView(_FrozenView):
++    metric: ObjectiveMetricView
++    latest_measurement: ObjectiveMeasurementView | None
++    evaluated_value: float | None
++    performance_status: str
++    variance: float | None
++
++
++class ObjectiveDashboardView(_FrozenView):
++    project_id: str
++    total_objectives: int
++    draft_objectives: int
++    active_objectives: int
++    on_hold_objectives: int
++    achieved_objectives: int
++    overdue_objectives: int
++    total_metrics: int
++    metrics_on_target: int
++    metrics_off_target: int
++    metrics_without_verified_data: int
++    generated_at: datetime
+diff --git a/src/iso_assistant/governance/errors.py b/src/iso_assistant/governance/errors.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b6aed34f6619386bc5aa7b52a61e1535f54aea60
+--- /dev/null
++++ b/src/iso_assistant/governance/errors.py
+@@ -0,0 +1,21 @@
++"""Typed errors for ISMS objectives and performance governance."""
++
++
++class ISMSGovernanceError(Exception):
++    """Base exception for the ISMS governance domain."""
++
++
++class ISMSObjectiveNotFoundError(ISMSGovernanceError):
++    """Raised when an objective is absent from the requested project."""
++
++
++class ISMSMetricNotFoundError(ISMSGovernanceError):
++    """Raised when a metric is absent from the requested project/objective."""
++
++
++class ISMSMeasurementNotFoundError(ISMSGovernanceError):
++    """Raised when a measurement is absent from the requested project."""
++
++
++class ISMSGovernanceConflictError(ISMSGovernanceError):
++    """Raised when a validly scoped operation conflicts with the lifecycle."""
+diff --git a/src/iso_assistant/services/__init__.py b/src/iso_assistant/services/__init__.py
+index f70a6b0de02360936b40fa809c8f57a954b5aae3..17977c9198e885d7d0ee6053dc2481a92fbbfcbe 100644
+--- a/src/iso_assistant/services/__init__.py
++++ b/src/iso_assistant/services/__init__.py
+@@ -33,6 +33,7 @@ from iso_assistant.services.data_lifecycle_service import (
+     lifecycle_map,
+ )
+ from iso_assistant.services.document_service import DocumentService
++from iso_assistant.services.isms_governance_service import ISMSGovernanceService
+ from iso_assistant.services.gap_analysis import GapAnalysisService
+ from iso_assistant.services.report_service import ReportService
+ from iso_assistant.services.risk_assessment_service import RiskAssessmentService
+@@ -74,6 +75,7 @@ __all__ = [
+     "IntegrityInventory",
+     "IntegrityIssue",
+     "IntegrityIssueCode",
++    "ISMSGovernanceService",
+     "InvalidExecutionContextError",
+     "ReconciliationPlan",
+     "ReconciliationResult",
+diff --git a/src/iso_assistant/services/isms_governance_service.py b/src/iso_assistant/services/isms_governance_service.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a961ddfc9b76cda8417a68f64398b2b46d0bf006
+--- /dev/null
++++ b/src/iso_assistant/services/isms_governance_service.py
+@@ -0,0 +1,682 @@
++"""Project-scoped ISMS objective and performance measurement service.
++
++All mutations are caller-transaction-owned: this service flushes domain rows and
++AuditLog records but never commits. Read and write boundaries revalidate the live
++session, role permission and project membership. Measurements are append-only;
++verification is a separate, attributable action.
++"""
++
++from __future__ import annotations
++
++import json
++import math
++import re
++from datetime import UTC, date, datetime
++from typing import Iterable
++
++from sqlalchemy.orm import Session
++
++from iso_assistant.constants import AuditAction, Permission
++from iso_assistant.db.models import (
++    Document,
++    GapAssessment,
++    InformationAsset,
++    ISMSObjective,
++    ISMSObjectiveLink,
++    ISMSObjectiveMeasurement,
++    ISMSObjectiveMetric,
++    ISMSObjectiveRevision,
++    ISOControl,
++    LocalUser,
++    ProjectMembership,
++    Risk,
++    StatementOfApplicabilityItem,
++)
++from iso_assistant.domain_config import DomainValidationError, UserContext, require_trusted_context
++from iso_assistant.governance.contracts import (
++    MetricPerformanceView,
++    ObjectiveDashboardView,
++    ObjectiveMeasurementView,
++    ObjectiveMetricView,
++    ObjectiveRevisionView,
++    ObjectiveView,
++)
++from iso_assistant.governance.errors import (
++    ISMSGovernanceConflictError,
++    ISMSMeasurementNotFoundError,
++    ISMSMetricNotFoundError,
++    ISMSObjectiveNotFoundError,
++)
++from iso_assistant.security.audit_logger import AuditLogger
++
++_CODE_RE = re.compile(r"^[A-Z0-9][A-Z0-9._-]{0,63}$")
++_PRIORITIES = {"LOW", "MEDIUM", "HIGH", "CRITICAL"}
++_OBJECTIVE_STATUSES = {"DRAFT", "ACTIVE", "ON_HOLD", "ACHIEVED", "CANCELLED"}
++_TARGET_OPERATORS = {"AT_LEAST", "AT_MOST", "EQUALS"}
++_FREQUENCIES = {"WEEKLY", "MONTHLY", "QUARTERLY", "ANNUALLY", "AD_HOC"}
++_AGGREGATIONS = {"LATEST", "AVERAGE", "SUM", "MIN", "MAX"}
++_LINK_TYPES = {
++    "ASSET": InformationAsset,
++    "RISK": Risk,
++    "GAP_ASSESSMENT": GapAssessment,
++    "SOA_ITEM": StatementOfApplicabilityItem,
++    "DOCUMENT": Document,
++    "CONTROL": ISOControl,
++}
++_ALLOWED_TRANSITIONS = {
++    "DRAFT": {"CANCELLED"},
++    "ACTIVE": {"ON_HOLD", "ACHIEVED", "CANCELLED"},
++    "ON_HOLD": {"ACTIVE", "CANCELLED"},
++    "ACHIEVED": {"ACTIVE"},
++    "CANCELLED": set(),
++}
++
++
++def _now() -> datetime:
++    return datetime.now(UTC)
++
++
++def _finite(value: float | int | None, field: str) -> float | None:
++    if value is None:
++        return None
++    try:
++        result = float(value)
++    except (TypeError, ValueError) as exc:
++        raise DomainValidationError(f"{field} must be a number.") from exc
++    if not math.isfinite(result):
++        raise DomainValidationError(f"{field} must be finite.")
++    return result
++
++
++def _json_ids(value: str | None) -> tuple[str, ...]:
++    try:
++        parsed = json.loads(value or "[]")
++    except (TypeError, ValueError):
++        return ()
++    if not isinstance(parsed, list):
++        return ()
++    return tuple(item for item in parsed if isinstance(item, str))
++
++
++class ISMSGovernanceService:
++    """Business operations for objectives, KPIs and evidence-backed measurements."""
++
++    @staticmethod
++    def _authorize(db: Session, context: UserContext, project_id: str, permission: Permission) -> UserContext:
++        trusted = require_trusted_context(context, db=db)
++        trusted.require_permission(permission)
++        trusted.require_project_access(project_id)
++        return trusted
++
++    @staticmethod
++    def _objective(db: Session, project_id: str, objective_id: str) -> ISMSObjective:
++        row = db.query(ISMSObjective).filter(
++            ISMSObjective.id == objective_id,
++            ISMSObjective.project_id == project_id,
++        ).one_or_none()
++        if row is None:
++            raise ISMSObjectiveNotFoundError("Objective was not found in this project.")
++        return row
++
++    @staticmethod
++    def _metric(db: Session, project_id: str, objective_id: str, metric_id: str) -> ISMSObjectiveMetric:
++        row = db.query(ISMSObjectiveMetric).filter(
++            ISMSObjectiveMetric.id == metric_id,
++            ISMSObjectiveMetric.objective_id == objective_id,
++            ISMSObjectiveMetric.project_id == project_id,
++        ).one_or_none()
++        if row is None:
++            raise ISMSMetricNotFoundError("Metric was not found for this objective.")
++        return row
++
++    @staticmethod
++    def _validate_code(value: str, field: str) -> str:
++        clean = (value or "").strip().upper()
++        if not _CODE_RE.fullmatch(clean):
++            raise DomainValidationError(f"{field} must be 1–64 characters: A-Z, 0-9, dot, underscore or hyphen.")
++        return clean
++
++    @staticmethod
++    def _validate_owner(db: Session, project_id: str, owner_user_id: str | None) -> None:
++        if owner_user_id is None:
++            return
++        valid = (
++            db.query(ProjectMembership.id)
++            .join(LocalUser, LocalUser.id == ProjectMembership.user_id)
++            .filter(
++                ProjectMembership.project_id == project_id,
++                ProjectMembership.user_id == owner_user_id,
++                ProjectMembership.status == "ACTIVE",
++                LocalUser.is_active.is_(True),
++            )
++            .first()
++        )
++        if valid is None:
++            raise DomainValidationError("Objective owner must be an active member of this project.")
++
++    @staticmethod
++    def _objective_view(row: ISMSObjective) -> ObjectiveView:
++        return ObjectiveView(
++            id=row.id, project_id=row.project_id, objective_code=row.objective_code,
++            title=row.title, description=row.description, intended_outcome=row.intended_outcome,
++            scope=row.scope, owner_user_id=row.owner_user_id, priority=row.priority,
++            status=row.status, revision_number=row.revision_number,
++            start_date=row.start_date, due_date=row.due_date,
++            approved_by=row.approved_by, approved_at=row.approved_at, closed_at=row.closed_at,
++            created_by=row.created_by, created_at=row.created_at, updated_at=row.updated_at,
++        )
++
++    @staticmethod
++    def _revision_snapshot(row: ISMSObjective) -> dict[str, object]:
++        return {
++            "objective_code": row.objective_code,
++            "title": row.title,
++            "description": row.description,
++            "intended_outcome": row.intended_outcome,
++            "scope": row.scope,
++            "owner_user_id": row.owner_user_id,
++            "priority": row.priority,
++            "status": row.status,
++            "start_date": row.start_date.isoformat() if row.start_date else None,
++            "due_date": row.due_date.isoformat() if row.due_date else None,
++        }
++
++    @staticmethod
++    def _record_revision(db: Session, row: ISMSObjective, actor: str, reason: str) -> None:
++        db.add(ISMSObjectiveRevision(
++            project_id=row.project_id,
++            objective_id=row.id,
++            revision_number=row.revision_number,
++            snapshot_json=json.dumps(ISMSGovernanceService._revision_snapshot(row), sort_keys=True),
++            change_reason=(reason or "").strip(),
++            changed_by=actor,
++        ))
++
++    @staticmethod
++    def _revision_view(row: ISMSObjectiveRevision) -> ObjectiveRevisionView:
++        try:
++            snapshot = json.loads(row.snapshot_json)
++        except (TypeError, ValueError):
++            snapshot = {}
++        return ObjectiveRevisionView(
++            id=row.id, project_id=row.project_id, objective_id=row.objective_id,
++            revision_number=row.revision_number, snapshot=snapshot,
++            change_reason=row.change_reason, changed_by=row.changed_by, created_at=row.created_at,
++        )
++
++    @staticmethod
++    def _metric_view(row: ISMSObjectiveMetric) -> ObjectiveMetricView:
++        return ObjectiveMetricView(
++            id=row.id, project_id=row.project_id, objective_id=row.objective_id,
++            metric_code=row.metric_code, name=row.name, description=row.description,
++            unit=row.unit, baseline_value=row.baseline_value, target_value=row.target_value,
++            target_operator=row.target_operator, frequency=row.frequency,
++            aggregation=row.aggregation, is_active=row.is_active, created_by=row.created_by,
++            created_at=row.created_at, updated_at=row.updated_at,
++        )
++
++    @staticmethod
++    def _measurement_view(row: ISMSObjectiveMeasurement) -> ObjectiveMeasurementView:
++        return ObjectiveMeasurementView(
++            id=row.id, project_id=row.project_id, objective_id=row.objective_id,
++            metric_id=row.metric_id, measured_value=row.measured_value,
++            period_start=row.period_start, period_end=row.period_end,
++            measured_at=row.measured_at, source=row.source, notes=row.notes,
++            evidence_document_ids=_json_ids(row.evidence_document_ids_json),
++            recorded_by=row.recorded_by, verified_by=row.verified_by,
++            verified_at=row.verified_at, created_at=row.created_at,
++        )
++
++    @staticmethod
++    def create_objective(
++        db: Session, user_context: UserContext, project_id: str, *,
++        objective_code: str, title: str, description: str = "",
++        intended_outcome: str = "", scope: str = "", owner_user_id: str | None = None,
++        priority: str = "MEDIUM", start_date: date | None = None, due_date: date | None = None,
++    ) -> ObjectiveView:
++        trusted = ISMSGovernanceService._authorize(
++            db, user_context, project_id, Permission.MANAGE_ISMS_GOVERNANCE
++        )
++        code = ISMSGovernanceService._validate_code(objective_code, "Objective code")
++        clean_title = (title or "").strip()
++        if not clean_title or len(clean_title) > 255:
++            raise DomainValidationError("Objective title is required and must not exceed 255 characters.")
++        if priority not in _PRIORITIES:
++            raise DomainValidationError(f"Unknown objective priority: {priority}.")
++        if start_date and due_date and due_date < start_date:
++            raise DomainValidationError("Objective due date cannot precede its start date.")
++        ISMSGovernanceService._validate_owner(db, project_id, owner_user_id)
++        if db.query(ISMSObjective.id).filter(
++            ISMSObjective.project_id == project_id, ISMSObjective.objective_code == code
++        ).first():
++            raise DomainValidationError(f"Objective code '{code}' already exists in this project.")
++        row = ISMSObjective(
++            project_id=project_id, objective_code=code, title=clean_title,
++            description=(description or "").strip(), intended_outcome=(intended_outcome or "").strip(),
++            scope=(scope or "").strip(), owner_user_id=owner_user_id, priority=priority,
++            status="DRAFT", start_date=start_date, due_date=due_date, created_by=trusted.user_id,
++        )
++        db.add(row)
++        db.flush()
++        ISMSGovernanceService._record_revision(db, row, trusted.user_id, "Initial objective definition")
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_OBJECTIVE_CREATED, "ISMSObjective", row.id,
++            trusted.user_id, new_state={"objective_code": code, "title": clean_title, "status": row.status},
++        )
++        db.flush()
++        return ISMSGovernanceService._objective_view(row)
++
++    @staticmethod
++    def update_objective(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str, *,
++        title: str | None = None, description: str | None = None,
++        intended_outcome: str | None = None, scope: str | None = None,
++        owner_user_id: str | None = None, priority: str | None = None,
++        start_date: date | None = None, due_date: date | None = None,
++        change_reason: str = "",
++    ) -> ObjectiveView:
++        trusted = ISMSGovernanceService._authorize(db, user_context, project_id, Permission.MANAGE_ISMS_GOVERNANCE)
++        row = ISMSGovernanceService._objective(db, project_id, objective_id)
++        if row.status in {"ACHIEVED", "CANCELLED"}:
++            raise ISMSGovernanceConflictError("Closed objectives cannot be edited.")
++        previous_snapshot = ISMSGovernanceService._revision_snapshot(row)
++        previous = {"title": row.title, "priority": row.priority, "owner_user_id": row.owner_user_id,
++                    "start_date": row.start_date.isoformat() if row.start_date else None,
++                    "due_date": row.due_date.isoformat() if row.due_date else None}
++        if title is not None:
++            clean = title.strip()
++            if not clean or len(clean) > 255:
++                raise DomainValidationError("Objective title is required and must not exceed 255 characters.")
++            row.title = clean
++        for field, value in (("description", description), ("intended_outcome", intended_outcome), ("scope", scope)):
++            if value is not None:
++                setattr(row, field, value.strip())
++        if owner_user_id is not None:
++            ISMSGovernanceService._validate_owner(db, project_id, owner_user_id)
++            row.owner_user_id = owner_user_id
++        if priority is not None:
++            if priority not in _PRIORITIES:
++                raise DomainValidationError(f"Unknown objective priority: {priority}.")
++            row.priority = priority
++        if start_date is not None:
++            row.start_date = start_date
++        if due_date is not None:
++            row.due_date = due_date
++        if row.start_date and row.due_date and row.due_date < row.start_date:
++            raise DomainValidationError("Objective due date cannot precede its start date.")
++        if ISMSGovernanceService._revision_snapshot(row) == previous_snapshot:
++            raise DomainValidationError("No objective changes were supplied.")
++        row.revision_number += 1
++        row.updated_at = _now()
++        db.flush()
++        ISMSGovernanceService._record_revision(db, row, trusted.user_id, change_reason)
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_OBJECTIVE_UPDATED, "ISMSObjective", row.id,
++            trusted.user_id, previous_state=previous,
++            new_state={"title": row.title, "priority": row.priority, "owner_user_id": row.owner_user_id,
++                        "start_date": row.start_date.isoformat() if row.start_date else None,
++                        "due_date": row.due_date.isoformat() if row.due_date else None},
++        )
++        db.flush()
++        return ISMSGovernanceService._objective_view(row)
++
++    @staticmethod
++    def list_revisions(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str,
++    ) -> list[ObjectiveRevisionView]:
++        ISMSGovernanceService._authorize(db, user_context, project_id, Permission.VIEW_PROJECT)
++        ISMSGovernanceService._objective(db, project_id, objective_id)
++        rows = db.query(ISMSObjectiveRevision).filter(
++            ISMSObjectiveRevision.project_id == project_id,
++            ISMSObjectiveRevision.objective_id == objective_id,
++        ).order_by(ISMSObjectiveRevision.revision_number.desc()).all()
++        return [ISMSGovernanceService._revision_view(row) for row in rows]
++
++    @staticmethod
++    def list_objectives(
++        db: Session, user_context: UserContext, project_id: str, *, status: str | None = None,
++    ) -> list[ObjectiveView]:
++        ISMSGovernanceService._authorize(db, user_context, project_id, Permission.VIEW_PROJECT)
++        query = db.query(ISMSObjective).filter(ISMSObjective.project_id == project_id)
++        if status is not None:
++            if status not in _OBJECTIVE_STATUSES:
++                raise DomainValidationError(f"Unknown objective status: {status}.")
++            query = query.filter(ISMSObjective.status == status)
++        return [ISMSGovernanceService._objective_view(row) for row in query.order_by(ISMSObjective.due_date, ISMSObjective.objective_code).all()]
++
++    @staticmethod
++    def approve_objective(db: Session, user_context: UserContext, project_id: str, objective_id: str) -> ObjectiveView:
++        trusted = ISMSGovernanceService._authorize(db, user_context, project_id, Permission.REVIEW_ISMS_GOVERNANCE)
++        row = ISMSGovernanceService._objective(db, project_id, objective_id)
++        if row.status != "DRAFT":
++            raise ISMSGovernanceConflictError("Only draft objectives can be approved.")
++        if trusted.user_id in {row.created_by, row.owner_user_id}:
++            raise DomainValidationError("Objective approval must be performed by someone other than its creator and owner.")
++        if not row.owner_user_id or not row.due_date:
++            raise DomainValidationError("Objective approval requires an owner and a due date.")
++        if db.query(ISMSObjectiveMetric.id).filter(
++            ISMSObjectiveMetric.objective_id == row.id,
++            ISMSObjectiveMetric.project_id == project_id,
++            ISMSObjectiveMetric.is_active.is_(True),
++        ).count() == 0:
++            raise DomainValidationError("At least one active performance metric is required before approval.")
++        row.status = "ACTIVE"
++        row.approved_by = trusted.user_id
++        row.approved_at = _now()
++        row.updated_at = _now()
++        db.flush()
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_OBJECTIVE_APPROVED, "ISMSObjective", row.id,
++            trusted.user_id, previous_state={"status": "DRAFT"}, new_state={"status": "ACTIVE"},
++        )
++        db.flush()
++        return ISMSGovernanceService._objective_view(row)
++
++    @staticmethod
++    def change_objective_status(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str,
++        new_status: str, *, comment: str = "",
++    ) -> ObjectiveView:
++        trusted = ISMSGovernanceService._authorize(db, user_context, project_id, Permission.MANAGE_ISMS_GOVERNANCE)
++        row = ISMSGovernanceService._objective(db, project_id, objective_id)
++        if new_status not in _OBJECTIVE_STATUSES or new_status not in _ALLOWED_TRANSITIONS.get(row.status, set()):
++            raise ISMSGovernanceConflictError(f"Objective transition {row.status} -> {new_status} is not allowed.")
++        if new_status == "ACHIEVED":
++            metrics = db.query(ISMSObjectiveMetric).filter(
++                ISMSObjectiveMetric.project_id == project_id,
++                ISMSObjectiveMetric.objective_id == objective_id,
++                ISMSObjectiveMetric.is_active.is_(True),
++            ).all()
++            if not metrics:
++                raise DomainValidationError("An objective without active metrics cannot be marked achieved.")
++            for metric in metrics:
++                verified_rows = db.query(ISMSObjectiveMeasurement).filter(
++                    ISMSObjectiveMeasurement.project_id == project_id,
++                    ISMSObjectiveMeasurement.metric_id == metric.id,
++                    ISMSObjectiveMeasurement.verified_at.is_not(None),
++                ).order_by(ISMSObjectiveMeasurement.measured_at.desc()).all()
++                aggregate = ISMSGovernanceService._aggregate_value(metric, verified_rows)
++                if aggregate is None or not ISMSGovernanceService._on_target(metric, aggregate):
++                    raise DomainValidationError(f"Metric '{metric.metric_code}' has no verified on-target measurement.")
++        old_status = row.status
++        row.status = new_status
++        row.closed_at = _now() if new_status in {"ACHIEVED", "CANCELLED"} else None
++        row.updated_at = _now()
++        db.flush()
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_OBJECTIVE_STATUS_CHANGED, "ISMSObjective", row.id,
++            trusted.user_id, previous_state={"status": old_status}, new_state={"status": new_status},
++            comment=(comment or "").strip() or None,
++        )
++        db.flush()
++        return ISMSGovernanceService._objective_view(row)
++
++    @staticmethod
++    def create_metric(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str, *,
++        metric_code: str, name: str, unit: str, target_value: float,
++        description: str = "", baseline_value: float | None = None,
++        target_operator: str = "AT_LEAST", frequency: str = "MONTHLY",
++        aggregation: str = "LATEST",
++    ) -> ObjectiveMetricView:
++        trusted = ISMSGovernanceService._authorize(db, user_context, project_id, Permission.MANAGE_ISMS_GOVERNANCE)
++        objective = ISMSGovernanceService._objective(db, project_id, objective_id)
++        if objective.status not in {"DRAFT", "ACTIVE"}:
++            raise ISMSGovernanceConflictError("Metrics cannot be added to a closed or cancelled objective.")
++        code = ISMSGovernanceService._validate_code(metric_code, "Metric code")
++        clean_name, clean_unit = (name or "").strip(), (unit or "").strip()
++        if not clean_name or len(clean_name) > 255 or not clean_unit or len(clean_unit) > 64:
++            raise DomainValidationError("Metric name and unit are required (maximum 255 and 64 characters).")
++        if target_operator not in _TARGET_OPERATORS or frequency not in _FREQUENCIES or aggregation not in _AGGREGATIONS:
++            raise DomainValidationError("Unsupported metric target operator, frequency or aggregation.")
++        target = _finite(target_value, "target_value")
++        if target is None:
++            raise DomainValidationError("target_value is required.")
++        baseline = _finite(baseline_value, "baseline_value")
++        if db.query(ISMSObjectiveMetric.id).filter(
++            ISMSObjectiveMetric.project_id == project_id,
++            ISMSObjectiveMetric.objective_id == objective_id,
++            ISMSObjectiveMetric.metric_code == code,
++        ).first():
++            raise DomainValidationError(f"Metric code '{code}' already exists for this objective.")
++        row = ISMSObjectiveMetric(
++            project_id=project_id, objective_id=objective_id, metric_code=code,
++            name=clean_name, description=(description or "").strip(), unit=clean_unit,
++            baseline_value=baseline, target_value=target, target_operator=target_operator,
++            frequency=frequency, aggregation=aggregation, is_active=True, created_by=trusted.user_id,
++        )
++        db.add(row)
++        db.flush()
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_METRIC_CREATED, "ISMSObjectiveMetric", row.id,
++            trusted.user_id, new_state={"objective_id": objective_id, "metric_code": code,
++                                        "target_value": target, "target_operator": target_operator},
++        )
++        db.flush()
++        return ISMSGovernanceService._metric_view(row)
++
++    @staticmethod
++    def list_metrics(db: Session, user_context: UserContext, project_id: str, objective_id: str) -> list[ObjectiveMetricView]:
++        ISMSGovernanceService._authorize(db, user_context, project_id, Permission.VIEW_PROJECT)
++        ISMSGovernanceService._objective(db, project_id, objective_id)
++        rows = db.query(ISMSObjectiveMetric).filter(
++            ISMSObjectiveMetric.project_id == project_id,
++            ISMSObjectiveMetric.objective_id == objective_id,
++        ).order_by(ISMSObjectiveMetric.metric_code).all()
++        return [ISMSGovernanceService._metric_view(row) for row in rows]
++
++    @staticmethod
++    def _on_target(metric: ISMSObjectiveMetric, value: float) -> bool:
++        if metric.target_operator == "AT_LEAST":
++            return value >= metric.target_value
++        if metric.target_operator == "AT_MOST":
++            return value <= metric.target_value
++        return math.isclose(value, metric.target_value, rel_tol=1e-9, abs_tol=1e-9)
++
++    @staticmethod
++    def _aggregate_value(metric: ISMSObjectiveMetric, rows: list[ISMSObjectiveMeasurement]) -> float | None:
++        """Aggregate independently verified values according to the metric contract."""
++        if not rows:
++            return None
++        values = [row.measured_value for row in rows]
++        if metric.aggregation == "AVERAGE":
++            return sum(values) / len(values)
++        if metric.aggregation == "SUM":
++            return sum(values)
++        if metric.aggregation == "MIN":
++            return min(values)
++        if metric.aggregation == "MAX":
++            return max(values)
++        return rows[0].measured_value  # LATEST; rows are ordered newest first.
++
++    @staticmethod
++    def record_measurement(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str, metric_id: str, *,
++        measured_value: float, period_start: date, period_end: date,
++        measured_at: datetime | None = None, source: str = "MANUAL", notes: str = "",
++        evidence_document_ids: Iterable[str] = (),
++    ) -> ObjectiveMeasurementView:
++        trusted = ISMSGovernanceService._authorize(db, user_context, project_id, Permission.MANAGE_ISMS_GOVERNANCE)
++        objective = ISMSGovernanceService._objective(db, project_id, objective_id)
++        metric = ISMSGovernanceService._metric(db, project_id, objective_id, metric_id)
++        if objective.status != "ACTIVE":
++            raise ISMSGovernanceConflictError("Measurements can only be recorded for active objectives.")
++        if not metric.is_active:
++            raise ISMSGovernanceConflictError("Measurements cannot be recorded for an inactive metric.")
++        value = _finite(measured_value, "measured_value")
++        if value is None:
++            raise DomainValidationError("measured_value is required.")
++        if period_end < period_start:
++            raise DomainValidationError("Measurement period_end cannot precede period_start.")
++        timestamp = measured_at or _now()
++        if timestamp.tzinfo is None:
++            timestamp = timestamp.replace(tzinfo=UTC)
++        if not period_start <= timestamp.date() <= period_end:
++            raise DomainValidationError("measured_at must fall within the declared measurement period.")
++        ids = tuple(dict.fromkeys(item.strip() for item in evidence_document_ids if isinstance(item, str) and item.strip()))
++        if len(ids) > 100:
++            raise DomainValidationError("A measurement can reference at most 100 evidence documents.")
++        if ids:
++            found = {
++                row[0] for row in db.query(Document.id).filter(
++                    Document.project_id == project_id, Document.id.in_(ids)
++                ).all()
++            }
++            missing = set(ids) - found
++            if missing:
++                raise DomainValidationError("One or more evidence documents are not available in this project.")
++        row = ISMSObjectiveMeasurement(
++            project_id=project_id, objective_id=objective_id, metric_id=metric_id,
++            measured_value=value, period_start=period_start, period_end=period_end,
++            measured_at=timestamp, source=(source or "MANUAL").strip()[:64] or "MANUAL",
++            notes=(notes or "").strip(), evidence_document_ids_json=json.dumps(list(ids)),
++            recorded_by=trusted.user_id,
++        )
++        db.add(row)
++        db.flush()
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_MEASUREMENT_RECORDED, "ISMSObjectiveMeasurement", row.id,
++            trusted.user_id, new_state={"objective_id": objective_id, "metric_id": metric_id,
++                                        "measured_value": value, "period_start": period_start.isoformat(),
++                                        "period_end": period_end.isoformat(), "evidence_count": len(ids)},
++        )
++        db.flush()
++        return ISMSGovernanceService._measurement_view(row)
++
++    @staticmethod
++    def verify_measurement(
++        db: Session, user_context: UserContext, project_id: str, measurement_id: str, *, comment: str = "",
++    ) -> ObjectiveMeasurementView:
++        trusted = ISMSGovernanceService._authorize(db, user_context, project_id, Permission.REVIEW_ISMS_GOVERNANCE)
++        row = db.query(ISMSObjectiveMeasurement).filter(
++            ISMSObjectiveMeasurement.id == measurement_id,
++            ISMSObjectiveMeasurement.project_id == project_id,
++        ).one_or_none()
++        if row is None:
++            raise ISMSMeasurementNotFoundError("Measurement was not found in this project.")
++        if row.verified_at is not None:
++            raise ISMSGovernanceConflictError("Measurement has already been verified.")
++        if row.recorded_by == trusted.user_id:
++            raise DomainValidationError("A measurement must be verified by a different user than its recorder.")
++        row.verified_by = trusted.user_id
++        row.verified_at = _now()
++        db.flush()
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_MEASUREMENT_VERIFIED, "ISMSObjectiveMeasurement", row.id,
++            trusted.user_id, new_state={"verified": True, "recorded_by": row.recorded_by},
++            comment=(comment or "").strip() or None,
++        )
++        db.flush()
++        return ISMSGovernanceService._measurement_view(row)
++
++    @staticmethod
++    def list_measurements(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str, metric_id: str | None = None,
++    ) -> list[ObjectiveMeasurementView]:
++        ISMSGovernanceService._authorize(db, user_context, project_id, Permission.VIEW_PROJECT)
++        ISMSGovernanceService._objective(db, project_id, objective_id)
++        query = db.query(ISMSObjectiveMeasurement).filter(
++            ISMSObjectiveMeasurement.project_id == project_id,
++            ISMSObjectiveMeasurement.objective_id == objective_id,
++        )
++        if metric_id is not None:
++            ISMSGovernanceService._metric(db, project_id, objective_id, metric_id)
++            query = query.filter(ISMSObjectiveMeasurement.metric_id == metric_id)
++        rows = query.order_by(ISMSObjectiveMeasurement.measured_at.desc()).all()
++        return [ISMSGovernanceService._measurement_view(row) for row in rows]
++
++    @staticmethod
++    def link_entity(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str, *,
++        entity_type: str, entity_id: str, relationship: str = "SUPPORTS", rationale: str = "",
++    ) -> str:
++        trusted = ISMSGovernanceService._authorize(db, user_context, project_id, Permission.MANAGE_ISMS_GOVERNANCE)
++        ISMSGovernanceService._objective(db, project_id, objective_id)
++        kind = (entity_type or "").strip().upper()
++        model = _LINK_TYPES.get(kind)
++        if model is None:
++            raise DomainValidationError(f"Unsupported objective link type: {entity_type}.")
++        query = db.query(model.id).filter(model.id == entity_id)
++        if kind != "CONTROL":
++            query = query.filter(model.project_id == project_id)
++        if query.first() is None:
++            raise DomainValidationError("Linked entity was not found in this project.")
++        relation = (relationship or "SUPPORTS").strip().upper()
++        if relation not in {"SUPPORTS", "MEASURES", "MITIGATES", "DEPENDS_ON", "EVIDENCES"}:
++            raise DomainValidationError("Unsupported objective relationship type.")
++        existing = db.query(ISMSObjectiveLink).filter(
++            ISMSObjectiveLink.project_id == project_id, ISMSObjectiveLink.objective_id == objective_id,
++            ISMSObjectiveLink.entity_type == kind, ISMSObjectiveLink.entity_id == entity_id,
++        ).first()
++        if existing:
++            raise ISMSGovernanceConflictError("This entity is already linked to the objective.")
++        row = ISMSObjectiveLink(
++            project_id=project_id, objective_id=objective_id, entity_type=kind, entity_id=entity_id,
++            relationship=relation, rationale=(rationale or "").strip(), created_by=trusted.user_id,
++        )
++        db.add(row)
++        db.flush()
++        AuditLogger.log_action(
++            db, project_id, AuditAction.ISMS_OBJECTIVE_LINKED, "ISMSObjectiveLink", row.id,
++            trusted.user_id, new_state={"objective_id": objective_id, "entity_type": kind,
++                                        "entity_id": entity_id, "relationship": relation},
++        )
++        db.flush()
++        return row.id
++
++    @staticmethod
++    def performance_for_metric(
++        db: Session, user_context: UserContext, project_id: str, objective_id: str, metric_id: str,
++    ) -> MetricPerformanceView:
++        ISMSGovernanceService._authorize(db, user_context, project_id, Permission.VIEW_PROJECT)
++        metric = ISMSGovernanceService._metric(db, project_id, objective_id, metric_id)
++        verified_rows = db.query(ISMSObjectiveMeasurement).filter(
++            ISMSObjectiveMeasurement.project_id == project_id,
++            ISMSObjectiveMeasurement.metric_id == metric_id,
++            ISMSObjectiveMeasurement.verified_at.is_not(None),
++        ).order_by(ISMSObjectiveMeasurement.measured_at.desc()).all()
++        latest = verified_rows[0] if verified_rows else None
++        aggregate = ISMSGovernanceService._aggregate_value(metric, verified_rows)
++        if aggregate is None:
++            status, variance = "NO_VERIFIED_DATA", None
++        else:
++            variance = aggregate - metric.target_value
++            status = "ON_TARGET" if ISMSGovernanceService._on_target(metric, aggregate) else "OFF_TARGET"
++        return MetricPerformanceView(
++            metric=ISMSGovernanceService._metric_view(metric),
++            latest_measurement=ISMSGovernanceService._measurement_view(latest) if latest else None,
++            evaluated_value=aggregate, performance_status=status, variance=variance,
++        )
++
++    @staticmethod
++    def dashboard(db: Session, user_context: UserContext, project_id: str) -> ObjectiveDashboardView:
++        ISMSGovernanceService._authorize(db, user_context, project_id, Permission.VIEW_PROJECT)
++        objectives = db.query(ISMSObjective).filter(ISMSObjective.project_id == project_id).all()
++        metrics = db.query(ISMSObjectiveMetric).filter(
++            ISMSObjectiveMetric.project_id == project_id, ISMSObjectiveMetric.is_active.is_(True)
++        ).all()
++        on_target = off_target = no_data = 0
++        for metric in metrics:
++            verified_rows = db.query(ISMSObjectiveMeasurement).filter(
++                ISMSObjectiveMeasurement.project_id == project_id,
++                ISMSObjectiveMeasurement.metric_id == metric.id,
++                ISMSObjectiveMeasurement.verified_at.is_not(None),
++            ).order_by(ISMSObjectiveMeasurement.measured_at.desc()).all()
++            aggregate = ISMSGovernanceService._aggregate_value(metric, verified_rows)
++            if aggregate is None:
++                no_data += 1
++            elif ISMSGovernanceService._on_target(metric, aggregate):
++                on_target += 1
++            else:
++                off_target += 1
++        today = date.today()
++        return ObjectiveDashboardView(
++            project_id=project_id, total_objectives=len(objectives),
++            draft_objectives=sum(o.status == "DRAFT" for o in objectives),
++            active_objectives=sum(o.status == "ACTIVE" for o in objectives),
++            on_hold_objectives=sum(o.status == "ON_HOLD" for o in objectives),
++            achieved_objectives=sum(o.status == "ACHIEVED" for o in objectives),
++            overdue_objectives=sum(o.status == "ACTIVE" and o.due_date is not None and o.due_date < today for o in objectives),
++            total_metrics=len(metrics), metrics_on_target=on_target, metrics_off_target=off_target,
++            metrics_without_verified_data=no_data, generated_at=_now(),
++        )
+diff --git a/tests/unit/governance/__init__.py b/tests/unit/governance/__init__.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..744e630c0b0020f09654c8e13558850912824aff
+--- /dev/null
++++ b/tests/unit/governance/__init__.py
+@@ -0,0 +1 @@
++"""ISMS governance service tests."""
+diff --git a/tests/unit/governance/test_isms_governance_service.py b/tests/unit/governance/test_isms_governance_service.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..52f7cabbaa0e3d9e8a0e3a1688319baee8954871
+--- /dev/null
++++ b/tests/unit/governance/test_isms_governance_service.py
+@@ -0,0 +1,327 @@
++from datetime import date, timedelta
++
++import pytest
++
++from iso_assistant.constants import UserRole
++from iso_assistant.db.models import AuditLog, ISMSObjective
++from iso_assistant.domain_config import DomainValidationError, UnauthorizedActionError
++from iso_assistant.governance.errors import ISMSObjectiveNotFoundError
++from iso_assistant.services.isms_governance_service import ISMSGovernanceService
++
++
++def _create_objective(db, context, project, *, code="SEC-OBJ-01", title="Improve security awareness"):
++    return ISMSGovernanceService.create_objective(
++        db, context, project.id,
++        objective_code=code,
++        title=title,
++        description="Improve staff security awareness through measurable activity.",
++        intended_outcome="A measurable reduction in avoidable security events.",
++        owner_user_id=context.user_id,
++        start_date=date.today(),
++        due_date=date.today() + timedelta(days=60),
++    )
++
++
++def _create_metric(db, context, project, objective):
++    return ISMSGovernanceService.create_metric(
++        db, context, project.id, objective.id,
++        metric_code="TRAINING-COVERAGE",
++        name="Security training completion",
++        description="Share of in-scope staff who completed the required training.",
++        unit="percent",
++        baseline_value=70,
++        target_value=95,
++        target_operator="AT_LEAST",
++        frequency="MONTHLY",
++        aggregation="LATEST",
++    )
++
++
++def _activate(db, context, project, objective):
++    return ISMSGovernanceService.approve_objective(db, context, project.id, objective.id)
++
++
++def test_create_objective_is_project_scoped_and_audited(in_memory_db, sample_project, _make_user_context):
++    context = _make_user_context("objective-owner", UserRole.ANALYST, sample_project.id)
++    objective = _create_objective(in_memory_db, context, sample_project)
++
++    assert objective.objective_code == "SEC-OBJ-01"
++    assert objective.status == "DRAFT"
++    assert objective.created_by == context.user_id
++    assert in_memory_db.query(ISMSObjective).filter_by(id=objective.id).one().project_id == sample_project.id
++    audit = in_memory_db.query(AuditLog).filter_by(entity_type="ISMSObjective", entity_id=objective.id).one()
++    assert audit.action == "ISMS_OBJECTIVE_CREATED"
++
++
++def test_objective_rejects_invalid_dates_and_duplicate_codes(in_memory_db, sample_project, _make_user_context):
++    context = _make_user_context("objective-owner-2", UserRole.ANALYST, sample_project.id)
++    with pytest.raises(DomainValidationError, match="cannot precede"):
++        ISMSGovernanceService.create_objective(
++            in_memory_db, context, sample_project.id,
++            objective_code="BAD-DATE", title="Bad date",
++            start_date=date.today(), due_date=date.today() - timedelta(days=1),
++        )
++    _create_objective(in_memory_db, context, sample_project)
++    with pytest.raises(DomainValidationError, match="already exists"):
++        _create_objective(in_memory_db, context, sample_project)
++
++
++def test_objective_approval_requires_owner_due_date_and_metric(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("objective-analyst", UserRole.ANALYST, sample_project.id)
++    auditor = _make_user_context("objective-auditor", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++
++    with pytest.raises(DomainValidationError, match="metric"):
++        ISMSGovernanceService.approve_objective(in_memory_db, auditor, sample_project.id, objective.id)
++    _create_metric(in_memory_db, analyst, sample_project, objective)
++    approved = _activate(in_memory_db, auditor, sample_project, objective)
++    assert approved.status == "ACTIVE"
++    assert approved.approved_by == auditor.user_id
++
++
++def test_objective_creator_cannot_approve_own_objective(in_memory_db, sample_project, _make_user_context):
++    admin = _make_user_context("objective-self-approver", UserRole.ADMINISTRATOR, sample_project.id)
++    objective = _create_objective(in_memory_db, admin, sample_project)
++    _create_metric(in_memory_db, admin, sample_project, objective)
++    with pytest.raises(DomainValidationError, match="other than its creator and owner"):
++        ISMSGovernanceService.approve_objective(in_memory_db, admin, sample_project.id, objective.id)
++
++
++def test_measurement_is_not_counted_until_independently_verified(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("measurement-recorder", UserRole.ANALYST, sample_project.id)
++    auditor = _make_user_context("measurement-verifier", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    metric = _create_metric(in_memory_db, analyst, sample_project, objective)
++    _activate(in_memory_db, auditor, sample_project, objective)
++
++    measurement = ISMSGovernanceService.record_measurement(
++        in_memory_db, analyst, sample_project.id, objective.id, metric.id,
++        measured_value=97.5, period_start=date.today(), period_end=date.today(),
++        evidence_document_ids=(), notes="Monthly training report reviewed by owner.",
++    )
++    performance = ISMSGovernanceService.performance_for_metric(
++        in_memory_db, analyst, sample_project.id, objective.id, metric.id
++    )
++    assert measurement.verified_at is None
++    assert performance.performance_status == "NO_VERIFIED_DATA"
++
++    verified = ISMSGovernanceService.verify_measurement(
++        in_memory_db, auditor, sample_project.id, measurement.id,
++        comment="Source record checked.",
++    )
++    performance = ISMSGovernanceService.performance_for_metric(
++        in_memory_db, analyst, sample_project.id, objective.id, metric.id
++    )
++    assert verified.verified_by == auditor.user_id
++    assert performance.performance_status == "ON_TARGET"
++    assert performance.variance == pytest.approx(2.5)
++
++
++def test_measurement_cannot_be_self_verified_even_by_administrator(in_memory_db, sample_project, _make_user_context):
++    admin = _make_user_context("measurement-admin", UserRole.ADMINISTRATOR, sample_project.id)
++    reviewer = _make_user_context("measurement-admin-reviewer", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, admin, sample_project)
++    metric = _create_metric(in_memory_db, admin, sample_project, objective)
++    _activate(in_memory_db, reviewer, sample_project, objective)
++    measurement = ISMSGovernanceService.record_measurement(
++        in_memory_db, admin, sample_project.id, objective.id, metric.id,
++        measured_value=96, period_start=date.today(), period_end=date.today(),
++    )
++    with pytest.raises(DomainValidationError, match="different user"):
++        ISMSGovernanceService.verify_measurement(
++            in_memory_db, admin, sample_project.id, measurement.id
++        )
++
++
++def test_objective_cannot_be_achieved_without_verified_on_target_measurements(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("objective-achieve-owner", UserRole.ANALYST, sample_project.id)
++    auditor = _make_user_context("objective-achieve-auditor", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    metric = _create_metric(in_memory_db, analyst, sample_project, objective)
++    _activate(in_memory_db, auditor, sample_project, objective)
++    ISMSGovernanceService.record_measurement(
++        in_memory_db, analyst, sample_project.id, objective.id, metric.id,
++        measured_value=90, period_start=date.today(), period_end=date.today(),
++    )
++    with pytest.raises(DomainValidationError, match="verified on-target"):
++        ISMSGovernanceService.change_objective_status(
++            in_memory_db, analyst, sample_project.id, objective.id, "ACHIEVED"
++        )
++
++
++def test_project_isolation_prevents_cross_project_objective_lookup(in_memory_db, sample_project, _make_user_context):
++    first = _make_user_context("project-one-user", UserRole.ANALYST, sample_project.id)
++    objective = _create_objective(in_memory_db, first, sample_project)
++    from iso_assistant.db.models import Project
++    other_project = Project(name="Other project", organization_name="Other org")
++    in_memory_db.add(other_project)
++    in_memory_db.flush()
++    second = _make_user_context("project-two-user", UserRole.ANALYST, other_project.id)
++
++    with pytest.raises(ISMSObjectiveNotFoundError):
++        ISMSGovernanceService.list_metrics(in_memory_db, second, other_project.id, objective.id)
++
++
++def test_read_and_write_permissions_are_separated(in_memory_db, sample_project, _make_user_context):
++    auditor = _make_user_context("readonly-auditor", UserRole.AUDITOR, sample_project.id)
++    with pytest.raises(UnauthorizedActionError):
++        ISMSGovernanceService.create_objective(
++            in_memory_db, auditor, sample_project.id,
++            objective_code="NO-WRITE", title="Must be rejected",
++        )
++
++
++def test_achieved_objective_can_only_be_reopened_by_explicit_transition(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("reopen-owner", UserRole.ANALYST, sample_project.id)
++    auditor = _make_user_context("reopen-reviewer", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    metric = _create_metric(in_memory_db, analyst, sample_project, objective)
++    _activate(in_memory_db, auditor, sample_project, objective)
++    measurement = ISMSGovernanceService.record_measurement(
++        in_memory_db, analyst, sample_project.id, objective.id, metric.id,
++        measured_value=98, period_start=date.today(), period_end=date.today(),
++    )
++    ISMSGovernanceService.verify_measurement(in_memory_db, auditor, sample_project.id, measurement.id)
++    achieved = ISMSGovernanceService.change_objective_status(
++        in_memory_db, analyst, sample_project.id, objective.id, "ACHIEVED"
++    )
++    assert achieved.status == "ACHIEVED"
++    reopened = ISMSGovernanceService.change_objective_status(
++        in_memory_db, analyst, sample_project.id, objective.id, "ACTIVE",
++        comment="Objective reopened after scope change.",
++    )
++    assert reopened.status == "ACTIVE"
++
++
++def test_dashboard_counts_only_verified_measurements(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("dashboard-owner", UserRole.ANALYST, sample_project.id)
++    auditor = _make_user_context("dashboard-auditor", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    metric = _create_metric(in_memory_db, analyst, sample_project, objective)
++    _activate(in_memory_db, auditor, sample_project, objective)
++    ISMSGovernanceService.record_measurement(
++        in_memory_db, analyst, sample_project.id, objective.id, metric.id,
++        measured_value=80, period_start=date.today(), period_end=date.today(),
++    )
++    dashboard = ISMSGovernanceService.dashboard(in_memory_db, analyst, sample_project.id)
++    assert dashboard.active_objectives == 1
++    assert dashboard.metrics_without_verified_data == 1
++    assert dashboard.metrics_off_target == 0
++
++
++def test_metric_aggregation_uses_all_verified_measurements(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("aggregate-owner", UserRole.ANALYST, sample_project.id)
++    auditor = _make_user_context("aggregate-reviewer", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    metric = ISMSGovernanceService.create_metric(
++        in_memory_db, analyst, sample_project.id, objective.id,
++        metric_code="MONTHLY-AVERAGE", name="Monthly average", unit="percent",
++        target_value=95, target_operator="AT_LEAST", aggregation="AVERAGE",
++    )
++    _activate(in_memory_db, auditor, sample_project, objective)
++    measurements = []
++    for value in (98, 90):
++        measurements.append(ISMSGovernanceService.record_measurement(
++            in_memory_db, analyst, sample_project.id, objective.id, metric.id,
++            measured_value=value, period_start=date.today(), period_end=date.today(),
++        ))
++    for item in measurements:
++        ISMSGovernanceService.verify_measurement(in_memory_db, auditor, sample_project.id, item.id)
++    result = ISMSGovernanceService.performance_for_metric(
++        in_memory_db, analyst, sample_project.id, objective.id, metric.id
++    )
++    assert result.performance_status == "OFF_TARGET"
++    assert result.variance == pytest.approx(-1.0)
++
++
++def test_objective_links_validate_entity_and_record_provenance(in_memory_db, sample_project, _make_user_context):
++    from iso_assistant.db.models import ISOControl, ISMSObjectiveLink
++
++    analyst = _make_user_context("objective-linker", UserRole.ANALYST, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    control = ISOControl(
++        id="A.5.1", category="Annex A", theme="Organizational",
++        title="Policies for information security", standard_version="ISO/IEC 27001:2022",
++    )
++    in_memory_db.add(control)
++    in_memory_db.flush()
++    link_id = ISMSGovernanceService.link_entity(
++        in_memory_db, analyst, sample_project.id, objective.id,
++        entity_type="CONTROL", entity_id=control.id,
++        relationship="SUPPORTS", rationale="The control contributes to the objective.",
++    )
++    link = in_memory_db.query(ISMSObjectiveLink).filter_by(id=link_id).one()
++    assert link.entity_type == "CONTROL"
++    assert link.created_by == analyst.user_id
++    with pytest.raises(DomainValidationError, match="not found"):
++        ISMSGovernanceService.link_entity(
++            in_memory_db, analyst, sample_project.id, objective.id,
++            entity_type="DOCUMENT", entity_id="not-in-this-project",
++        )
++
++
++def test_measurement_rejects_evidence_from_another_project(in_memory_db, sample_project, _make_user_context):
++    from iso_assistant.db.models import Document, Project
++
++    analyst = _make_user_context("evidence-owner", UserRole.ANALYST, sample_project.id)
++    auditor = _make_user_context("evidence-reviewer", UserRole.AUDITOR, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    metric = _create_metric(in_memory_db, analyst, sample_project, objective)
++    other_project = Project(name="Evidence project", organization_name="Evidence org")
++    in_memory_db.add(other_project)
++    in_memory_db.flush()
++    other_document = Document(
++        project_id=other_project.id, filename="evidence.pdf", file_type="PDF",
++        file_hash="a" * 64, file_size_bytes=10,
++    )
++    in_memory_db.add(other_document)
++    in_memory_db.flush()
++    _activate(in_memory_db, auditor, sample_project, objective)
++
++    with pytest.raises(DomainValidationError, match="not available in this project"):
++        ISMSGovernanceService.record_measurement(
++            in_memory_db, analyst, sample_project.id, objective.id, metric.id,
++            measured_value=80, period_start=date.today(), period_end=date.today(),
++            evidence_document_ids=[other_document.id],
++        )
++
++
++def test_objective_content_updates_create_immutable_revisions(in_memory_db, sample_project, _make_user_context):
++    from iso_assistant.db.models import ISMSObjectiveRevision
++
++    analyst = _make_user_context("revision-owner", UserRole.ANALYST, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    updated = ISMSGovernanceService.update_objective(
++        in_memory_db, analyst, sample_project.id, objective.id,
++        title="Improve security awareness and reporting",
++        change_reason="Annual ISMS objective review.",
++    )
++    revisions = ISMSGovernanceService.list_revisions(
++        in_memory_db, analyst, sample_project.id, objective.id
++    )
++    assert updated.revision_number == 2
++    assert [r.revision_number for r in revisions] == [2, 1]
++    assert revisions[0].snapshot["title"] == "Improve security awareness and reporting"
++    assert revisions[0].change_reason == "Annual ISMS objective review."
++    assert in_memory_db.query(ISMSObjectiveRevision).filter_by(objective_id=objective.id).count() == 2
++
++
++def test_noop_objective_update_does_not_create_a_revision(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("no-op-owner", UserRole.ANALYST, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    with pytest.raises(DomainValidationError, match="No objective changes"):
++        ISMSGovernanceService.update_objective(
++            in_memory_db, analyst, sample_project.id, objective.id
++        )
++    assert ISMSGovernanceService.list_revisions(
++        in_memory_db, analyst, sample_project.id, objective.id
++    )[0].revision_number == 1
++
++
++def test_objective_and_audit_are_caller_transaction_owned(in_memory_db, sample_project, _make_user_context):
++    analyst = _make_user_context("rollback-owner", UserRole.ANALYST, sample_project.id)
++    objective = _create_objective(in_memory_db, analyst, sample_project)
++    objective_id = objective.id
++    in_memory_db.rollback()
++    assert in_memory_db.query(ISMSObjective).filter_by(id=objective_id).one_or_none() is None
++    assert in_memory_db.query(AuditLog).filter_by(entity_type="ISMSObjective", entity_id=objective_id).count() == 0
+diff --git a/tests/unit/test_migrations.py b/tests/unit/test_migrations.py
+index 42cdae188225516e017655e28472f69e6c73e626..71ded99adade43700c050ec8960b881c7fa28de8 100644
+--- a/tests/unit/test_migrations.py
++++ b/tests/unit/test_migrations.py
+@@ -3,7 +3,7 @@
+ from __future__ import annotations
+ 
+ import pytest
+-from sqlalchemy import create_engine, text
++from sqlalchemy import create_engine, inspect, text
+ 
+ from iso_assistant.db.migrations import (
+     MIGRATIONS,
+@@ -119,4 +119,36 @@ def test_verify_integrity_ok_on_fresh_database():
+         conn.execute(text("CREATE TABLE t (id INTEGER PRIMARY KEY)"))
+     result = verify_integrity(engine)
+     assert result["ok"] is True
+-    assert result["integrity_check"] == ["ok"]
+\ No newline at end of file
++    assert result["integrity_check"] == ["ok"]
++
++def test_migration_16_creates_isms_objective_governance_tables():
++    engine = _engine()
++    result = apply_migrations(engine)
++    assert result.to_version == 16
++    tables = set(inspect(engine).get_table_names())
++    assert {
++        "isms_objectives",
++        "isms_objective_revisions",
++        "isms_objective_metrics",
++        "isms_objective_measurements",
++        "isms_objective_links",
++    }.issubset(tables)
++    assert verify_integrity(engine)["ok"] is True
++
++
++def test_migration_16_upgrades_a_version_15_database():
++    engine = _engine()
++    apply_migrations(engine, target=15)
++    before = set(inspect(engine).get_table_names())
++    assert "isms_objectives" not in before
++    result = apply_migrations(engine, target=16)
++    after = set(inspect(engine).get_table_names())
++    assert result.applied == (16,)
++    assert {
++        "isms_objectives",
++        "isms_objective_revisions",
++        "isms_objective_metrics",
++        "isms_objective_measurements",
++        "isms_objective_links",
++    }.issubset(after)
++    assert verify_integrity(engine)["ok"] is True
+diff --git a/tests/unit/ui/test_navigation_targets.py b/tests/unit/ui/test_navigation_targets.py
+index c20a5e62326b05737ea91458524aff01a74fe85c..68c2ddf71b78659f4ca3de63cf0d0a5158618356 100644
+--- a/tests/unit/ui/test_navigation_targets.py
++++ b/tests/unit/ui/test_navigation_targets.py
+@@ -15,18 +15,20 @@ from ui.navigation import (
+ )
+ 
+ 
+-def test_four_entries_map_to_existing_pages():
++def test_navigation_entries_map_to_existing_pages():
+     assert set(NAV_PAGE_TARGETS) == {
+         "ISO Controls",
+         "Gap Analysis",
+         "Risk Register",
+         "Reports",
++        "ISMS Governance",
+     }
+     expected = {
+         "ISO Controls": ("ui.control_monitoring", "render_control_monitoring"),
+         "Gap Analysis": ("ui.document_workspace", "render_document_workspace"),
+         "Risk Register": ("ui.risk_register", "render_risk_register"),
+         "Reports": ("ui.assessment_reports", "render_assessment_reports"),
++        "ISMS Governance": ("ui.isms_governance", "render_isms_governance"),
+     }
+     assert NAV_PAGE_TARGETS == expected
+ 
+@@ -113,6 +115,7 @@ def test_main_page_targets_cover_every_main_page():
+         "Document Workspace",
+         "Control Monitoring",
+         "Asset Inventory",
++        "ISMS Governance",
+         "Automation Center",
+         "Backup & Restore",
+         "Data Integrity",
+@@ -151,4 +154,4 @@ def test_run_app_dispatches_every_page_through_execute_page():
+         "render_data_integrity(trusted, project)",
+         "render_settings(trusted, project)",
+     ):
+-        assert call not in body
++        assert call not in body
+diff --git a/ui/auth.py b/ui/auth.py
+index c070742eadb80e254fae641cdbbb58deb72101c7..89513e30d6d15d2c5ee95c8ca9f49c86a5392cf1 100644
+--- a/ui/auth.py
++++ b/ui/auth.py
+@@ -618,6 +618,7 @@ def render_sidebar(trusted: TrustedSession, project: AccessibleProject | None) -
+                     "Document Workspace",
+                     "Control Monitoring",
+                     "Asset Inventory",
++                    "ISMS Governance",
+                     "Automation Center",
+                     "ISO Controls",
+                     "Gap Analysis",
+diff --git a/ui/isms_governance.py b/ui/isms_governance.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f99b9aa39ba1ff62a4db9d92ff5c881689b586f4
+--- /dev/null
++++ b/ui/isms_governance.py
+@@ -0,0 +1,323 @@
++"""ISMS Objectives & Performance UI.
++
++This page is intentionally thin: authorization, project isolation, validation,
++state transitions and audit logging are enforced by ISMSGovernanceService.
++"""
++
++from __future__ import annotations
++
++from datetime import UTC, date, datetime, time, timedelta
++
++import streamlit as st
++from sqlalchemy.exc import SQLAlchemyError
++
++from iso_assistant.constants import Permission
++from iso_assistant.db.connection import SessionLocal
++from iso_assistant.domain_config import DomainValidationError, UnauthorizedActionError
++from iso_assistant.governance.errors import ISMSGovernanceError
++from iso_assistant.services.isms_governance_service import ISMSGovernanceService
++
++
++_ACCESS_ERROR = "You do not have access to the requested project or action."
++_LOAD_ERROR = "ISMS governance information could not be loaded."
++_SAVE_ERROR = "The governance change could not be saved. Please review the input and try again."
++
++
++def _can(context, permission: Permission) -> bool:
++    return context.has_permission(permission)
++
++
++def render_isms_governance(trusted, project) -> None:
++    st.title("ISMS Governance")
++    st.caption("Objectives, measurable indicators, verified performance and traceable evidence")
++    if project is None:
++        st.info("Select a project to manage its ISMS objectives.")
++        return
++
++    db = SessionLocal()
++    try:
++        dashboard = ISMSGovernanceService.dashboard(db, trusted.context, project.id)
++        objectives = ISMSGovernanceService.list_objectives(db, trusted.context, project.id)
++    except UnauthorizedActionError:
++        st.error(_ACCESS_ERROR)
++        return
++    except (SQLAlchemyError, ISMSGovernanceError):
++        st.error(_LOAD_ERROR)
++        return
++    finally:
++        db.close()
++
++    columns = st.columns(5)
++    for col, label, value in zip(
++        columns,
++        ("Objectives", "Active", "Overdue", "Metrics on target", "Awaiting verified data"),
++        (dashboard.total_objectives, dashboard.active_objectives, dashboard.overdue_objectives,
++         dashboard.metrics_on_target, dashboard.metrics_without_verified_data),
++        strict=True,
++    ):
++        col.metric(label, value)
++
++    if dashboard.metrics_off_target:
++        st.warning(f"{dashboard.metrics_off_target} active metric(s) are currently below or outside their target.")
++    if dashboard.metrics_without_verified_data:
++        st.info("Unverified measurements are not used to report objective performance.")
++
++    can_manage = _can(trusted.context, Permission.MANAGE_ISMS_GOVERNANCE)
++    can_review = _can(trusted.context, Permission.REVIEW_ISMS_GOVERNANCE)
++    tabs = st.tabs(["Objectives", "Create objective", "Objective workspace"])
++
++    with tabs[0]:
++        if not objectives:
++            st.info("No objectives have been registered for this project yet.")
++        else:
++            st.dataframe(
++                [
++                    {"Code": o.objective_code, "Objective": o.title, "Owner": o.owner_user_id or "—",
++                     "Priority": o.priority, "Status": o.status,
++                     "Due": o.due_date.isoformat() if o.due_date else "—"}
++                    for o in objectives
++                ],
++                use_container_width=True,
++                hide_index=True,
++            )
++        if not can_manage:
++            st.caption("You have read-only access to ISMS objectives.")
++
++    with tabs[1]:
++        if not can_manage:
++            st.info("Your role does not permit creating objectives.")
++        else:
++            with st.form("isms_create_objective", clear_on_submit=True):
++                code = st.text_input("Objective code", placeholder="ISMS-OBJ-001")
++                title = st.text_input("Title")
++                description = st.text_area("Description")
++                outcome = st.text_area("Intended outcome")
++                scope = st.text_input("Scope / organizational area")
++                owner = st.text_input("Owner user ID", help="Must be an active member of this project")
++                priority = st.selectbox("Priority", ["LOW", "MEDIUM", "HIGH", "CRITICAL"], index=1)
++                start = st.date_input("Start date", value=date.today())
++                due = st.date_input("Target due date", value=date.today() + timedelta(days=90))
++                submitted = st.form_submit_button("Create draft objective", use_container_width=True)
++            if submitted:
++                db = SessionLocal()
++                try:
++                    ISMSGovernanceService.create_objective(
++                        db, trusted.context, project.id, objective_code=code, title=title,
++                        description=description, intended_outcome=outcome, scope=scope,
++                        owner_user_id=owner.strip() or None, priority=priority,
++                        start_date=start, due_date=due,
++                    )
++                    db.commit()
++                    st.success("Draft objective created.")
++                    st.rerun()
++                except (DomainValidationError, UnauthorizedActionError) as exc:
++                    db.rollback()
++                    st.error(str(exc) if isinstance(exc, DomainValidationError) else _ACCESS_ERROR)
++                except (SQLAlchemyError, ISMSGovernanceError):
++                    db.rollback()
++                    st.error(_SAVE_ERROR)
++                finally:
++                    db.close()
++
++    with tabs[2]:
++        if not objectives:
++            st.info("Create an objective before opening its workspace.")
++            return
++        labels = {f"{o.objective_code} — {o.title}": o.id for o in objectives}
++        selected_label = st.selectbox("Objective", list(labels), key="isms_objective_selector")
++        objective_id = labels[selected_label]
++        st.session_state["isms_objective_selected_id"] = objective_id
++
++        db = SessionLocal()
++        try:
++            selected = next(o for o in objectives if o.id == objective_id)
++            metrics = ISMSGovernanceService.list_metrics(db, trusted.context, project.id, objective_id)
++            measurements = ISMSGovernanceService.list_measurements(db, trusted.context, project.id, objective_id)
++            revisions = ISMSGovernanceService.list_revisions(db, trusted.context, project.id, objective_id)
++            performance = [
++                ISMSGovernanceService.performance_for_metric(db, trusted.context, project.id, objective_id, m.id)
++                for m in metrics if m.is_active
++            ]
++        except UnauthorizedActionError:
++            st.error(_ACCESS_ERROR)
++            return
++        except (SQLAlchemyError, ISMSGovernanceError):
++            st.error(_LOAD_ERROR)
++            return
++        finally:
++            db.close()
++
++        st.subheader(selected.title)
++        st.write(selected.description or "No description provided.")
++        st.caption(f"Status: {selected.status} · Priority: {selected.priority} · Owner: {selected.owner_user_id or 'Unassigned'}")
++        if can_review and selected.status == "DRAFT":
++            if st.button("Approve and activate objective", key="isms_approve_objective"):
++                db = SessionLocal()
++                try:
++                    ISMSGovernanceService.approve_objective(db, trusted.context, project.id, objective_id)
++                    db.commit()
++                    st.success("Objective approved and activated.")
++                    st.rerun()
++                except (DomainValidationError, UnauthorizedActionError, ISMSGovernanceError) as exc:
++                    db.rollback()
++                    st.error(str(exc) if isinstance(exc, DomainValidationError) else _ACCESS_ERROR)
++                finally:
++                    db.close()
++
++        st.markdown("#### Performance indicators")
++        if performance:
++            st.dataframe(
++                [{"Code": p.metric.metric_code, "Metric": p.metric.name,
++                  "Evaluated value": p.evaluated_value if p.evaluated_value is not None else "—",
++                  "Unit": p.metric.unit, "Target": f"{p.metric.target_operator} {p.metric.target_value:g}",
++                  "Performance": p.performance_status}
++                 for p in performance],
++                use_container_width=True, hide_index=True,
++            )
++        else:
++            st.info("No performance metrics have been defined yet.")
++
++        if can_manage and selected.status in {"DRAFT", "ACTIVE"}:
++            with st.expander("Add performance metric"):
++                with st.form("isms_add_metric", clear_on_submit=True):
++                    m_code = st.text_input("Metric code", key="isms_metric_code")
++                    m_name = st.text_input("Metric name", key="isms_metric_name")
++                    m_desc = st.text_area("Metric description", key="isms_metric_desc")
++                    m_unit = st.text_input("Unit", value="%", key="isms_metric_unit")
++                    baseline_known = st.checkbox("Baseline is known", value=False, key="isms_baseline_known")
++                    m_baseline = st.number_input("Baseline", value=0.0, disabled=not baseline_known, key="isms_metric_baseline")
++                    m_target = st.number_input("Target", value=95.0, key="isms_metric_target")
++                    m_operator = st.selectbox("Target rule", ["AT_LEAST", "AT_MOST", "EQUALS"], key="isms_metric_operator")
++                    m_frequency = st.selectbox("Measurement frequency", ["WEEKLY", "MONTHLY", "QUARTERLY", "ANNUALLY", "AD_HOC"], index=1, key="isms_metric_frequency")
++                    m_aggregation = st.selectbox("Aggregation", ["LATEST", "AVERAGE", "SUM", "MIN", "MAX"], key="isms_metric_aggregation")
++                    metric_submit = st.form_submit_button("Add metric")
++                if metric_submit:
++                    db = SessionLocal()
++                    try:
++                        ISMSGovernanceService.create_metric(
++                            db, trusted.context, project.id, objective_id,
++                            metric_code=m_code, name=m_name, unit=m_unit,
++                            target_value=m_target, baseline_value=m_baseline if baseline_known else None,
++                            description=m_desc, target_operator=m_operator,
++                            frequency=m_frequency, aggregation=m_aggregation,
++                        )
++                        db.commit()
++                        st.success("Performance metric added.")
++                        st.rerun()
++                    except (DomainValidationError, UnauthorizedActionError, ISMSGovernanceError) as exc:
++                        db.rollback()
++                        st.error(str(exc) if isinstance(exc, DomainValidationError) else _ACCESS_ERROR)
++                    except SQLAlchemyError:
++                        db.rollback()
++                        st.error(_SAVE_ERROR)
++                    finally:
++                        db.close()
++
++            active_metrics = [m for m in metrics if m.is_active]
++            if selected.status == "ACTIVE" and active_metrics:
++                st.markdown("#### Record measurement")
++                with st.form("isms_record_measurement", clear_on_submit=True):
++                    metric_labels = {f"{m.metric_code} — {m.name} ({m.unit})": m.id for m in active_metrics}
++                    chosen_metric = st.selectbox("Metric", list(metric_labels))
++                    measured_value = st.number_input("Measured value", value=0.0)
++                    period_start = st.date_input("Period start", value=date.today().replace(day=1))
++                    period_end = st.date_input("Period end", value=date.today())
++                    measured_day = st.date_input("Measurement date", value=date.today())
++                    source = st.selectbox("Source", ["MANUAL", "SYSTEM", "IMPORT", "AUDIT"])
++                    evidence_ids = st.text_input("Evidence document IDs (comma-separated)")
++                    notes = st.text_area("Notes")
++                    record_submit = st.form_submit_button("Record measurement")
++                if record_submit:
++                    db = SessionLocal()
++                    try:
++                        ids = [part.strip() for part in evidence_ids.split(",") if part.strip()]
++                        ISMSGovernanceService.record_measurement(
++                            db, trusted.context, project.id, objective_id, metric_labels[chosen_metric],
++                            measured_value=measured_value, period_start=period_start,
++                            period_end=period_end,
++                            measured_at=datetime.combine(measured_day, time(12), tzinfo=UTC),
++                            source=source, notes=notes, evidence_document_ids=ids,
++                        )
++                        db.commit()
++                        st.success("Measurement recorded; it will not affect reported performance until independently verified.")
++                        st.rerun()
++                    except (DomainValidationError, UnauthorizedActionError, ISMSGovernanceError) as exc:
++                        db.rollback()
++                        st.error(str(exc) if isinstance(exc, DomainValidationError) else _ACCESS_ERROR)
++                    except SQLAlchemyError:
++                        db.rollback()
++                        st.error(_SAVE_ERROR)
++                    finally:
++                        db.close()
++
++        with st.expander(f"Objective revision history ({len(revisions)} revision(s))"):
++            st.dataframe(
++                [{"Revision": r.revision_number, "Changed": r.created_at.strftime("%Y-%m-%d %H:%M"),
++                  "Changed by": r.changed_by, "Reason": r.change_reason,
++                  "Title": r.snapshot.get("title", "—"), "Priority": r.snapshot.get("priority", "—")}
++                 for r in revisions],
++                use_container_width=True, hide_index=True,
++            )
++
++        if can_manage and selected.status in {"DRAFT", "ACTIVE", "ON_HOLD"}:
++            with st.expander("Link an existing ISMS record"):
++                with st.form("isms_objective_link", clear_on_submit=True):
++                    link_type = st.selectbox("Record type", ["ASSET", "RISK", "CONTROL", "GAP_ASSESSMENT", "SOA_ITEM", "DOCUMENT"])
++                    link_id = st.text_input("Record ID")
++                    link_relation = st.selectbox("Relationship", ["SUPPORTS", "MEASURES", "MITIGATES", "DEPENDS_ON", "EVIDENCES"])
++                    link_rationale = st.text_area("Rationale")
++                    link_submit = st.form_submit_button("Link record")
++                if link_submit:
++                    db = SessionLocal()
++                    try:
++                        ISMSGovernanceService.link_entity(
++                            db, trusted.context, project.id, objective_id,
++                            entity_type=link_type, entity_id=link_id,
++                            relationship=link_relation, rationale=link_rationale,
++                        )
++                        db.commit()
++                        st.success("ISMS record linked to objective.")
++                        st.rerun()
++                    except (DomainValidationError, UnauthorizedActionError, ISMSGovernanceError) as exc:
++                        db.rollback()
++                        st.error(str(exc) if isinstance(exc, DomainValidationError) else _ACCESS_ERROR)
++                    except SQLAlchemyError:
++                        db.rollback()
++                        st.error(_SAVE_ERROR)
++                    finally:
++                        db.close()
++
++        if measurements:
++            st.markdown("#### Measurement history")
++            st.dataframe(
++                [{"Measured": m.measured_at.strftime("%Y-%m-%d"), "Value": m.measured_value,
++                  "Period": f"{m.period_start} – {m.period_end}", "Recorded by": m.recorded_by,
++                  "Verified by": m.verified_by or "Pending", "Evidence count": len(m.evidence_document_ids),
++                  "Notes": m.notes}
++                 for m in measurements],
++                use_container_width=True, hide_index=True,
++            )
++            pending = [m for m in measurements if m.verified_at is None]
++            if can_review and pending:
++                st.markdown("#### Independent measurement verification")
++                for measurement in pending:
++                    with st.container(border=True):
++                        st.write(f"{measurement.measured_value:g} · period {measurement.period_start} – {measurement.period_end} · recorded by {measurement.recorded_by}")
++                        if st.button("Verify measurement", key=f"verify_{measurement.id}"):
++                            db = SessionLocal()
++                            try:
++                                ISMSGovernanceService.verify_measurement(
++                                    db, trusted.context, project.id, measurement.id,
++                                    comment="Verified through ISMS Governance workspace.",
++                                )
++                                db.commit()
++                                st.success("Measurement verified.")
++                                st.rerun()
++                            except (DomainValidationError, UnauthorizedActionError, ISMSGovernanceError) as exc:
++                                db.rollback()
++                                st.error(str(exc) if isinstance(exc, DomainValidationError) else _ACCESS_ERROR)
++                            except SQLAlchemyError:
++                                db.rollback()
++                                st.error(_SAVE_ERROR)
++                            finally:
++                                db.close()
+diff --git a/ui/navigation.py b/ui/navigation.py
+index e8f72b27b3ad9fab9cfda22caa06ebf60ce27a2e..ddb9123a38ca074fe86aa6c57c21701ad5f5c786 100644
+--- a/ui/navigation.py
++++ b/ui/navigation.py
+@@ -30,6 +30,7 @@ PROJECT_SCOPED_STATE_KEYS: tuple[str, ...] = (
+     "automation_selected_run_id",
+     "automation_view",
+     "asset_codes",
++    "isms_objective_selected_id",
+     "data_integrity_plan",
+     "data_integrity_recon_plan",
+     "restore_stage_result",
+@@ -61,6 +62,7 @@ NAV_PAGE_TARGETS: dict[str, tuple[str, str]] = {
+     "Gap Analysis": ("ui.document_workspace", "render_document_workspace"),
+     "Risk Register": ("ui.risk_register", "render_risk_register"),
+     "Reports": ("ui.assessment_reports", "render_assessment_reports"),
++    "ISMS Governance": ("ui.isms_governance", "render_isms_governance"),
+ }
+ 
+ # Every main page renderer, including pages that are not in NAV_PAGE_TARGETS. The

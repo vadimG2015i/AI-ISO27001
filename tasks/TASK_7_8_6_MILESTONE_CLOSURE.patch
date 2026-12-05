@@ -1,0 +1,314 @@
+diff --git a/docs/reports/milestone_7_8/TASK_7_8_6_COMPLETION_REPORT.md b/docs/reports/milestone_7_8/TASK_7_8_6_COMPLETION_REPORT.md
+new file mode 100644
+--- /dev/null
++++ b/docs/reports/milestone_7_8/TASK_7_8_6_COMPLETION_REPORT.md
+--- /dev/null
++++ b/docs/reports/milestone_7_8/TASK_7_8_6_COMPLETION_REPORT.md
+@@ -0,0 +1,40 @@
++# TASK 7.8.6 — Milestone 7.8 Final Acceptance & Closure
++
++**Status:** `COMPLETE — ACCEPTED WITH LIMITATIONS`
++**Type:** Documentation-only milestone closure
++**Date:** 2026-12-04
++**Baseline reference:** `feature/document-ingestion` / `66c94f8d1721abc62bd17c7ed06cdea723ffe7ad`
++
++## Result
++
++Consolidated the completion status of TASK 7.8.1 through TASK 7.8.5, evaluated the Milestone 7.8 exit criteria, recorded residual limitations and assigned follow-up ownership/disposition.
++
++The milestone decision is **ACCEPTED WITH LIMITATIONS**. It is not an unqualified VERIFIED result because:
++
++- the 2,483 passed / 23 skipped / 1 warning full regression reported by the final TASK 7.8.4 closure predates the final TASK 7.8.5 patch;
++- TASK 7.8.5 post-patch verification was targeted (4 traceability tests + 5 security tests, all passed) rather than a full-suite rerun;
++- the 99 AuditLogger call sites across 20 modules were inventoried statically, not each exercised through per-service runtime fault injection;
++- historical UI/browser and artifact-provenance limitations remain documented.
++
++## Deliverables
++
++- `MILESTONE_7_8_FINAL_ACCEPTANCE_REPORT.md` — decision and consolidated evidence.
++- `MILESTONE_7_8_FINAL_ACCEPTANCE_MATRIX.md` — criterion-level status.
++- `MILESTONE_7_8_RESIDUAL_ACTIONS.md` — accepted limitations, owners and triggers.
++- `MILESTONE_7_8_TASK_ROADMAP_FINAL.md` — final status overlay for tasks 7.8.0–7.8.6.
++- `MILESTONE_7_8_CLOSURE_SHA256SUMS.txt` — SHA-256 and byte-size manifest.
++
++## Scope and safety
++
++No application source, tests, migrations, dependencies or configuration were changed. This task does not run tests, install packages, stage files, create commits or push to GitHub. The patch is additive and adds only the five closure artifacts listed above plus this completion report.
++
++## Verification performed on the delivery
++
++- Patch apply check against a clean extraction of the supplied project archive: PASS.
++- `git diff --check` after applying the patch in the verification copy: PASS.
++- SHA-256 manifest: all listed artifacts recalculated from final bytes.
++- Changed paths: documentation only; six new files under `docs/reports/milestone_7_8/`.
++
++The source archive did not contain `.git`; patch validation therefore proves applicability to the supplied archive snapshot, not the exact state of the user's live working tree. Apply with `git apply --check` first.
++
++**Final disposition:** TASK 7.8.6 complete; Milestone 7.8 accepted with limitations. No further 7.8 implementation task is opened.
+diff --git a/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_REPORT.md b/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_REPORT.md
+new file mode 100644
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_REPORT.md
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_REPORT.md
+@@ -0,0 +1,145 @@
++# Milestone 7.8 — Final Acceptance & Closure Report
++
++**Project:** AI-ISO27001
++**Milestone:** 7.8 — Quality, Integrity & Traceability Closure
++**Closure task:** TASK 7.8.6 — Final Acceptance & Closure
++**Branch reference:** `feature/document-ingestion`
++**Current published checkpoint reference:** `66c94f8d1721abc62bd17c7ed06cdea723ffe7ad`
++**Date:** 2026-12-04
++**Decision:** **ACCEPTED WITH LIMITATIONS**
++**Scope of this artifact:** documentation-only milestone closure; no application code or tests changed.
++
++---
++
++## 1. Executive decision
++
++Milestone 7.8 is accepted with limitations. Its five implementation workstreams have completion evidence, and the ordered dependency gates have been addressed:
++
++- Workstream C — database integrity and concurrency (`TASK 7.8.1`);
++- Workstreams A and B — UI runtime reliability and context isolation (`TASK 7.8.2` and `TASK 7.8.3`);
++- Workstream D — verification architecture (`TASK 7.8.4`);
++- Workstream E — traceability and audit evidence (`TASK 7.8.5`).
++
++This is not an assertion that every historical UI/browser scenario or every individual audit call site has independent runtime evidence. The acceptance decision preserves those limitations explicitly rather than converting them into PASS claims.
++
++The latest TASK 7.8.4 closure summary supplied for this review reports a full regression of **2,483 passed, 23 skipped, 1 warning, exit 0**, Ruff success, Python 3.11 AST parsing of 386 files, `git diff --check` success, and a 24/24 evidence-manifest match. That full regression predates the TASK 7.8.5 AuditLogger patch. After TASK 7.8.5, the changed audit behavior was verified with its focused tests and security tests (**9 passed**) plus Ruff. Therefore, the milestone has targeted post-7.8.5 verification, but no full-suite run after the final 7.8.5 change.
++
++The closure decision is consequently **ACCEPTED WITH LIMITATIONS**, not an unqualified `VERIFIED`.
++
++## 2. Evidence basis and confidence
++
++This report consolidates:
++
++1. Milestone 7.8 plan, workstream and verification-strategy documents in this directory.
++2. The archived TASK 7.8.1–7.8.4 completion reports and their available evidence packages in `docs/reports/milestone_7_8/`.
++3. The final TASK 7.8.4 closure outcome and repository checkpoint information supplied in the project conversation.
++4. The TASK 7.8.5 finalization summary supplied after Kilo's focused verification.
++
++**Evidence boundary:** the source archive used to prepare this documentation patch did not contain `.git`, and it did not include the latest TASK 7.8.5 finalization report or all post-closure artifacts. The final 7.8.4 and 7.8.5 results above are therefore attributed to the supplied completion summaries and are not represented as freshly rerun or independently re-opened command logs by this documentation-only task.
++
++The detailed per-task reports remain the primary evidence. This report is a decision layer over them, not a replacement for raw logs, test outputs, manifests or source appendices.
++
++## 3. Workstream disposition
++
++| Workstream | Task(s) | Consolidated status | Evidence / remaining boundary |
++|---|---|---|---|
++| C — DB integrity / concurrency | 7.8.1 and R1 | `COMPLETE WITH LIMITATIONS` | Additive migration 14, database uniqueness constraint, service error translation and project-integrity tests. Historical environment and provenance limitations remain recorded in the task reports. |
++| A — UI runtime reliability | 7.8.2 | `COMPLETE WITH LIMITATIONS` | Renderer exception boundary and safe error handling implemented; focused unit tests passed. Historical AppTest/browser availability limitations are retained; do not infer browser acceptance from unit tests. |
++| B — Context isolation | 7.8.2 / 7.8.3 and R2 | `COMPLETE WITH LIMITATIONS` | Project/document context clearing and isolation tests implemented. Unit tests passed; the original AppTest was skipped when Streamlit was unavailable. R2 verified test-collection accounting, not UI runtime behavior. |
++| D — Verification architecture | 7.8.4 and closure revisions | `VERIFIED WITH LIMITATIONS` | Gate catalog, capability detection, result contract, approved status classifier and conservative evaluator implemented. Final closure summary reports G1–G9 and package integrity checks passed; historical limitations and provenance caveats remain in the detailed reports. |
++| E — Traceability / audit evidence | 7.8.5 | `VERIFIED WITH LIMITATIONS` | AuditLogger preserves `{}` versus `None`; four real-SQLite regression cases and five security tests passed; Ruff passed. Inventory corrected to 99 direct call sites in 20 modules, but this inventory is static and not per-site runtime proof. |
++
++## 4. Consolidated verification evidence
++
++### 4.1 TASK 7.8.1 — DB integrity and concurrency
++
++The completion and R1 reports record implementation of storage-level project uniqueness, additive/idempotent migration behavior, service-layer integrity error translation, and concurrency coverage. The task remains `COMPLETE WITH LIMITATIONS` because its historical full-regression environment and Git-provenance limitations are documented in those reports. Do not erase those historical facts because a later milestone run passed.
++
++### 4.2 TASK 7.8.2 — UI runtime reliability
++
++The report records a renderer execution boundary, severity-aware error handling, and 25 focused tests. Its historical targeted run reported 44 passed. The earlier full regression had dependency-related failures and collection errors; the report did not claim browser acceptance. Later milestone regression evidence is recorded separately and does not retroactively prove every historical UI journey unless the exact gate output identifies that journey.
++
++### 4.3 TASK 7.8.3 — Context isolation
++
++The completion report records 57 targeted unit tests passed and one Streamlit AppTest skipped because Streamlit was unavailable in that run. R2 reconciled the difference between collected node IDs and full-run outcomes and was marked `VERIFIED`; it explicitly did not verify UI runtime behavior.
++
++### 4.4 TASK 7.8.4 — Verification architecture
++
++The task evolved through multiple remediation and closure revisions. The final closure summary supplied for this review records:
++
++- evidence manifest: 24/24 matches;
++- G1–G9: passed in the final closure run;
++- full regression: 2,483 passed, 23 skipped, 1 warning, exit 0;
++- Ruff: all checks passed;
++- Python 3.11 AST: 386 files checked, zero parse errors;
++- `git diff --check`: exit 0.
++
++The same closure record preserves limitations: browser-related artifacts may have overwritten 23 existing screenshots and `streamlit_debug.log`, and their original contents/hashes were unavailable for comparison. The task was accepted with limitations; this report does not claim that overwritten historical evidence was restored.
++
++### 4.5 TASK 7.8.5 — Traceability and audit evidence
++
++Kilo's finalization summary records:
++
++- `AuditLogger` now serializes an explicitly supplied empty mapping as `{}` rather than SQL `NULL`;
++- explicit `None` remains SQL `NULL`;
++- `AuditLogger` does not commit; the caller owns the transaction;
++- four new tests use the real `in_memory_db` SQLite fixture and exercise commit/rollback behavior;
++- four new tests plus five existing security tests passed (9 total);
++- Ruff passed;
++- the source inventory was corrected from 89/18 to **99 direct call sites across 20 modules**;
++- the transition matrix, completion report, test evidence and seven-entry SHA-256 manifest were updated.
++
++Limitations are explicit: the 99-call inventory is static, there was no per-service fault injection across all 99 call sites, and candidate tests for rows 90–99 were not executed. The 7.8.5 result is therefore `VERIFIED WITH LIMITATIONS` for the focused implementation and tests, not proof of runtime behavior at every call site.
++
++## 5. Milestone acceptance criteria
++
++| ID | Milestone exit criterion | Status | Decision rationale |
++|---|---|---|---|
++| M78-AC-01 | Every workstream has a completion report and verification evidence | `PASS WITH LIMITATIONS` | Reports exist for C, A/B, D and E; some gates are explicitly limited or historical. |
++| M78-AC-02 | No gate is labelled verified without execution evidence | `PASS WITH LIMITATIONS` | The task reports distinguish unit tests, skipped AppTest, static inventory and runtime evidence. The closure package retains the historical provenance caveats. |
++| M78-AC-03 | Residual limitations have an owner and follow-up disposition | `PASS` | See `MILESTONE_7_8_RESIDUAL_ACTIONS.md`. |
++| M78-AC-04 | Existing work is preserved; no destructive Git operation is required for closure | `PASS WITH LIMITATIONS` | The latest checkpoint is `66c94f8`; the finalization summaries report preservation. The documentation patch is additive and must not be used with destructive Git commands. |
++| M78-AC-05 | Targeted post-7.8.5 verification is recorded | `PASS` | 4 new traceability tests + 5 security tests passed; Ruff passed. |
++| M78-AC-06 | Full regression is current with respect to the final 7.8.5 changes | `PARTIAL` | The 2,483/23/1 full regression predates the final 7.8.5 patch; only targeted tests were run after it. |
++| M78-AC-07 | All 99 audit call sites have independent runtime evidence | `PARTIAL` | The inventory is static; per-service fault injection was not run across all sites. |
++| M78-AC-08 | UI/browser behavior is independently verified across all historical acceptance journeys | `VERIFIED WITH LIMITATIONS` | Earlier task reports record skipped/blocked AppTest/browser gates. Later closure results must be read with their exact gate logs; overwritten historical artifacts remain unavailable. |
++
++## 6. Residual limitations
++
++The following are accepted limitations, not silently closed defects:
++
++1. **Post-7.8.5 full regression:** no full unit/integration run was performed after the final AuditLogger patch. Focused tests and security tests passed.
++2. **Audit call-site runtime coverage:** 99 direct call sites across 20 modules were inventoried statically. This does not prove each service emits the correct event under success and failure conditions.
++3. **UI/browser historical evidence:** earlier reports contain AppTest skips and browser environment limitations. The final 7.8.4 summary reports G1–G9 success, but the earlier reports remain immutable historical evidence; use the final gate logs for any release-specific claim.
++4. **Artifact provenance:** the 7.8.4 reconciliation noted that 23 screenshots and `streamlit_debug.log` may have been overwritten and their original contents/hashes could not be recovered.
++5. **Pre-checkpoint Git provenance:** earlier task reports record that a reliable pre-task commit baseline was unavailable. The current published checkpoint provides a forward baseline; it does not retroactively prove the earlier working-tree history.
++
++## 7. Release / next-stage recommendation
++
++Milestone 7.8 may be closed as **ACCEPTED WITH LIMITATIONS**. Do not create another internal 7.8 task solely to repeat the same inventory or rerun broad suites without a specific changed risk.
++
++Carry the residual actions into the next release-readiness or product milestone. Run a full regression after 7.8.5 only when required by the release gate or when subsequent code changes materially affect the covered components. Run additional per-service audit tests when those services are changed or when a concrete audit gap is identified.
++
++## 8. Repository and patch safety
++
++This closure package is documentation-only. It does not change application source, tests, migrations, dependencies or configuration. It does not stage, commit or push anything. The supplied patch adds new milestone closure artifacts and does not overwrite the existing task reports or the existing roadmap/risk-register files.
++
++Apply it only after checking the patch against the current working tree. Preserve all existing local modifications and untracked artifacts.
++
++## 9. Authoritative related evidence
++
++- `MILESTONE_7_8_ARCHITECTURE_PLAN.md`
++- `MILESTONE_7_8_WORKSTREAMS.md`
++- `MILESTONE_7_8_TASK_ROADMAP.md` (historical execution order; final status overlay is in `MILESTONE_7_8_TASK_ROADMAP_FINAL.md`)
++- `MILESTONE_7_8_VERIFICATION_STRATEGY.md`
++- `MILESTONE_7_8_RISK_REGISTER.md` (original risk register; disposition overlay is in `MILESTONE_7_8_RESIDUAL_ACTIONS.md`)
++- `TASK_7_8_1_COMPLETION_REPORT.md`, `TASK_7_8_1_R1_COMPLETION_REPORT.md`
++- `TASK_7_8_2_COMPLETION_REPORT.md`, `task_7_8_2_r1/TASK_7_8_2_R1_COMPLETION_REPORT.md`
++- `task_7_8_3/TASK_7_8_3_COMPLETION_REPORT.md`, `task_7_8_3_r2/TASK_7_8_3_R2_COMPLETION_REPORT.md`
++- `task_7_8_4/` and subsequent 7.8.4 remediation/closure packages
++- `task_7_8_5_traceability_audit_evidence/` (finalization artifacts created after the source archive used for this patch)
++
++---
++
++**Final decision:** `ACCEPTED WITH LIMITATIONS`
++**Closure task:** `TASK 7.8.6 — COMPLETE (documentation-only decision package)`
+diff --git a/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_MATRIX.md b/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_MATRIX.md
+new file mode 100644
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_MATRIX.md
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_FINAL_ACCEPTANCE_MATRIX.md
+@@ -0,0 +1,31 @@
++# Milestone 7.8 — Final Acceptance Matrix
++
++**Decision:** `ACCEPTED WITH LIMITATIONS`
++**Date:** 2026-12-04
++**Companion report:** `MILESTONE_7_8_FINAL_ACCEPTANCE_REPORT.md`
++
++Status vocabulary follows `MILESTONE_7_8_VERIFICATION_STRATEGY.md`: `VERIFIED`, `VERIFIED WITH LIMITATIONS`, `IMPLEMENTED — NOT FULLY VERIFIED`, `PARTIAL`, `BLOCKED BY ENVIRONMENT`, `NOT VERIFIED`, `NOT AVAILABLE`, `NOT APPLICABLE`. This matrix also uses `PASS WITH LIMITATIONS` for milestone-level exit criteria, not as a replacement for a gate status.
++
++| ID | Workstream / requirement | Evidence | Status | Limitation |
++|---|---|---|---|---|
++| C-01 | Storage-level project uniqueness | TASK 7.8.1 / R1 reports; Migration 14; Project model constraint | `VERIFIED WITH LIMITATIONS` | Historical baseline/provenance and environment caveats remain in reports. |
++| C-02 | Service translates uniqueness violation to domain error | TASK 7.8.1 / R1 tests | `VERIFIED WITH LIMITATIONS` | No claim beyond the recorded targeted and regression evidence. |
++| C-03 | Concurrent project creation has one winner | TASK 7.8.1 / R1 concurrency evidence | `VERIFIED WITH LIMITATIONS` | SQLite-specific concurrency boundary is documented. |
++| A-01 | Renderer execution is exception-safe | TASK 7.8.2 unit tests | `VERIFIED WITH LIMITATIONS` | Unit-level behavior does not alone prove browser journeys. |
++| A-02 | User-facing errors do not leak internal details | TASK 7.8.2 implementation and tests | `VERIFIED WITH LIMITATIONS` | Historical runtime/browser gates remain referenced in task evidence. |
++| B-01 | Project/document context is isolated on switching | TASK 7.8.2-R1 and 7.8.3 unit tests | `VERIFIED` | Unit coverage passed. |
++| B-02 | Real Streamlit project-switch AppTest | TASK 7.8.3 report | `BLOCKED BY ENVIRONMENT` in that recorded run | Test module skipped because Streamlit was unavailable; later closure gate evidence must be consulted separately. |
++| D-01 | Verification gate catalog and status taxonomy | TASK 7.8.4 source and tests | `VERIFIED WITH LIMITATIONS` | Historical compatibility/provenance limitations remain. |
++| D-02 | Conservative acceptance evaluator | TASK 7.8.4 source and tests | `VERIFIED WITH LIMITATIONS` | Final milestone decision preserves unverified/partial mandatory gates rather than using a numeric score. |
++| D-03 | Final 7.8.4 gate and regression closure | Final 7.8.4 closure summary supplied for this review | `VERIFIED WITH LIMITATIONS` | Summary reports G1–G9 pass and 2,483 passed / 23 skipped / 1 warning; see final closure evidence package for exact logs. |
++| E-01 | Empty snapshot `{}` differs from omitted `None` | TASK 7.8.5 tests | `VERIFIED` | Four new tests passed. |
++| E-02 | Caller-owned commit/rollback preserves atomic behavior | TASK 7.8.5 SQLite fixture tests | `VERIFIED` | Four tests exercise actual SQLite transaction behavior. |
++| E-03 | Security regression remains green | `tests/unit/test_security.py` in TASK 7.8.5 finalization | `VERIFIED` | Five tests passed. |
++| E-04 | Audit call-site inventory | TASK 7.8.5 corrected matrix | `VERIFIED WITH LIMITATIONS` | 99 direct sites / 20 modules; static AST inventory only. |
++| E-05 | Runtime audit emission across every inventoried site | Not executed | `NOT VERIFIED` | No per-service fault injection across all 99 sites; candidate rows 90–99 not run. |
++| M-01 | Full regression after final 7.8.5 patch | Not executed | `PARTIAL` | Full regression result predates the final 7.8.5 patch; targeted post-patch tests passed. |
++| M-02 | Working-tree preservation | TASK 7.8.4 and 7.8.5 finalization summaries | `VERIFIED WITH LIMITATIONS` | Earlier pre-task provenance is not reconstructable; current checkpoint is the forward baseline. |
++
++## Acceptance decision
++
++The milestone is accepted with limitations because each workstream has implementation and task-level evidence, and the remaining gaps are explicitly bounded and assigned. The decision does not promote `E-05` or `M-01` to VERIFIED.
+diff --git a/docs/reports/milestone_7_8/MILESTONE_7_8_RESIDUAL_ACTIONS.md b/docs/reports/milestone_7_8/MILESTONE_7_8_RESIDUAL_ACTIONS.md
+new file mode 100644
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_RESIDUAL_ACTIONS.md
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_RESIDUAL_ACTIONS.md
+@@ -0,0 +1,27 @@
++# Milestone 7.8 — Residual Actions and Risk Disposition
++
++**Decision context:** accepted with limitations
++**Date:** 2026-12-04
++
++This document is the disposition overlay for the original `MILESTONE_7_8_RISK_REGISTER.md`. It does not rewrite historical task reports or change their recorded statuses.
++
++| ID | Residual risk / action | Current disposition | Owner | Trigger for further work | Priority |
++|---|---|---|---|---|---|
++| RA-01 | UI AppTest/browser acceptance evidence | Accepted limitation. Earlier 7.8.2/7.8.3 reports contain blocked/skipped UI gates; final 7.8.4 closure summary separately reports G1–G9 pass. Preserve both records and cite exact final gate logs for release claims. | UI / QA owner | Before a release that requires browser-level acceptance, or after changes to UI runtime/context/navigation. | Medium |
++| RA-02 | Runtime audit evidence across 99 AuditLogger call sites | Accepted limitation. Static inventory is corrected to 99 sites in 20 modules; no blanket runtime fault-injection run exists. | Domain service owners | When a listed service's state-transition/audit behavior changes, or when a concrete audit discrepancy is reported. | Medium |
++| RA-03 | Full regression after final TASK 7.8.5 patch | Accepted limitation. Focused post-patch tests (4 traceability + 5 security) and Ruff passed; 2,483/23/1 full regression predates this patch. | QA / release owner | At the next release gate or if subsequent changes materially affect audit, persistence, security or shared infrastructure. | Medium |
++| RA-04 | Historical browser artifacts provenance | Irrecoverable historical limitation: 23 screenshots and `streamlit_debug.log` may have been overwritten; original contents/hashes were unavailable. Do not claim restoration or unchanged provenance. | Repository / QA owner | No retroactive action possible; preserve new evidence immutably on future runs. | Low |
++| RA-05 | Pre-task Git provenance for earlier 7.8 tasks | Historical limitation. Earlier reports lacked a reliable pre-task commit baseline. Current published checkpoint `66c94f8` is a forward baseline only. | Repository maintainer | From the next authorized change onward, record branch, HEAD, status, diffstat and untracked inventory before work. | Low |
++| RA-06 | Ruff and static checks | Recent 7.8.4/7.8.5 closure evidence reports Ruff success; do not carry forward old “Ruff unavailable” notes as current environment facts. | QA | Re-run scoped lint for changed Python files; full lint only at release gate. | Low |
++
++## Explicitly not scheduled as new Milestone 7.8 tasks
++
++- Do not create a separate task to re-count the 99 audit call sites; the corrected matrix already records the count.
++- Do not run fault injection across all 99 call sites without a concrete risk-based test selection.
++- Do not repeat the full regression solely to replace a historical number; run it at the next justified release gate or after material changes.
++- Do not reconstruct or overwrite missing historical screenshots/logs.
++- Do not create a new commit or push as part of milestone closure.
++
++## Follow-up policy
++
++Residual actions move to the next release-readiness/product milestone. Each follow-up must identify a changed risk or a release requirement, not simply repeat a previous verification task.
+diff --git a/docs/reports/milestone_7_8/MILESTONE_7_8_TASK_ROADMAP_FINAL.md b/docs/reports/milestone_7_8/MILESTONE_7_8_TASK_ROADMAP_FINAL.md
+new file mode 100644
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_TASK_ROADMAP_FINAL.md
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_TASK_ROADMAP_FINAL.md
+@@ -0,0 +1,22 @@
++# Milestone 7.8 — Final Task Status Overlay
++
++**As of:** 2026-12-04
++**Supersedes status labels only:** `MILESTONE_7_8_TASK_ROADMAP.md` remains the historical ordered plan. This document records the final disposition after TASK 7.8.5 and does not rewrite historical reports.
++
++| Task | Workstream | Final status | Summary |
++|---|---|---|---|
++| 7.8.0 | Planning | `COMPLETE` | Architecture plan, workstreams, sequencing, verification strategy and risk register established. |
++| 7.8.1 (+ R1) | C — DB integrity / concurrency | `COMPLETE WITH LIMITATIONS` | Additive uniqueness migration, model constraint, service translation and concurrency tests. Historical environment/provenance caveats retained. |
++| 7.8.2 (+ R1) | A — UI runtime reliability; shared context foundations | `COMPLETE WITH LIMITATIONS` | Renderer error boundary, safe error surface and context-management foundations implemented and unit-tested. Browser/AppTest limitations remain in historical reports. |
++| 7.8.3 (+ R2) | B — Context isolation | `COMPLETE WITH LIMITATIONS` | Project/document isolation tests added; R2 reconciled test-collection accounting. AppTest was skipped in its recorded run; R2 does not claim UI runtime verification. |
++| 7.8.4 (R1–R8/R2 closure sequence) | D — Verification architecture | `VERIFIED WITH LIMITATIONS` | Gate catalog, capability detection, evidence result contract, classifier and conservative evaluator implemented. Final closure summary records G1–G9 and regression pass; artifact/provenance limitations remain documented. |
++| 7.8.5 | E — Traceability / audit evidence | `VERIFIED WITH LIMITATIONS` | AuditLogger snapshot fidelity and transaction behavior verified by 4 SQLite tests plus 5 security tests; Ruff passed. Static inventory corrected to 99 sites / 20 modules; per-site runtime verification not claimed. |
++| 7.8.6 | Milestone final acceptance | `ACCEPTED WITH LIMITATIONS` | Documentation-only closure decision, final matrix and residual-action disposition. No source/test changes, commit or push. |
++
++## Sequencing reconciliation
++
++The original sequencing rules are satisfied: 7.8.0 preceded implementation; 7.8.1 preceded 7.8.4; 7.8.2 and 7.8.3 were completed before 7.8.4; and 7.8.5 followed the verification architecture work.
++
++## Milestone decision
++
++Milestone 7.8 is closed as **ACCEPTED WITH LIMITATIONS**. The residual actions are recorded in `MILESTONE_7_8_RESIDUAL_ACTIONS.md`. No additional 7.8 implementation task is opened by this closure overlay.
+diff --git a/docs/reports/milestone_7_8/MILESTONE_7_8_CLOSURE_SHA256SUMS.txt b/docs/reports/milestone_7_8/MILESTONE_7_8_CLOSURE_SHA256SUMS.txt
+new file mode 100644
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_CLOSURE_SHA256SUMS.txt
+--- /dev/null
++++ b/docs/reports/milestone_7_8/MILESTONE_7_8_CLOSURE_SHA256SUMS.txt
+@@ -0,0 +1,7 @@
++# SHA-256 manifest for TASK 7.8.6 documentation-only closure artifacts.
++
++6C5CA48CBF8CA540F2A98D36874B1F59A065DE43DCBF25F380708F3766489AA9  TASK_7_8_6_COMPLETION_REPORT.md  2536 bytes
++CC67DCC9828DABEA1066C371D4A20D6602C8E0EAD4C4811B79B7648CB85297D4  MILESTONE_7_8_FINAL_ACCEPTANCE_REPORT.md  12915 bytes
++B3BC5FADF39D489B6E181719435A667B65C62A5ADD4F06E2E05899F80F9358AF  MILESTONE_7_8_FINAL_ACCEPTANCE_MATRIX.md  3974 bytes
++D25E63C89EE0FB069534D8210F4F6E1A54BB44AAF8E88FDD6DFE3ABFBB54A418  MILESTONE_7_8_RESIDUAL_ACTIONS.md  3289 bytes
++54BB17753912C1969CED6B53F3196C5F1E600BD1E67ED4E6466919A10F7FEF59  MILESTONE_7_8_TASK_ROADMAP_FINAL.md  2492 bytes

@@ -1,0 +1,189 @@
+# H — Final Evidence Classification & Session-State Verification
+
+**Milestone:** 7.7 — Product Acceptance & Quality
+**Branch:** `feature/document-ingestion`
+**Date:** 2026-11-30
+**Mode:** Documentation-only evidence audit. No source/test/schema/config change. No tests rerun.
+**Revision:** Corrected by TASK 7.7.6-I (evidence taxonomy, D2 wording, Git preservation wording).
+
+## 1. Purpose and scope
+
+Close four evidence-quality findings (H-1…H-4) after TASK 7.7.6-G, and apply the
+corrected evidence taxonomy from TASK 7.7.6-I:
+
+- H-1: determine whether existing tests exercise the real behaviour of
+  `_clear_document_context()` and state clearing on project switch, or only the
+  composition of `PROJECT_SCOPED_STATE_KEYS`.
+- H-2: remove ambiguity in evidence classification.
+- H-3: describe precisely what Git preservation evidence proves and does not prove.
+- H-4: reconcile with the D1–D4 reconciliation, TASK 7.7.6-F/G, the Master Acceptance
+  Matrix and the Milestone Sign-Off.
+
+Guiding rule: absence of evidence is not proof of a defect, but it also does not
+permit declaring the behaviour verified.
+
+## 2. Inspected files and evidence sources
+
+- Tests (full bodies read): `tests/unit/ui/test_navigation_targets.py` (10 functions),
+  `tests/unit/services/test_project_service.py` (7 functions).
+- UI AppTests (existence only; NOT EXECUTED):
+  `tests/integration/ui/test_create_project_ui.py::test_create_project_from_ui`,
+  `tests/integration/ui/test_navigation_ui.py::test_sidebar_navigation_opens_real_pages`.
+- Source: `ui/navigation.py` (`NavigationTargetError` L12, `PROJECT_SCOPED_STATE_KEYS`
+  L19, `resolve_renderer` L67); `ui/auth.py` (`_clear_document_context` L343, called at
+  L359/369/480/522, `render_create_project_form` L484, `run_app` L768,
+  `resolve_renderer` call L869, `GENERIC_UNAVAILABLE` L74/872);
+  `src/iso_assistant/services/project_service.py::create_project` L43;
+  `src/iso_assistant/db/models.py::Project` (no `__table_args__`);
+  `src/iso_assistant/db/migrations.py` (no projects unique index).
+- Reports: `EVIDENCE/MASTER_ACCEPTANCE_MATRIX.md`, `EVIDENCE/D1_D4_FINAL_RECONCILIATION.md`,
+  `TASK_7_7_6_B/C/D/E/F/G_COMPLETION_REPORT.md`, `MILESTONE_7_7_ACCEPTANCE_SIGN_OFF.md`.
+
+## 3. Corrected evidence taxonomy
+
+- **SOURCE-VERIFIED** — the implementation, model, schema or migration was inspected
+  directly. Confirms what the inspected source contains; does not establish runtime
+  behaviour.
+- **TEST-COVERAGE PRESENT** — a test exists and its actual body was inspected; the test
+  checks the stated condition. Does not establish that the test was executed or passed.
+- **EXECUTION-REPORT-BASED** — a previous completion report states that a test or suite
+  passed. No independent primary execution output is available in the current evidence
+  package.
+- **EXECUTION-INDEPENDENTLY-VERIFIED** — a primary execution result is available and
+  sufficiently identifies command, scope, result and environment. A prior report merely
+  repeating a count is insufficient.
+- **RUNTIME-VERIFIED** — behaviour confirmed through appropriate runtime or
+  integration/UI execution. Static inspection and unit-test existence alone are
+  insufficient.
+- **NOT EXECUTED** — the relevant test exists but was not executed in the assessed scope.
+- **NOT VERIFIED** — available evidence is insufficient to establish the claim.
+
+Mandatory rules: never use the deprecated combined label (the former unqualified
+combined term); never infer execution from test
+existence; never infer runtime behaviour from source inspection; never promote
+report-based evidence to independently verified execution. Where a body was inspected but
+execution is only documented in a prior report, record both `TEST-COVERAGE PRESENT` and
+`EXECUTION-REPORT-BASED`. Where execution was not performed, record `NOT EXECUTED`
+separately. Historical test counts are preserved as reported values and identified as
+report-based.
+
+## 4. D2 session-state analysis
+
+`_clear_document_context()` (ui/auth.py:343) pops `PROJECT_SCOPED_STATE_KEYS` and is
+invoked on project change (L359/369), on create (L480) and in `run_app` (L522).
+
+**Test bodies inspected (full):**
+- `tests/unit/ui/test_navigation_targets.py::test_project_scoped_keys_cover_stale_selections`
+  — asserts six stale-selection keys are members of `PROJECT_SCOPED_STATE_KEYS`.
+- `tests/unit/ui/test_navigation_targets.py::test_project_scoped_keys_preserve_auth_and_nav`
+  — asserts five auth/nav keys are NOT members.
+- `tests/unit/ui/test_navigation_targets.py::test_project_scoped_keys_include_record_widgets_and_create_toggle`
+  — asserts eight record-widget/`show_create_project` keys are members.
+
+**Finding H-1:** none of these tests import `ui.auth`, call
+`_clear_document_context`, or touch `st.session_state`. They verify only the static
+tuple composition. No test in the repository references `_clear_document_context` or
+`session_state` (grep across `tests/`, `ui/`, `src/`). The only test that could exercise
+real clearing is the AppTest
+`tests/integration/ui/test_create_project_ui.py::test_create_project_from_ui`, which is
+NOT EXECUTED (E1). There is **no** real project-switch state-clearing test.
+
+**Conclusion:** actual `_clear_document_context()` behaviour and project-switch state
+clearing are **NOT VERIFIED**. Only `PROJECT_SCOPED_STATE_KEYS` composition has
+`TEST-COVERAGE PRESENT` with `EXECUTION-REPORT-BASED` results. D2-b (dynamic record-ID
+widget keys) remains a residual risk and is not represented as fixed.
+
+## 5. D1 classification
+
+- Renderer-resolution tests (5 primary + 2 supporting mapping node IDs): bodies inspected
+  → `TEST-COVERAGE PRESENT`; historical successful execution → `EXECUTION-REPORT-BASED`.
+- Generic UI message (`GENERIC_UNAVAILABLE`) and administrative logging: `SOURCE-VERIFIED`
+  only; runtime presentation `NOT VERIFIED` (AppTest `NOT EXECUTED`, E1).
+- Renderer execution exception handling: `NOT VERIFIED` (renderer called outside try,
+  L869).
+
+## 6. D3 classification
+
+- Application-level duplicate rejection / pre-existing duplicates / no-commit / rollback:
+  bodies inspected → `TEST-COVERAGE PRESENT`; historical results → `EXECUTION-REPORT-BASED`.
+- Database-enforced uniqueness: `NOT VERIFIED` (no constraint; D3-b open).
+- Concurrent creation integrity: `NOT VERIFIED` (`.first()` is not a guarantee).
+
+## 7. D4 classification
+
+- Service-level membership/audit, authorization, validation, transaction ownership,
+  rollback: bodies inspected → `TEST-COVERAGE PRESENT`; historical results →
+  `EXECUTION-REPORT-BASED`.
+- UI create-project flow: `NOT EXECUTED` (AppTest, E1); not runtime-verified UI acceptance.
+
+## 8. Test inventory and execution evidence
+
+- `tests/unit/ui/test_navigation_targets.py` — 10 unique node IDs; bodies inspected;
+  results `EXECUTION-REPORT-BASED` (not rerun).
+- `tests/unit/services/test_project_service.py` — 7 unique node IDs; bodies inspected;
+  results `EXECUTION-REPORT-BASED`.
+- UI AppTests (2) — `NOT EXECUTED` (E1).
+- Total unique node IDs: 17. No test exercises `_clear_document_context` behaviour.
+- No `EXECUTION-INDEPENDENTLY-VERIFIED` result exists in the current evidence package.
+
+## 9. Git preservation evidence with limitations
+
+- Branch: `feature/document-ingestion`.
+- BEFORE: `git status --porcelain=v1` = 229 lines; SHA256 of sorted status =
+  `2082271DC3FA812743C6111CB1FA68361611C861FCD453E3CE57D096017CB639`;
+  `git diff --stat` = 40 files changed, 7320 insertions(+), 3803 deletions(-).
+- AFTER: recorded in the H Completion Report and the I Completion Report; compared by full
+  status hash and diffstat, not by entry count alone.
+- **Conclusion: PRESERVED WITH LIMITATIONS.** Matching status hashes show the compared
+  porcelain status representations were identical; matching diffstat shows the compared
+  tracked diff summaries were identical. Neither comparison establishes that the contents
+  of an already-untracked directory remained unchanged: an untracked parent directory may
+  appear as one `??` entry without exposing internal file-level changes in ordinary
+  porcelain output. Therefore the previous evidence does not independently prove the exact
+  contents of the entire untracked report directory before and after the task. No corruption
+  or unauthorized modification is claimed; this is a limitation of the evidence only.
+
+## 10. Residual risk register
+
+- **D2-b** — dynamic record-ID widget keys not cleared on project switch (NOT VERIFIED).
+- **D3-b** — no DB unique constraint on `(name, organization_name)` (open).
+- **F20 aspect 4** — UI runtime NOT VERIFIED (Streamlit unavailable).
+- **F20 aspect 6** — renderer execution exception handling NOT VERIFIED.
+- **H-1** — no behavioural test for `_clear_document_context` / project-switch clearing.
+- **EXECUTION-INDEPENDENTLY-VERIFIED** — absent for all areas in the current package.
+
+## 11. Reconciliation with Master Acceptance Matrix
+
+D1 → F2 VERIFIED, F20 VERIFIED WITH LIMITATIONS (aspects 4 & 6 NOT VERIFIED);
+D2 → VERIFIED WITH LIMITATIONS (D2-b; actual clearing NOT VERIFIED); D3 → PARTIAL (D3-b);
+D4 → VERIFIED service-level; F18/F19 EXECUTION-REPORT-BASED. Consistent with the Matrix;
+Matrix unchanged. Terminology synchronization gap: the Matrix does not use the seven-class
+taxonomy; recorded in the I Completion Report.
+
+## 12. Reconciliation with Milestone Sign-Off
+
+Overall ACCEPTED WITH LIMITATIONS; 22-vs-20 identity gap remains OPEN; D2-b/D3-b
+documented. Consistent with the Sign-Off; Sign-Off unchanged.
+
+## 13. Final findings and recommendations
+
+- H-1: actual session-state cleanup is NOT VERIFIED; only key composition has
+  `TEST-COVERAGE PRESENT`. Recommend an AppTest that switches projects and asserts
+  `st.session_state` cleanup (requires Streamlit; blocked by E1).
+- H-2: taxonomy corrected; no deprecated combined label remains.
+- H-3: preservation is PRESERVED WITH LIMITATIONS; hash/diffstat do not prove untracked
+  directory contents.
+- H-4: consistent with Matrix and Sign-Off; no status upgraded.
+
+## 14. Evidence matrix
+
+| Area | Requirement | Source evidence | Test coverage | Execution evidence | Runtime evidence | Final status | Limitation |
+|---|---|---|---|---|---|---|---|
+| D1 | Safe renderer resolution | ui/navigation.py:67; ui/auth.py:768/869 | 5 primary + 2 mapping node IDs (TEST-COVERAGE PRESENT) | EXECUTION-REPORT-BASED | NOT VERIFIED | VERIFIED (resolution, source+coverage) | F20 aspects 4 & 6 |
+| D1 | Generic UI error | ui/auth.py:74/872 | AppTest NOT EXECUTED | NOT EXECUTED | NOT VERIFIED | SOURCE-VERIFIED | E1 |
+| D2 | Static project-scoped key inventory | ui/navigation.py:19 (PROJECT_SCOPED_STATE_KEYS) | 3 node IDs checking key membership/preservation (TEST-COVERAGE PRESENT) | EXECUTION-REPORT-BASED | NOT VERIFIED | Static inventory covered by tests; actual cleanup NOT VERIFIED | H-1; D2-b |
+| D2 | Actual state clearing | ui/auth.py:343/359/369/480/522 | none | none | NOT VERIFIED | NOT VERIFIED | H-1 |
+| D3 | Duplicate validation | project_service.py:43 | 4 node IDs (TEST-COVERAGE PRESENT) | EXECUTION-REPORT-BASED | N/A | VERIFIED (app-level, source+coverage) | D3-b |
+| D3 | DB uniqueness | models.py Project; migrations.py | none | none | N/A | NOT VERIFIED / PARTIAL | D3-b |
+| D4 | Creation lifecycle | project_service.py:43 | 5 node IDs (TEST-COVERAGE PRESENT) | EXECUTION-REPORT-BASED | NOT VERIFIED | VERIFIED (service-level) | E1 |
+| D4 | UI create flow | ui/auth.py:484 | AppTest NOT EXECUTED | NOT EXECUTED | NOT VERIFIED | NOT EXECUTED | E1 |

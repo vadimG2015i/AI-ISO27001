@@ -220,7 +220,7 @@ def test_full_iso_workflow_invalid_chunk_overlap():
                 input_mapping=new_mapping,
             )
             break
-    definition = definition.copy(update={"nodes": tuple(nodes)})
+    definition = definition.model_copy(update={"nodes": tuple(nodes)})
 
     ctx = build_context()
     doc_bytes = load_document_bytes()

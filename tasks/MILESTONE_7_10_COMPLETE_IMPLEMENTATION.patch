@@ -1,0 +1,3147 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index c659b99..35f982d 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -30,6 +30,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+ - **Testing & QA Strategy (`docs/TESTING.md`)**:
+   - Status of Phase 1 suite (38 passed, 2 skipped on Windows) and test specifications for Phase 2 implementation.
+ 
++## [Unreleased] - Milestone 7.10 Architecture Consolidation & Contract Hardening
++
++### Added
++- Immutable ISMS governance service facade; governance UI now resolves objectives, internal audits, corrective actions, management reviews and dashboard services through one explicit boundary.
++- Versioned document-intelligence pipeline contract v1.0 with typed ingestion, indexing and passage-evidence stage results, safe errors and partial-completion semantics.
++- Twelve-workflow service/page boundary contract inventory and parameterized dispatch-boundary tests.
++- Pydantic v2 `model_copy(update=...)` cleanup for the identified automation workflow test.
++- Milestone 7.10 architecture, task specifications, completion reports and acceptance matrix.
++- Missing Milestone 7.9 architecture, completion, test-evidence, acceptance and residual-action documents from the Library delivery package.
++
++### Verification
++- Focused regression: 193 passed, 11 skipped, 0 failed.
++- Python compilation passed.
++- Full repository regression, Ruff and browser acceptance remain unverified in the preparation environment; see `docs/reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md`.
++
++## [Unreleased] - Milestone 7.9 ISMS Governance & Continual Improvement
++
++### Added
++- ISMS objectives and measurements, risk-based internal audit, nonconformity/corrective-action lifecycle, management review and continual-improvement dashboard documentation and implementation evidence.
++- Governance architecture, task completion reports, test evidence, acceptance matrix and residual-action register.
++- Additive database migration 17 and governance service/UI implementation (see the Milestone 7.9 completion and closure reports).
++
++### Verification
++- Historical final closure reports 2520 passed, 23 skipped, 0 failed after 7.9 hardening. See `docs/reports/TASK_7_9_FINAL_CLOSURE_REPORT.md`.
++
+ ---
+ 
+ ## [0.1.0] - 2026-11-06 - Phase 1: Document Ingestion & Storage Baseline
+diff --git a/docs/DOCUMENTATION_INDEX.md b/docs/DOCUMENTATION_INDEX.md
+index 43eba07..7273f42 100644
+--- a/docs/DOCUMENTATION_INDEX.md
++++ b/docs/DOCUMENTATION_INDEX.md
+@@ -31,8 +31,26 @@ Map of AI-ISO27001 documentation and the most important implementation evidence.
+ 
+ ## 2b. Milestone 7.9 (ISMS governance & continual improvement)
+ - [`MILESTONE_7_9_PRODUCT_ROADMAP.md`](MILESTONE_7_9_PRODUCT_ROADMAP.md) — objectives, measurement, internal audit, corrective action, management review and improvement roadmap.
+-- [`architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md`](architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md) — proposed domain boundaries, lifecycle contracts, security and data architecture.
+-- [`reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md`](reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md) — planning task report and source-snapshot limitations.
++- [`architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md`](architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md) — domain boundaries, lifecycle contracts, security and data architecture.
++- [`architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md`](architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md) — objective/measurement implementation design.
++- [`architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md`](architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md) — internal audit, corrective action, management review and dashboard design.
++- [`reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md`](reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md) — planning task report.
++- [`reports/TASK_7_9_1_COMPLETION_REPORT.md`](reports/TASK_7_9_1_COMPLETION_REPORT.md) and [`reports/TASK_7_9_1_TEST_EVIDENCE.md`](reports/TASK_7_9_1_TEST_EVIDENCE.md) — objectives/measurement implementation and verification.
++- [`reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md`](reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md) and [`reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md`](reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md) — governance operations implementation and verification.
++- [`reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md`](reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md) and [`reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md`](reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md) — final acceptance and remaining limitations.
++- [`reports/milestone_7_9/MILESTONE_7_9_COMPLETION_REPORT.md`](reports/milestone_7_9/MILESTONE_7_9_COMPLETION_REPORT.md), [`reports/milestone_7_9/MILESTONE_7_9_TEST_EVIDENCE.md`](reports/milestone_7_9/MILESTONE_7_9_TEST_EVIDENCE.md) and [`reports/milestone_7_9/MILESTONE_7_9_DELIVERY_README.md`](reports/milestone_7_9/MILESTONE_7_9_DELIVERY_README.md) — original Library delivery summary, test boundaries and package provenance.
++- [`reports/TASK_7_9_FINAL_CLOSURE_REPORT.md`](reports/TASK_7_9_FINAL_CLOSURE_REPORT.md) — final 7.9 closure and full regression evidence.
++- [`reports/TASK_7_9_HARDENING_REPORT.md`](reports/TASK_7_9_HARDENING_REPORT.md), [`reports/TASK_7_9_QA_DEPENDENCIES_REPORT.md`](reports/TASK_7_9_QA_DEPENDENCIES_REPORT.md), [`reports/TASK_7_9_PATCH_STATUS_REPORT.md`](reports/TASK_7_9_PATCH_STATUS_REPORT.md) — hardening, environment and patch reconciliation evidence.
++
++## 2c. Milestone 7.10 (architecture consolidation & contract hardening)
++- [`MILESTONE_7_10_ROADMAP.md`](MILESTONE_7_10_ROADMAP.md) — milestone sequence, scope and exit criteria.
++- [`architecture/MILESTONE_7_10_ARCHITECTURE.md`](architecture/MILESTONE_7_10_ARCHITECTURE.md) — target boundaries, versioned pipeline and security/data constraints.
++- [`architecture/TASK_7_10_1_GOVERNANCE_FACADE.md`](architecture/TASK_7_10_1_GOVERNANCE_FACADE.md) — governance service facade contract.
++- [`architecture/TASK_7_10_2_AI_PIPELINE_CONTRACT.md`](architecture/TASK_7_10_2_AI_PIPELINE_CONTRACT.md) — document pipeline v1.0 contract.
++- [`architecture/TASK_7_10_3_WORKFLOW_CONTRACTS.md`](architecture/TASK_7_10_3_WORKFLOW_CONTRACTS.md) — twelve workflow boundary matrix and verification levels.
++- [`architecture/TASK_7_10_4_PYDANTIC_V2_CLEANUP.md`](architecture/TASK_7_10_4_PYDANTIC_V2_CLEANUP.md) — narrowly scoped deprecation cleanup.
++- [`reports/TASK_7_10_0_PRODUCT_ARCHITECTURE_ASSESSMENT.md`](reports/TASK_7_10_0_PRODUCT_ARCHITECTURE_ASSESSMENT.md) — read-only architecture assessment.
++- [`reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md`](reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md), [`reports/MILESTONE_7_10_ACCEPTANCE_MATRIX.md`](reports/MILESTONE_7_10_ACCEPTANCE_MATRIX.md) and [`reports/MILESTONE_7_10_SOURCE_INVENTORY.md`](reports/MILESTONE_7_10_SOURCE_INVENTORY.md) — implementation evidence, acceptance status and complete source/test hashes.
+ 
+ ## 3. Engineering
+ - [`deployment/CONFIGURATION.md`](deployment/CONFIGURATION.md) — environment, settings, provider, and path configuration.
+@@ -69,4 +87,4 @@ Key evidence locations:
+ 
+ ## Change log
+ - Created during documentation reconciliation (TASK 6.1.15). Existing reports/evidence were **not**
+-  modified or deleted; this index only points at them.
+\ No newline at end of file
++  modified or deleted; this index only points at them.
+diff --git a/docs/MILESTONE_7_10_ROADMAP.md b/docs/MILESTONE_7_10_ROADMAP.md
+new file mode 100644
+index 0000000..04e62f4
+--- /dev/null
++++ b/docs/MILESTONE_7_10_ROADMAP.md
+@@ -0,0 +1,55 @@
++# Milestone 7.10 — Architecture Consolidation & Contract Hardening
++
++**Project:** AI-ISO27001
++**Baseline:** Milestone 7.9, schema version 17
++**Architecture assessment:** `reports/TASK_7_10_0_PRODUCT_ARCHITECTURE_ASSESSMENT.md`
++**Status:** Implementation prepared against the reconstructed 7.9 source snapshot; live-checkout compatibility remains to be confirmed.
++
++## 1. Purpose
++
++Milestone 7.10 strengthens the existing product architecture without replacing working business logic or changing the database schema. It addresses the five findings recorded by TASK 7.10.0:
++
++- G1 — no explicit, versioned document-intelligence pipeline interface;
++- G2 — no stable UI-to-governance service-resolution seam;
++- G3 — governance operations are split across several domain services and UI modules;
++- G4 — no consolidated, evidence-backed contract inventory for the twelve principal workflows;
++- G5 — one Pydantic v2 deprecated `BaseModel.copy(update=...)` call remains in the automation workflow test.
++
++## 2. Delivery slices
++
++| Task | Outcome | Persistence impact | Verification |
++|---|---|---|---|
++| 7.10.1 Governance Facade | Immutable, explicit facade over existing governance domain services; UI uses one supported import seam | None | Facade identity/API tests, existing governance suite, UI compile |
++| 7.10.2 AI Pipeline Contract | Version `1.0` request/result contracts and adapters for ingestion, indexing and passage-backed evidence/control association | None | Contract validation, success/partial/failure and delegation tests |
++| 7.10.3 Workflow Contracts | Twelve workflow boundary records map to concrete service symbols and real page modules; optional renderer resolution where Streamlit is installed | None | Parameterized boundary tests and existing navigation dispatch tests |
++| 7.10.4 Pydantic Cleanup | Replace the identified deprecated Pydantic v2 API with `model_copy` | None | Model-copy semantics test and automation workflow integration test |
++
++## 3. Architectural decisions
++
++1. The governance facade composes existing services; it does not duplicate their logic or absorb their transactions.
++2. SQLAlchemy sessions and trusted `UserContext` remain explicit caller-owned inputs.
++3. The document pipeline adapter is synchronous and in-process, matching the existing architecture.
++4. Pipeline stages preserve existing service transaction boundaries. Ingestion may be committed before indexing; the result therefore explicitly reports partial completion and a document identifier that can be used to resume indexing.
++5. Evidence creation and control association remain an explicit operation. No automatic acceptance or compliance verdict is introduced.
++6. Contract versioning is independent of package version and database schema version.
++7. Workflow tests distinguish service/page boundary coverage from browser-level end-to-end acceptance. A resolved callable is not proof of a complete user journey.
++8. No new database tables, migrations, runtime dependencies, external services, queues or workers are introduced.
++
++## 4. Execution order
++
++The work is logically ordered: 7.10.1 → 7.10.2 → 7.10.3 → 7.10.4. The implementation package contains all four slices, but acceptance remains task-specific. A failed or skipped renderer test must not be represented as browser acceptance.
++
++## 5. Exit criteria
++
++- Existing governance behavior, authorization, project isolation and audit logging are preserved.
++- Governance UI imports the facade rather than internal governance modules.
++- Document pipeline contracts identify version, stage, status and safe structured errors.
++- Partial ingestion/indexing outcomes preserve the document identifier for recovery.
++- All twelve workflow boundaries have a concrete service symbol and page-module reference.
++- The Pydantic v2 deprecated call is removed from the identified scope.
++- No schema, migration, production database or dependency change is introduced.
++- Focused tests pass; unavailable environment checks are explicitly listed as NOT RUN or SKIPPED.
++
++## 6. Known verification boundary
++
++The source package available for this work is a reconstructed Milestone 7.9 snapshot assembled from the Library source archive and the complete 7.9 source appendices. It is not a byte-for-byte export of the user's current Windows checkout. The patch is generated against this reconstructed baseline. Before application to the live checkout, run `git apply --check` and preserve any existing local changes. Streamlit renderer-resolution tests and Ruff were unavailable in the preparation environment; browser acceptance and full-suite regression are not claimed by this package.
+diff --git a/docs/architecture/MILESTONE_7_10_ARCHITECTURE.md b/docs/architecture/MILESTONE_7_10_ARCHITECTURE.md
+new file mode 100644
+index 0000000..1cab7dd
+--- /dev/null
++++ b/docs/architecture/MILESTONE_7_10_ARCHITECTURE.md
+@@ -0,0 +1,84 @@
++# Milestone 7.10 — Architecture Design
++
++## 1. Current and target boundaries
++
++### Governance
++
++Before: UI modules imported `ISMSGovernanceService`, `InternalAuditService`, `CorrectiveActionService`, `ManagementReviewService` and `GovernanceDashboardService` from separate internal modules.
++
++After:
++
++```text
++Streamlit governance pages
++        |
++        v
++services.governance_facade.governance_services
++        |
++        +-- objectives -------- ISMSGovernanceService
++        +-- internal_audits --- InternalAuditService
++        +-- corrective_actions CorrectiveActionService
++        +-- management_reviews ManagementReviewService
++        +-- dashboard --------- GovernanceDashboardService
++        |
++        v
++existing ORM / caller-owned Session / AuditLogger
++```
++
++The facade is immutable and explicit. It is a service-resolution seam, not a dependency-injection framework. The existing services retain validation, RBAC, project checks, audit events and transaction ownership. Legacy service imports remain available for compatibility.
++
++### Document intelligence
++
++```text
++DocumentPipelineRequest (contract v1.0)
++        |
++        v
++DocumentPipelineService.run
++        |
++        +--> DocumentService.ingest_document
++        |       secure validation, extraction, persistence, audit
++        |
++        +--> DocumentIntelligenceService.process_document
++        |       classification, section detection, passage segmentation/indexing
++        |
++        +--> PipelineExecutionResult
++                 COMPLETED / PARTIAL / FAILED
++
++Existing passage ID + project context
++        |
++        v
++DocumentPipelineService.create_evidence
++        |
++        v
++PassageEvidenceService.create_from_passage
++        provenance-backed evidence + optional control associations
++```
++
++The adapter does not create a new persistence subsystem. It preserves the existing per-stage commits. A successful ingestion followed by a failed indexing stage returns `PARTIAL` and the persisted `document_id`; callers can retry indexing using `DocumentIndexRequest` without re-uploading the document. Evidence creation remains explicit and uses stored passage provenance; caller-supplied text, offsets or hashes are not accepted.
++
++## 2. Contract versioning
++
++`DOCUMENT_PIPELINE_CONTRACT_VERSION = "1.0"` identifies the external pipeline contract. It is not the database schema version, segmentation algorithm version or application release version. Breaking contract changes require a new contract version and a compatibility decision. Existing segmentation and classifier version fields remain independently authoritative.
++
++## 3. Error and partial-completion semantics
++
++A stage result contains contract version, stage, status, document identifier where known, safe output metadata and an optional structured error. Error messages are deliberately generic and do not echo file paths, document content, provider response bodies or secrets. Provider failures are marked retryable; validation, duplicate, authorization and provenance errors are not automatically retried.
++
++The adapter never silently retries ingestion. Duplicate upload protection remains owned by `DocumentService`. Retrying indexing is an explicit operation on an existing document. Evidence creation retains the existing service's idempotency and caller-selected commit behavior.
++
++## 4. Workflow coverage model
++
++The workflow contract suite inventories twelve named workflows and binds each to (a) a service method and (b) a real page module/registry label where one exists. It tests callable service boundaries and module/registry presence. If Streamlit is installed, it additionally resolves actual page renderers. It does not claim browser interaction, authenticated UI journey or full workflow persistence coverage. Those require the project's Streamlit runtime and dedicated browser acceptance environment.
++
++## 5. Security and data boundaries
++
++- No trusted context is constructed from UI values by the facade or pipeline adapter.
++- Existing service methods continue to enforce permissions and project scope.
++- The facade does not own or create DB sessions.
++- Pipeline result payloads contain identifiers/counts/status only.
++- Document bytes are excluded from Pydantic serialization and representation.
++- No document content, credentials or provider payloads are copied into pipeline errors.
++- No schema migration or production database modification is required.
++
++## 6. Explicit exclusions
++
++No general-purpose application service locator, event bus, workflow engine, async worker, distributed queue, AI-provider replacement, new analytics store, schema consolidation or UI redesign is introduced.
+diff --git a/docs/architecture/TASK_7_10_1_GOVERNANCE_FACADE.md b/docs/architecture/TASK_7_10_1_GOVERNANCE_FACADE.md
+new file mode 100644
+index 0000000..89a1f8b
+--- /dev/null
++++ b/docs/architecture/TASK_7_10_1_GOVERNANCE_FACADE.md
+@@ -0,0 +1,38 @@
++# TASK 7.10.1 — ISMS Governance Facade & Service Boundary
++
++## Objective
++
++Provide one stable import boundary for governance operations while retaining the existing domain services as the authoritative implementation.
++
++## Public API
++
++Module: `iso_assistant.services.governance_facade`
++
++- `GovernanceServiceFacade` — immutable service bundle.
++- `governance_services` — canonical facade instance.
++- `get_governance_services()` — accessor returning the canonical instance.
++
++Domains:
++
++| Facade attribute | Existing implementation |
++|---|---|
++| `objectives` | `ISMSGovernanceService` |
++| `internal_audits` | `InternalAuditService` |
++| `corrective_actions` | `CorrectiveActionService` |
++| `management_reviews` | `ManagementReviewService` |
++| `dashboard` | `GovernanceDashboardService` |
++
++## Rules
++
++- The facade must not duplicate business logic.
++- Callers supply the existing SQLAlchemy session and trusted context.
++- Existing authorization, project isolation, validation, audit logging and transaction ownership remain unchanged.
++- Governance UI modules use the facade; old service module imports remain supported for compatibility.
++- Do not introduce a generic application-wide service locator or dynamic string resolution.
++
++## Acceptance evidence
++
++- Facade identity, immutability and public operation tests.
++- Existing governance tests.
++- UI syntax/compilation.
++- No migration, schema or database change.
+diff --git a/docs/architecture/TASK_7_10_2_AI_PIPELINE_CONTRACT.md b/docs/architecture/TASK_7_10_2_AI_PIPELINE_CONTRACT.md
+new file mode 100644
+index 0000000..d99d9c7
+--- /dev/null
++++ b/docs/architecture/TASK_7_10_2_AI_PIPELINE_CONTRACT.md
+@@ -0,0 +1,41 @@
++# TASK 7.10.2 — Versioned AI Document Pipeline Contract
++
++## Objective
++
++Formalize the existing synchronous document processing stages behind a versioned, typed API without changing document persistence or human-review semantics.
++
++## Version
++
++`DOCUMENT_PIPELINE_CONTRACT_VERSION = "1.0"`.
++
++## Contract models
++
++- `DocumentPipelineRequest`: project, filename, bytes, AI option and force-reindex option. Raw bytes are excluded from `model_dump()` and repr.
++- `DocumentIndexRequest`: existing document identifier and indexing options; supports retry without re-upload.
++- `PassageEvidenceRequest`: project, stored passage identifier, optional control IDs, origin and mapping reason.
++- `PipelineStageError`: stable category/code, retryable flag and safe generic message.
++- `PipelineStageResult`: version, stage, status, document ID, output metadata and optional error.
++- `DocumentPipelineResult`: overall COMPLETED/PARTIAL/FAILED status, ordered stage results, completed stages and failed stage.
++
++## Stage mapping
++
++| Contract stage | Existing implementation | Output |
++|---|---|---|
++| INGESTION | `DocumentService.ingest_document` | document ID, filename, extraction status |
++| INDEXING | `DocumentIntelligenceService.process_document` | category, section count, passage count |
++| EVIDENCE | `PassageEvidenceService.create_from_passage` | evidence ID, source status, control-link count |
++
++The indexing stage includes existing section detection and passage segmentation. The evidence stage optionally associates supplied control IDs through the existing passage-evidence service. The contract does not infer or approve compliance.
++
++## Failure semantics
++
++- Ingestion failure before persistence → FAILED.
++- Ingestion committed but post-commit refresh failed → PARTIAL with the known document ID.
++- Ingestion succeeded and indexing failed → PARTIAL with the document ID; retry through `index_document`.
++- Evidence-stage failure → failed stage result; the caller decides whether to retry or continue.
++- No automatic retry of ingestion; duplicate prevention remains authoritative.
++- Errors never expose document text, absolute paths or provider payloads.
++
++## Non-goals
++
++No new DB table, pipeline run store, migration, background worker, provider integration, reprocessing job or change to existing chunking/control-mapping rules.
+diff --git a/docs/architecture/TASK_7_10_3_WORKFLOW_CONTRACTS.md b/docs/architecture/TASK_7_10_3_WORKFLOW_CONTRACTS.md
+new file mode 100644
+index 0000000..9b2cef7
+--- /dev/null
++++ b/docs/architecture/TASK_7_10_3_WORKFLOW_CONTRACTS.md
+@@ -0,0 +1,31 @@
++# TASK 7.10.3 — End-to-End Workflow Contract Suite
++
++## Objective
++
++Make the twelve principal workflows individually traceable to a real page module and a callable backend service boundary.
++
++## Workflow matrix
++
++| ID | Workflow | Page | Service boundary |
++|---|---|---|---|
++| W01 | Login and trusted session | `ui.auth` | `AuthenticationService.validate_session` |
++| W02 | Project create/select | Dashboard | `ProjectService.create_project` |
++| W03 | Document ingestion and evidence | Document Workspace | `DocumentPipelineService.run` |
++| W04 | Control monitoring | Control Monitoring | `ControlImplementationService.monitor` |
++| W05 | Gap analysis | Gap Analysis | `GapAnalysisService.get_compliance_metrics` |
++| W06 | Risk register and treatment | Risk Register | `RiskAssessmentService.list_risks` |
++| W07 | Assessment report generation | Reports | `AssessmentReportService.generate_report` |
++| W08 | ISMS objectives and measurements | ISMS Governance | `governance_services.objectives.list_objectives` |
++| W09 | Governance operations and reviews | ISMS Governance | `governance_services.internal_audits.list_programs` |
++| W10 | Automation execution | Automation Center | `AutomationCenterService.execute_workflow` |
++| W11 | Backup and restore | Backup & Restore | `DatabaseSnapshotService.create` |
++| W12 | Data integrity verification | Data Integrity | `DataIntegrityService.inventory` |
++
++## Verification levels
++
++1. Backend boundary: import module, resolve dotted symbol, assert callable.
++2. Page registry: assert page label maps to a module and renderer; module source exists.
++3. Streamlit renderer resolution: resolve actual renderer when Streamlit is installed.
++4. Dispatch wrapper: exercise the shared `execute_page` success and controlled failure behavior.
++
++Levels 1, 2 and 4 are runnable without a Streamlit runtime. Level 3 is skipped when Streamlit is unavailable. These tests are a contract inventory and dispatch-boundary suite, not browser-level end-to-end acceptance. The report must preserve that distinction.
+diff --git a/docs/architecture/TASK_7_10_4_PYDANTIC_V2_CLEANUP.md b/docs/architecture/TASK_7_10_4_PYDANTIC_V2_CLEANUP.md
+new file mode 100644
+index 0000000..88884e5
+--- /dev/null
++++ b/docs/architecture/TASK_7_10_4_PYDANTIC_V2_CLEANUP.md
+@@ -0,0 +1,18 @@
++# TASK 7.10.4 — Pydantic v2 Cleanup
++
++## Objective
++
++Replace the identified deprecated Pydantic v2 `BaseModel.copy(update=...)` call in `tests/integration/automation/test_iso_workflow.py` with `model_copy(update=...)`.
++
++## Scope control
++
++Search for `.copy(update=...)`, distinguish Pydantic models from ordinary Python dictionaries/collections, and modify only the confirmed Pydantic model call. Do not mechanically replace unrelated `.copy()` operations.
++
++## Required behavior
++
++- The copied value remains a `WorkflowDefinition`.
++- The updated field has the requested value.
++- The original immutable definition remains unchanged.
++- Existing workflow behavior and validation expectations remain intact.
++
++No Pydantic upgrade, dependency change, model schema change or broad formatting is included.
+diff --git a/docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md b/docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md
+new file mode 100644
+index 0000000..8b6fb61
+--- /dev/null
++++ b/docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md
+@@ -0,0 +1,132 @@
++# TASK 7.9.1 — ISMS Objectives & Measurement Foundation
++
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Status:** Implemented on supplied source snapshot; live-checkout verification pending
++**Date:** 2026-12-04
++**Schema:** 16 (additive migration)
++
++## 1. Purpose
++
++Provide a project-scoped, auditable lifecycle for information-security objectives and their performance indicators. Objectives are human-owned, reviewed before activation, monitored through immutable measurements and evaluated using deterministic rules. This is a first operational slice of Milestone 7.9; it does not claim that internal audit, corrective action or management review is implemented.
++
++## 2. Domain records
++
++### 2.1 ISMSObjective
++
++- Stable project-unique `objective_code`.
++- Title, description, intended outcome and scope.
++- Optional owner, validated as an active project member.
++- Priority and lifecycle status: `DRAFT`, `ACTIVE`, `ON_HOLD`, `ACHIEVED`, `CANCELLED`.
++- Optional start/due dates; due date cannot precede start date.
++- `revision_number` and approval/closure attribution.
++- Content revisions are stored in `ISMSObjectiveRevision`; old snapshots are never overwritten.
++
++### 2.2 ISMSObjectiveRevision
++
++Every objective is born with revision 1. Each material content update creates the next immutable revision with a canonical JSON snapshot, reason, actor and timestamp. No-op updates are rejected. Lifecycle-only transitions are captured by `AuditLog`; they do not create duplicate content revisions.
++
++### 2.3 ISMSObjectiveMetric
++
++A metric belongs to one objective and is project-scoped. It defines a stable code, name, unit, optional baseline, required target, target operator (`AT_LEAST`, `AT_MOST`, `EQUALS`), reporting frequency and aggregation (`LATEST`, `AVERAGE`, `SUM`, `MIN`, `MAX`).
++
++Aggregation is applied to all independently verified measurements currently retained for that metric, ordered newest first. The selected aggregation is explicit in the metric definition; it is not inferred by AI. A future task may add bounded reporting windows and metric-definition revisions.
++
++### 2.4 ISMSObjectiveMeasurement
++
++Measurements are append-only events containing metric/objective/project identity, numeric value, period start/end, observation timestamp, source, notes, evidence document IDs and recorder. A measurement date must fall within its declared period. Evidence document references are validated against the same project.
++
++`verified_by` and `verified_at` are separate from recording. Only a principal with `REVIEW_ISMS_GOVERNANCE` can verify, and self-verification is rejected even for administrators. Unverified measurements remain visible in history but are excluded from performance evaluation.
++
++### 2.5 ISMSObjectiveLink
++
++An objective may link to an existing project-scoped asset, risk, gap assessment, SoA item or document, or to a global ISO control. The service validates that the target exists and belongs to the requested project where applicable. The link table intentionally uses a typed target reference because the supported target entities have different parent tables; target validation is enforced at the service boundary.
++
++## 3. Service boundary
++
++`ISMSGovernanceService` provides:
++
++- create, update and list objectives;
++- immutable revision history;
++- independent approval/activation;
++- explicit lifecycle transitions;
++- create and list metrics;
++- record and list measurements;
++- independent measurement verification;
++- project-safe links to existing ISMS entities;
++- metric performance and project dashboard read models.
++
++Every service operation revalidates the trusted session, permission and project access. Every query includes `project_id`; nested objective/metric IDs are checked against that same project. Mutations flush but never commit. The caller owns the transaction, so the domain row and its `AuditLog` event commit or roll back together.
++
++## 4. Authorization
++
++- `MANAGE_ISMS_GOVERNANCE`: granted to `ISMS_ANALYST` and `ADMINISTRATOR`; allows objective/metric authoring, measurement recording and linking.
++- `REVIEW_ISMS_GOVERNANCE`: granted to `ISMS_AUDITOR` and `ADMINISTRATOR`; allows objective approval and measurement verification.
++- `VIEW_PROJECT`: required for reads.
++
++The separation prevents the recorder from verifying their own measurement. The administrator role retains all permissions through the existing `set(Permission)` rule.
++
++## 5. Lifecycle and evaluation rules
++
++- New objectives start in `DRAFT`.
++- Approval requires an active project-member owner, due date and at least one active metric.
++- Only `DRAFT` objectives can be approved to `ACTIVE`; the approver must differ from both the objective creator and its owner.
++- `ACTIVE` may move to `ON_HOLD`, `ACHIEVED` or `CANCELLED`; `ON_HOLD` may return to `ACTIVE` or be cancelled; an achieved objective may be explicitly reopened to `ACTIVE`.
++- An objective can be marked `ACHIEVED` only when every active metric has independently verified data and its configured aggregate meets the target.
++- Metrics can be added to draft or active objectives. Measurements can be recorded only while the objective is active and the metric is active.
++- Dashboard states distinguish no verified data from off-target performance. Missing data is never silently treated as zero.
++- `AT_LEAST` means aggregate >= target; `AT_MOST` means aggregate <= target; `EQUALS` uses a small floating-point tolerance.
++
++## 6. Persistence and migration
++
++Migration 16 creates five additive tables:
++
++1. `isms_objectives`
++2. `isms_objective_revisions`
++3. `isms_objective_metrics`
++4. `isms_objective_measurements`
++5. `isms_objective_links`
++
++It adds project/objective/metric foreign keys, uniqueness constraints and project-scoped indexes. It does not alter or rewrite historical rows. The migration is idempotent and uses `CREATE TABLE/INDEX IF NOT EXISTS`, consistent with the repository migration mechanism.
++
++## 7. UI
++
++`ui/isms_governance.py` provides a thin Streamlit workspace with:
++
++- project objective list and summary metrics;
++- draft objective creation;
++- objective approval for reviewers;
++- metric creation and configuration;
++- measurement recording with optional evidence document IDs;
++- independent measurement verification;
++- objective revision and measurement history;
++- links to existing ISMS records.
++
++The page is registered in the existing navigation/dispatch boundary. Business logic, RBAC and writes remain in the service layer.
++
++## 8. Verification scope
++
++Targeted checks cover:
++
++- objective creation, uniqueness, date validation and project isolation;
++- revision creation, immutable history and no-op rejection;
++- approval preconditions and role separation;
++- metric target operators and aggregation;
++- measurement period/evidence validation;
++- independent verification and no self-verification;
++- achievement gating and explicit reopening;
++- dashboard treatment of unverified data;
++- additive migration 16 and upgrade from schema 15;
++- navigation mapping and project-scoped state key.
++
++The source archive does not include `.git` metadata. The live Windows checkout, browser rendering and full project regression remain unverified until the patch is applied and checked there.
++
++## 9. Explicit exclusions / follow-up
++
++- Internal audit programme and engagements (TASK 7.9.2).
++- Nonconformity and corrective-action workflow (TASK 7.9.3).
++- Management review snapshots and decisions (TASK 7.9.4).
++- Continual-improvement overview (TASK 7.9.5).
++- Metric-definition revisioning, scheduled reminders, external data connectors, numerator/denominator KPI builders and bounded evaluation windows.
++- Objective/metric deletion and full edit/deactivation UI for metrics.
++
++These exclusions are intentional; no claim is made that the complete Milestone 7.9 governance cycle is already delivered.
+diff --git a/docs/architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md b/docs/architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md
+new file mode 100644
+index 0000000..7898733
+--- /dev/null
++++ b/docs/architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md
+@@ -0,0 +1,160 @@
++# TASKS 7.9.2–7.9.5 — Governance Operations Implementation
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Status:** Implemented and targeted-tested on the supplied source snapshot; live checkout pending
++**Schema:** 17
++**Date:** 2026-12-04
++
++## 1. Purpose and integration boundary
++
++This document records the combined implementation of the remaining Milestone 7.9 product slices. It builds on TASK 7.9.1's objectives, metrics and measurements and reuses the existing `Project`, trusted `UserContext`, `AuditLogger`, risk, SoA, asset, control implementation, evidence and assessment-snapshot domains.
++
++The implementation adds no separate workflow engine, risk engine, evidence engine, analytics warehouse or external dependency. Service methods flush changes and audit events into the caller-owned transaction; they do not commit.
++
++## 2. TASK 7.9.2 — Risk-Based Internal Audit
++
++### Domain records
++
++- `InternalAuditProgram`: period, frequency, risk-based rationale, owner, coverage, revision and approval.
++- `InternalAuditEngagement`: objective, scope, criteria, method, planned/actual dates, lead auditor, lifecycle and versioned report snapshot.
++- `InternalAuditAssignment`: assigned auditor, role and independence assessment.
++- `InternalAuditCriterionResult`: one recorded result per criterion per engagement.
++- `InternalAuditFinding`: nonconformity, observation or improvement opportunity, with evidence and disposition.
++- `InternalAuditProgramCoverageLink` and `InternalAuditEngagementScopeLink`: normalized links to objectives, risks, assets, control implementations and SoA items.
++
++### Service lifecycle
++
++`InternalAuditService` provides programme creation/approval; engagement creation/approval/start; additional auditor assignment; criterion recording; finding creation/disposition; and report completion. Report completion increments `report_version` and freezes the engagement scope, criteria, method, criterion results and findings in `report_snapshot_json`.
++
++Known conflicts are blocked. The lead auditor cannot be the programme owner, engagement creator or owner of a linked scope record. Additional auditors must be active project members and cannot own or have created the audited scope. The engagement approver and report reviewer must be outside the audit team; the report reviewer must also be different from criterion/finding recorders. There is no override path for a known independence conflict.
++
++Evidence references are stored in `ISMSGovernanceEvidenceLink`, not only as JSON identifiers. Supported source types are `DOCUMENT`, `PASSAGE_EVIDENCE`, `ASSESSMENT_SNAPSHOT` and `CONTROL_EVIDENCE`; every source is resolved in the same project before insertion.
++
++### Important semantics
++
++- `AuditLog` is the technical application audit trail; it is not an internal audit engagement.
++- Completing an audit report does not close findings.
++- Nonconformity findings must be linked to a separately managed nonconformity record.
++- Observation/improvement-opportunity findings require a reviewer disposition before closure.
++- Changes after report completion do not rewrite the report snapshot.
++
++## 3. TASK 7.9.3 — Nonconformity & Corrective Actions
++
++### Domain records
++
++- `ISMSNonconformity`: unique project code, validated source, requirement, description, objective evidence, impact, severity, owner, correction, containment, cause analysis, status and closure metadata.
++- `ISMSCorrectiveAction`: one-to-many actions with owner, due date, implementation details, evidence and independent verification.
++- `ISMSGovernanceEvidenceLink`: normalized evidence references for nonconformities and corrective actions.
++
++### Supported sources
++
++- `MANUAL` (no source ID);
++- `INTERNAL_AUDIT_FINDING` (only a completed audit finding of type `NONCONFORMITY`, linked explicitly to the NC);
++- `EXISTING_FINDING`;
++- `ASSESSMENT_SNAPSHOT`;
++- `CONTROL_EFFECTIVENESS_REVIEW`.
++
++Every non-manual source is validated against the requested project. A unique source constraint prevents the same source record from creating multiple nonconformities in one project.
++
++### Lifecycle and separation of duties
++
++1. Register the NC and its requirement/evidence/source.
++2. Record immediate correction and containment.
++3. Record cause analysis.
++4. Create one or more corrective actions with owners and due dates.
++5. The assigned owner (or administrator) records implementation and evidence.
++6. A different authorized verifier records whether the action is effective.
++7. The NC closes only when all associated actions are independently verified effective.
++8. Failed effectiveness returns the NC to action planning; reopening a closed NC requires a documented rationale.
++
++Corrective actions are not `RiskTreatmentAction` records. A risk can be linked separately when a genuine relationship exists; the corrective-action lifecycle does not silently mutate risk state.
++
++## 4. TASK 7.9.4 — Management Review
++
++### Domain records
++
++- `ManagementReview`: period, scope, chair, meeting details, status, version and supersession link.
++- `ManagementReviewSnapshot`: schema version, capture timestamp, source fingerprint, immutable payload and completeness state.
++- `ManagementReviewDecision`: category, description, rationale, owner, due date and action status.
++- `ManagementReviewDecisionLink`: normalized links to objectives, risks, audit engagements, nonconformities and corrective actions.
++
++### Snapshot input set
++
++Schema version 1 captures project records for the selected review period:
++
++- objectives and their current revision/status;
++- objective measurements and verification state;
++- audit engagements and their report versions;
++- audit findings and dispositions;
++- nonconformities and corrective actions;
++- current risks;
++- latest SoA version and fingerprint;
++- control-effectiveness reviews;
++- assessment snapshots and their approval/effectiveness state.
++
++The canonical JSON payload is hashed with SHA-256. A later change to a source row or the selected review scope/period changes the fingerprint. Stale inputs block the hold/approval path until a new append-only snapshot is captured. Approved snapshots are never rewritten.
++
++Missing input categories are explicit. A partial snapshot can be approved only when the independent approver explicitly acknowledges the limitations; the acknowledgement is stored on the review and in its audit event. This does not silently convert missing inputs to zero or to a complete state.
++
++A review is prepared, held with meeting date/attendees/minutes, then approved by someone other than its creator and chair. At least one attributable decision/action is required. Decisions require an active project-member owner and due date and may be linked to source records before approval.
++
++## 5. TASK 7.9.5 — Continual Improvement Dashboard
++
++`GovernanceDashboardService` is a read-only aggregation over authoritative records and the existing objective dashboard. It returns:
++
++- objective status and metric performance;
++- audit programme/engagement counts, completion numerator/denominator and open improvement opportunities;
++- nonconformity status, corrective-action effectiveness numerator/denominator and overdue actions;
++- management-review counts, open decisions and overdue decisions;
++- source counts, as-of date and data-quality flags.
++
++Rates are `null` when no denominator exists. The dashboard does not report a zero-percent success rate when no actions/audits exist, and it does not calculate a composite compliance score or persist duplicate status.
++
++The Streamlit `ISMS Governance` page now contains operational sections for objectives, internal audit, nonconformity/CAPA, management review and improvement overview. Backend services remain authoritative for access checks and state transitions.
++
++## 6. Schema migration 17
++
++Migration 17 is additive and creates 14 tables:
++
++1. `internal_audit_programs`
++2. `internal_audit_engagements`
++3. `internal_audit_assignments`
++4. `internal_audit_criterion_results`
++5. `internal_audit_findings`
++6. `internal_audit_program_coverage_links`
++7. `internal_audit_engagement_scope_links`
++8. `isms_nonconformities`
++9. `isms_corrective_actions`
++10. `isms_management_reviews`
++11. `isms_management_review_snapshots`
++12. `isms_management_review_decisions`
++13. `isms_management_review_decision_links`
++14. `isms_governance_evidence_links`
++
++The migration includes project and parent foreign keys, unique constraints, lifecycle/type check constraints and query indexes. It does not rewrite existing risk, SoA, finding, audit-log or assessment records.
++
++## 7. Authorization matrix
++
++| Role | Manage audits / NC / CAPA / prepare review | Conduct audit | Approve audit / management review | Verify corrective action |
++|---|---:|---:|---:|---:|
++| ISMS Analyst | Yes | No | No | No |
++| ISMS Auditor | No | Yes | Yes | Yes |
++| Risk Owner | No | No | No | No |
++| Administrator | Yes | Yes | Yes | Yes |
++
++Assignment, ownership and four-eyes checks are additional to the role permission. Administrator permissions do not bypass the explicit self-review/self-verification rules.
++
++## 8. Deliberate limitations
++
++- No exception/bypass workflow for auditor-independence conflicts.
++- No automated audit scheduling, sampling engine, external auditor portal or AI audit conclusions.
++- No external ticketing integration or AI-only root-cause/closure decision.
++- The management-review input schema is fixed at version 1; arbitrary custom input definitions and external data sources are not supported.
++- No user-configurable rolling windows for dashboard rates.
++- Dashboard aggregates are visible in the workspace, but deep-link navigation from every KPI to its source record is not yet implemented.
++- Real Streamlit/browser acceptance is pending because Streamlit/browser tooling was not available in the preparation environment.
++
++## 9. Verification boundary
++
++Final targeted service/migration/authentication/project/navigation suite: **120 passed**. Python compilation passed. Full repository regression, Ruff and browser/Streamlit runtime acceptance were not completed. The combined patch was validated against a reconstructed source snapshot, not the live Windows checkout. See the completion report, test evidence, final acceptance matrix and residual-action register.
+diff --git a/docs/reports/MILESTONE_7_10_ACCEPTANCE_MATRIX.md b/docs/reports/MILESTONE_7_10_ACCEPTANCE_MATRIX.md
+new file mode 100644
+index 0000000..37ca752
+--- /dev/null
++++ b/docs/reports/MILESTONE_7_10_ACCEPTANCE_MATRIX.md
+@@ -0,0 +1,26 @@
++# Milestone 7.10 — Acceptance Matrix
++
++| Task | Deliverable | Evidence | Status | Limitation |
++|---|---|---|---|---|
++| 7.10.0 | Product architecture assessment | `TASK_7_10_0_PRODUCT_ARCHITECTURE_ASSESSMENT.md` | PASS (historical assessment) | Read-only assessment on reported source state |
++| 7.10.1 | Governance facade and UI boundary | `TASK_7_10_1_GOVERNANCE_FACADE_REPORT.md`; `tests/unit/governance/test_governance_facade.py` | IMPLEMENTED / TESTED | Streamlit runtime and browser not available |
++| 7.10.2 | Versioned document pipeline contract v1.0 | `TASK_7_10_2_AI_PIPELINE_CONTRACT_REPORT.md`; `tests/unit/ai/test_document_pipeline_contract.py` | IMPLEMENTED / TESTED | Existing per-stage commits retained; no persisted run ledger |
++| 7.10.3 | Twelve-workflow boundary contract inventory | `TASK_7_10_3_WORKFLOW_CONTRACTS_REPORT.md`; `tests/integration/workflow_contracts/` | IMPLEMENTED / PARTIAL VERIFICATION | 11 renderer-resolution checks skipped; not browser E2E |
++| 7.10.4 | Pydantic v2 model_copy cleanup | `TASK_7_10_4_PYDANTIC_V2_CLEANUP_REPORT.md`; `tests/unit/automation/test_pydantic_v2_model_copy.py` | IMPLEMENTED / TESTED | Ruff unavailable |
++
++## Aggregate verification
++
++- Python compilation of changed modules/tests: PASS.
++- Focused test suite: **193 passed, 11 skipped, 0 failed**.
++- Migration tests included in focused suite: PASS.
++- Existing governance, authentication, project, navigation, document-intelligence, passage-evidence and automation integration tests included: PASS.
++- Full repository regression: NOT RUN in this preparation environment.
++- Ruff: NOT RUN (not installed).
++- Streamlit renderer resolution: 11 SKIPPED (Streamlit not installed).
++- Browser acceptance: NOT RUN.
++- Database schema/migrations: unchanged by Milestone 7.10.
++- Commit/push: none.
++
++## Baseline provenance limitation
++
++The implementation patch was generated against a reconstructed source snapshot using the Library project archive plus the complete Milestone 7.9 source appendices. It is not proven byte-identical to the live Windows checkout described by TASK 7.10.0. The current checkout must run `git apply --check` before application; any conflict must be resolved against the actual working tree without destructive Git operations.
+diff --git a/docs/reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md b/docs/reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md
+new file mode 100644
+index 0000000..9ed033c
+--- /dev/null
++++ b/docs/reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md
+@@ -0,0 +1,68 @@
++# Milestone 7.10 — Implementation & Verification Report
++
++**Milestone:** Architecture Consolidation & Contract Hardening
++**Tasks:** 7.10.1–7.10.4
++**Schema baseline:** 17
++**Delivery mode:** source patch + documentation package; no commit/push
++
++## 1. Executive summary
++
++Implemented the four Milestone 7.10 slices against a reconstructed Milestone 7.9 source snapshot:
++
++1. Added an immutable governance facade and routed the two governance UI modules through it.
++2. Added a versioned document-intelligence pipeline contract (`1.0`) and adapters over the existing ingestion, indexing and passage-evidence services.
++3. Added a twelve-workflow boundary/registry contract suite with explicit service and page references.
++4. Replaced the identified Pydantic v2 deprecated `copy(update=...)` call with `model_copy(update=...)` and added semantics coverage.
++
++The implementation adds no schema migration, ORM model, database table, runtime dependency, worker, queue or external integration.
++
++## 2. Test results
++
++Compilation command:
++
++`python -m compileall -q src/iso_assistant/ai/pipeline src/iso_assistant/services/governance_facade.py src/iso_assistant/services/__init__.py ui/isms_governance.py ui/isms_governance_extended.py tests/unit/ai/test_document_pipeline_contract.py tests/unit/governance/test_governance_facade.py tests/unit/automation/test_pydantic_v2_model_copy.py tests/integration/workflow_contracts/test_workflow_contracts.py tests/integration/automation/test_iso_workflow.py`
++
++Result: PASS.
++
++Expanded focused test command:
++
++`PYTHONPATH=src:/mnt/data/work710/test_stubs python -m pytest -q tests/unit/governance tests/unit/ai/test_document_pipeline_contract.py tests/unit/automation/test_pydantic_v2_model_copy.py tests/integration/workflow_contracts tests/unit/test_migrations.py tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/ui/test_navigation_targets.py tests/unit/test_document_intelligence_service.py tests/unit/test_passage_evidence_service.py tests/integration/services/test_document_intelligence_service.py tests/integration/services/test_passage_evidence_service.py tests/integration/automation/test_iso_workflow.py --disable-warnings --maxfail=1`
++
++Result: **193 passed, 11 skipped in 20.93s, exit 0**.
++
++The test-only OpenAI import stub was placed outside the project at `/mnt/data/work710/test_stubs/openai/`; it rejects live client construction and is not included in the patch. No live provider call was made. Streamlit was not installed, causing 11 renderer-resolution checks to skip.
++
++The final patch was then applied to a fresh reconstruction of the same baseline and the focused suite was rerun from the patched tree: **193 passed, 11 skipped in 18.80s, exit 0**. This validates the patch artifact against the reconstructed baseline, not the live Windows checkout.
++
++## 3. Verification boundaries
++
++- Full repository regression: NOT RUN.
++- Ruff: NOT RUN; Ruff is not installed.
++- Streamlit renderer imports: SKIPPED because Streamlit is not installed.
++- Browser acceptance: NOT RUN.
++- Migration tests: included in focused run and passed; no migration files changed.
++- Production database: not accessed.
++
++## 4. Source snapshot provenance
++
++The available Library did not contain a byte-for-byte source export of the live Windows checkout. The working snapshot was reconstructed from `README.zip`, the full source appendices in `MILESTONE_7_9_COMPLETE_DELIVERY.zip`, and the uploaded current documentation archive. The source appendices restore the Milestone 7.9 implementation, but selected file sizes differ from the inventory in TASK 7.10.0. Therefore the generated patch is verified against this reconstructed snapshot only; compatibility with the live checkout is NOT VERIFIED.
++
++## 5. Database and security impact
++
++No ORM models or migration files were changed. The pipeline uses existing service authorization and project scoping. The governance facade passes caller-owned sessions and trusted contexts through unchanged. No production DB was accessed.
++
++## 6. Git disposition
++
++No user repository was accessed. No commit, push, reset, clean, checkout, restore or branch operation was performed. The patch is delivered for `git apply --check` against the live checkout before application.
++
++## 7. Source/test audit inventory
++
++The complete changed source and test file contents are provided in the delivery ZIP under `source_appendices/`. Paths, byte sizes and SHA-256 hashes are recorded in `MILESTONE_7_10_SOURCE_INVENTORY.md`. The complete documentation additions and updates are under `documentation/`.
++
++## 8. Detailed reports
++
++- `TASK_7_10_1_GOVERNANCE_FACADE_REPORT.md`
++- `TASK_7_10_2_AI_PIPELINE_CONTRACT_REPORT.md`
++- `TASK_7_10_3_WORKFLOW_CONTRACTS_REPORT.md`
++- `TASK_7_10_4_PYDANTIC_V2_CLEANUP_REPORT.md`
++- `MILESTONE_7_10_ACCEPTANCE_MATRIX.md`
+diff --git a/docs/reports/MILESTONE_7_10_SOURCE_INVENTORY.md b/docs/reports/MILESTONE_7_10_SOURCE_INVENTORY.md
+new file mode 100644
+index 0000000..944c2f3
+--- /dev/null
++++ b/docs/reports/MILESTONE_7_10_SOURCE_INVENTORY.md
+@@ -0,0 +1,16 @@
++# Milestone 7.10 Source/Test Inventory
++
++| Relative path | Bytes | SHA-256 |
++|---|---:|---|
++| `src/iso_assistant/ai/pipeline/__init__.py` | 850 | `1135d365567568c38d95f510fac3a63075a80b13c612527bab0a6669390a8808` |
++| `src/iso_assistant/ai/pipeline/contracts.py` | 4574 | `52fcd49d088f37128d3b36779ab53d704228253fd5897f2ce4a1e8cc0900a6dc` |
++| `src/iso_assistant/ai/pipeline/service.py` | 8635 | `260751022fae12135e7683c48a9a99b2d77f2a209e1978f9c18a5c4c0d4d636c` |
++| `src/iso_assistant/services/__init__.py` | 3534 | `0ea73348f0da5b4921d3c84e3ef2dc9aef6edf500486eb88878aad010922f117` |
++| `src/iso_assistant/services/governance_facade.py` | 2095 | `65688611f5a079de15c06dd9759b876d0ed90c8019aba1a51599dd05e511a002` |
++| `tests/integration/automation/test_iso_workflow.py` | 9096 | `1025b57fc0aa400d2dbd22650450c12e20e501c524173d54ff26045dd2c3637a` |
++| `tests/integration/workflow_contracts/test_workflow_contracts.py` | 5198 | `25dbb119a72b3572fb7f04609a6a484a59944384e7a524899b80b37daf7a3a10` |
++| `tests/unit/ai/test_document_pipeline_contract.py` | 5155 | `09e897c5b25b7a5fb99e960dccf56eb53d7011f6f0c662eb07e27660f482b8fd` |
++| `tests/unit/automation/test_pydantic_v2_model_copy.py` | 653 | `5af0018026f5cf0062330f014d7a908dc1b036971b51bc62213e5baa4b065094` |
++| `tests/unit/governance/test_governance_facade.py` | 1822 | `d5e8feb8617d9ca3aed63f8999c5de5f42d953bcc116abdcb5ae467f887c1018` |
++| `ui/isms_governance.py` | 17801 | `f750da6bf9cbc281c0001f72dc949a5fa54a09071811f9d456d90c2ecdcb0454` |
++| `ui/isms_governance_extended.py` | 25984 | `9a20d1814a03b8e6e9e02fdb5c55918c0027ccd08aba2f47b2ceeedf26f07848` |
+diff --git a/docs/reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md b/docs/reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md
+new file mode 100644
+index 0000000..30266b0
+--- /dev/null
++++ b/docs/reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md
+@@ -0,0 +1,22 @@
++# Milestone 7.9 — Final Acceptance Matrix
++
++**Date:** 2026-12-04
++**Evidence basis:** supplied source snapshot plus combined TASK 7.9.1–7.9.6 implementation
++**Overall disposition:** IMPLEMENTED / PASS WITH LIMITATIONS ON SNAPSHOT — LIVE CHECKOUT PENDING
++
++| ID | Acceptance criterion | Evidence | Snapshot result | Limitation |
++|---|---|---|---|---|
++| AC-01 | Objectives are owned, measurable, versioned and reproducible. | TASK 7.9.1 service tests; objective revisions and metric/measurement records. | PASS | Live checkout not yet applied. |
++| AC-02 | Measurements preserve source, period, verification and deterministic evaluation; missing data is not zero. | Objective measurement tests; dashboard null semantics. | PASS | No configurable rolling aggregation window. |
++| AC-03 | Internal audits preserve programme, period, rationale, scope, criteria, method, auditors, independence, results and report. | Internal audit service and end-to-end journey tests; migration 17. | PASS | No independence exception workflow, scheduled recurrence or browser acceptance. |
++| AC-04 | Nonconformities preserve source, requirement, evidence, correction and containment. | NC source validation, normalized evidence links and end-to-end audit-finding-to-NC test. | PASS | Supported sources are limited to manual, audit finding, existing Finding, AssessmentSnapshot and ControlEffectivenessReview. |
++| AC-05 | Corrective actions preserve cause analysis, owner, due date, implementation evidence and independent effectiveness. | CAPA lifecycle tests; failed/effective verification paths; automatic closure and transaction tests. | PASS | No external ticketing integration. |
++| AC-06 | Management-review snapshots are versioned, stale-aware and decisions are attributable. | Snapshot freshness, partial acknowledgement, held/approved lifecycle, decision-link tests. | PASS | Fixed schema-v1 input set; no custom input checklist. |
++| AC-07 | New governance domains link to existing ISMS records without duplicating risk/evidence state. | Normalized audit scope/coverage, evidence links, decision links, source-validated NC records. | PASS | Dashboard does not yet provide deep-link navigation for every aggregate. |
++| AC-08 | Trusted context, least privilege, project isolation, independence and transactionally consistent audit events are enforced. | Permission matrix, cross-project source checks, reviewer/self-verification tests and rollback test. | PASS | No separate penetration test or full browser security run. |
++| AC-09 | Audit reports and management-review snapshots preserve source versions/fingerprints and limitations. | Immutable report snapshot test; management-review SHA-256 fingerprint and stale-source test. | PASS | Export/render integration with existing report export service is not implemented in this slice. |
++| AC-10 | Agreed end-to-end journey and regression checks pass; unexecuted checks are not represented as verified. | Final targeted suite: 122 passed; Python compilation passed; migration 17 fresh/upgrade tests passed. | PASS WITH LIMITATIONS | Full suite timed out on an earlier intermediate build; Streamlit/browser/Ruff/live-checkout checks remain pending. |
++
++## Release gate decision
++
++The integrated implementation is accepted as a complete source-snapshot delivery with limitations. It is **not yet accepted on the live Windows working tree**. The combined patch must pass `git apply --check` in the user's actual checkout, targeted tests must pass there, the application must start and apply migration 17 successfully against a backed-up database, and the UI journey must be exercised before live acceptance or commit/push.
+diff --git a/docs/reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md b/docs/reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md
+new file mode 100644
+index 0000000..6f520b2
+--- /dev/null
++++ b/docs/reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md
+@@ -0,0 +1,26 @@
++# Milestone 7.9 — Residual Actions
++
++**Date:** 2026-12-04
++**Disposition:** Open; do not treat as completed by the source-snapshot package.
++
++| ID | Residual action | Priority | Closure evidence |
++|---|---|---|---|
++| R-01 | Run combined patch `git apply --check` against the current Windows checkout and confirm it preserves all pre-existing working-tree changes. | Critical | Exact branch/HEAD, `git status --short`, apply-check exit code 0. |
++| R-02 | Apply the combined patch only after R-01 passes; inspect diff and verify migration 17 is additive. | Critical | Post-apply `git diff --check`, expected file list and no unrelated overwrite. |
++| R-03 | Back up the actual application database and verify migration 16 → 17 on a copy before first application startup. | Critical | Backup identifier/hash, migration result, SQLite integrity and FK checks. |
++| R-04 | Run final targeted tests in the live Windows environment. | High | 122+ relevant tests pass on the live checkout; record exact command and exit code. |
++| R-05 | Run full repository regression at the agreed milestone/release gate. | High | Full pytest summary with collected/passed/failed/skipped counts and exit code. |
++| R-06 | Run Ruff in the project's configured environment. | Medium | Ruff command and clean result or explicit findings. |
++| R-07 | Run real Streamlit acceptance for objectives, audit plan/engagement, finding disposition, CAPA verification, management review and dashboard; test project switching and RBAC. | High | Screenshots/logs or a signed manual acceptance record; no UI exception. |
++| R-08 | Add dashboard source drill-down/deep links and consider configurable management-review inputs. | Medium | Approved product decision and implementation evidence. |
++| R-09 | Decide whether an auditor-independence exception process is required; current behavior is fail-closed with no bypass. | Medium | Explicit policy decision; if exceptions are approved, implement a separately authorized, auditable workflow. |
++| R-10 | Consider integration with existing report snapshot/export services for audit and management-review outputs. | Medium | Versioned export tests proving rendered output comes from retained snapshots. |
++
++## Scope exclusions / not defects by themselves
++
++- No automated scheduling, external auditor portal, external ticketing, AI approval or AI-only root-cause decisions.
++- No new analytics warehouse or composite compliance score.
++- No live LLM/provider integration is required for these workflows.
++- Milestone 7.8 residual actions remain governed by the 7.8 residual register and are not closed by Milestone 7.9.
++
++No commit or push is authorized by this register.
+diff --git a/docs/reports/TASK_7_10_1_GOVERNANCE_FACADE_REPORT.md b/docs/reports/TASK_7_10_1_GOVERNANCE_FACADE_REPORT.md
+new file mode 100644
+index 0000000..c611d3e
+--- /dev/null
++++ b/docs/reports/TASK_7_10_1_GOVERNANCE_FACADE_REPORT.md
+@@ -0,0 +1,41 @@
++# TASK 7.10.1 — Governance Facade Completion Report
++
++**Status:** IMPLEMENTED — focused verification passed
++**Scope:** ISMS governance service boundary only
++**Database/schema:** unchanged
++
++## 1. Changes
++
++- Added `src/iso_assistant/services/governance_facade.py`.
++- Added immutable `GovernanceServiceFacade` with explicit domains: objectives, internal audits, corrective actions, management reviews and dashboard.
++- Added canonical `governance_services` instance and `get_governance_services()` accessor.
++- Exported the facade from `services/__init__.py`.
++- Updated `ui/isms_governance.py` and `ui/isms_governance_extended.py` to access the existing services through the facade.
++- Retained the old individual service exports for compatibility.
++
++## 2. Architectural behavior
++
++The facade is a composition boundary, not a replacement implementation. It does not create SQLAlchemy sessions, move transactions, construct trusted contexts or duplicate domain rules. Existing services continue to enforce authorization, project access, validation and audit logging. Callers continue to supply the existing DB session and trusted context.
++
++## 3. Tests
++
++New tests:
++- `tests/unit/governance/test_governance_facade.py` — canonical identity, explicit service mapping, public operation availability and immutability.
++
++Verification command was part of the expanded focused run:
++
++`PYTHONPATH=src:/mnt/data/work710/test_stubs python -m pytest -q tests/unit/governance tests/unit/ai/test_document_pipeline_contract.py tests/unit/automation/test_pydantic_v2_model_copy.py tests/integration/workflow_contracts tests/unit/test_migrations.py tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/ui/test_navigation_targets.py tests/unit/test_document_intelligence_service.py tests/unit/test_passage_evidence_service.py tests/integration/services/test_document_intelligence_service.py tests/integration/services/test_passage_evidence_service.py tests/integration/automation/test_iso_workflow.py --disable-warnings --maxfail=1`
++
++Expanded run result: **193 passed, 11 skipped, exit 0**. Streamlit renderer tests account for the 11 skips in this environment.
++
++`compileall` for all changed Python files: PASS.
++
++## 4. Limitations
++
++- Streamlit was unavailable in the preparation environment, so importing and rendering the two UI pages at runtime was not verified. Both pages passed Python compilation.
++- Ruff was unavailable.
++- No browser acceptance was performed.
++
++## 5. Safety
++
++No ORM model, migration, database, dependency, configuration or unrelated service behavior was changed. No commit or push was created. The patch is based on a reconstructed 7.9 source snapshot; live-checkout `git apply --check` remains required.
+diff --git a/docs/reports/TASK_7_10_2_AI_PIPELINE_CONTRACT_REPORT.md b/docs/reports/TASK_7_10_2_AI_PIPELINE_CONTRACT_REPORT.md
+new file mode 100644
+index 0000000..10178a5
+--- /dev/null
++++ b/docs/reports/TASK_7_10_2_AI_PIPELINE_CONTRACT_REPORT.md
+@@ -0,0 +1,43 @@
++# TASK 7.10.2 — Versioned AI Pipeline Contract Completion Report
++
++**Status:** IMPLEMENTED — focused verification passed
++**Contract version:** `1.0`
++**Database/schema:** unchanged
++
++## 1. Changes
++
++Added:
++- `src/iso_assistant/ai/pipeline/contracts.py`
++- `src/iso_assistant/ai/pipeline/service.py`
++- `src/iso_assistant/ai/pipeline/__init__.py`
++- `tests/unit/ai/test_document_pipeline_contract.py`
++
++## 2. Public contract
++
++`DOCUMENT_PIPELINE_CONTRACT_VERSION` is `1.0`. The public API includes `DocumentPipelineRequest`, `DocumentIndexRequest`, `PassageEvidenceRequest`, `PipelineStageError`, `PipelineStageResult`, `DocumentPipelineResult` and `DocumentPipelineService`.
++
++Stages map to existing services:
++
++- INGESTION → `DocumentService.ingest_document`.
++- INDEXING → `DocumentIntelligenceService.process_document`; this existing operation performs classification, section detection and passage segmentation/indexing.
++- EVIDENCE → `PassageEvidenceService.create_from_passage`; optional control IDs are associated through the existing passage-evidence behavior.
++
++## 3. Partial completion and retry
++
++Ingestion and indexing retain their existing transaction boundaries. If ingestion succeeds and indexing fails, the result is PARTIAL and contains the persisted document ID. The caller can retry indexing with `DocumentIndexRequest` and does not need to re-upload the file. A post-commit ingestion refresh failure also preserves the known document ID and reports PARTIAL.
++
++The adapter does not automatically retry ingestion. Duplicate detection remains authoritative in `DocumentService`. Evidence creation is explicit; the existing service continues to validate stored passage provenance and project scope.
++
++## 4. Error handling
++
++Structured errors use stable categories and safe generic messages. Exception text, absolute paths, document contents and provider payloads are not returned. Provider failures are marked retryable; no automatic retry is performed.
++
++## 5. Tests
++
++New tests cover contract version, validation, excluded content serialization, successful ingestion/indexing, partial result after indexing failure, failed ingestion, safe error messages and evidence/control-link delegation.
++
++Expanded focused suite: **193 passed, 11 skipped, exit 0**. Python compilation: PASS.
++
++## 6. Limitations
++
++The contract adapter is synchronous and uses existing stage-level commits. It does not persist a separate pipeline-run record, add a chunking engine or run live AI provider calls. Streamlit/browser acceptance and Ruff were unavailable. No DB migration or reprocessing of existing documents is included.
+diff --git a/docs/reports/TASK_7_10_3_WORKFLOW_CONTRACTS_REPORT.md b/docs/reports/TASK_7_10_3_WORKFLOW_CONTRACTS_REPORT.md
+new file mode 100644
+index 0000000..fa95817
+--- /dev/null
++++ b/docs/reports/TASK_7_10_3_WORKFLOW_CONTRACTS_REPORT.md
+@@ -0,0 +1,29 @@
++# TASK 7.10.3 — Workflow Contract Coverage Report
++
++**Status:** IMPLEMENTED — boundary suite passed with environment skips
++**Workflow inventory:** 12
++
++## 1. Changes
++
++Added `tests/integration/workflow_contracts/test_workflow_contracts.py` and the corresponding architecture matrix in `docs/architecture/TASK_7_10_3_WORKFLOW_CONTRACTS.md`.
++
++## 2. Coverage
++
++The suite inventories all twelve workflows from TASK 7.10.0. Each entry binds a named workflow to a concrete service symbol and, where applicable, a page label in `MAIN_PAGE_TARGETS`. Tests verify:
++
++- the backend module imports and the service symbol is callable;
++- the page target is present and its module file exists;
++- the shared `execute_page` boundary handles success and controlled page failure;
++- actual Streamlit renderer resolution is attempted when Streamlit is installed.
++
++## 3. Verification
++
++Expanded focused suite: **193 passed, 11 skipped, exit 0**. The 11 skipped tests are the per-page Streamlit renderer-resolution checks because Streamlit is not installed in the preparation environment.
++
++Existing navigation tests passed, including the assertion that `run_app` dispatches pages through `resolve_renderer` and `execute_page`.
++
++## 4. Interpretation and limitations
++
++This is a workflow boundary/registry contract suite, not browser-level end-to-end acceptance. It verifies that each workflow has a concrete service boundary and page-module reference, but it does not execute all twelve complete business journeys against persisted test data or exercise a browser. The report intentionally does not mark browser acceptance as PASS.
++
++A follow-up browser acceptance pass should be run in the project's normal Windows virtual environment where Streamlit and browser tooling are available. No database or source business logic was changed by this task.
+diff --git a/docs/reports/TASK_7_10_4_PYDANTIC_V2_CLEANUP_REPORT.md b/docs/reports/TASK_7_10_4_PYDANTIC_V2_CLEANUP_REPORT.md
+new file mode 100644
+index 0000000..e301b82
+--- /dev/null
++++ b/docs/reports/TASK_7_10_4_PYDANTIC_V2_CLEANUP_REPORT.md
+@@ -0,0 +1,24 @@
++# TASK 7.10.4 — Pydantic v2 Cleanup Completion Report
++
++**Status:** IMPLEMENTED — focused verification passed
++
++## 1. Changes
++
++Replaced the identified deprecated call in `tests/integration/automation/test_iso_workflow.py`:
++
++- Before: `definition.copy(update={"nodes": tuple(nodes)})`
++- After: `definition.model_copy(update={"nodes": tuple(nodes)})`
++
++Added `tests/unit/automation/test_pydantic_v2_model_copy.py` to verify that the copied object retains its type, the updated field is applied and the original model remains unchanged.
++
++## 2. Scope check
++
++A repository search for `.copy(update=...)` after the change found no remaining matches in `src/` or `tests/`. Ordinary Python `.copy()` usages were not modified.
++
++## 3. Verification
++
++The automation workflow integration test and model-copy unit test passed in the expanded focused run. Aggregate result: **193 passed, 11 skipped, exit 0**.
++
++## 4. Limitations
++
++The container did not have Ruff installed, so a Ruff warning scan was not performed. No Pydantic upgrade, dependency change, model-field change or business-logic change was made.
+diff --git a/docs/reports/TASK_7_9_1_COMPLETION_REPORT.md b/docs/reports/TASK_7_9_1_COMPLETION_REPORT.md
+new file mode 100644
+index 0000000..3256f83
+--- /dev/null
++++ b/docs/reports/TASK_7_9_1_COMPLETION_REPORT.md
+@@ -0,0 +1,169 @@
++# TASK 7.9.1 — ISMS Objectives & Measurement Foundation
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Task status:** IMPLEMENTED AND TARGETED-TESTED ON SUPPLIED SOURCE SNAPSHOT — LIVE CHECKOUT VERIFICATION PENDING
++**Date:** 2026-12-04
++**Schema version:** 16
++**Commit / push:** Not performed
++
++---
++
++## 1. Executive summary
++
++Implemented the first functional slice of Milestone 7.9: project-scoped ISMS objectives, immutable objective content revisions, KPI/metric definitions, append-only measurements, independent approval/verification, links to existing ISMS records, performance evaluation and a Streamlit workspace.
++
++The implementation is based on the user-provided `docs(3).zip` project snapshot (15,457,104 bytes). That archive contains source, tests, UI and documentation but no `.git` metadata. Therefore, this report does **not** claim that the source archive is byte-identical to the current Windows working tree or that the patch has already been applied there.
++
++The implementation intentionally does not attempt to deliver the entire Milestone 7.9. Internal audits, nonconformities/corrective actions, management reviews and the cross-domain continual-improvement overview remain subsequent tasks.
++
++## 2. Delivered capabilities
++
++### 2.1 Objectives
++
++- Project-unique objective codes, title, description, intended outcome and scope.
++- Active project-member owner validation.
++- Priority and explicit lifecycle (`DRAFT`, `ACTIVE`, `ON_HOLD`, `ACHIEVED`, `CANCELLED`).
++- Start and due dates with validation.
++- Immutable revision snapshots; initial revision 1 and incremented content revisions.
++- No-op edits rejected; closed objectives cannot be edited.
++- Approval requires an owner, due date and at least one active metric.
++- Approver must differ from both creator and owner.
++
++### 2.2 Metrics and measurements
++
++- Metric definitions with unit, optional baseline, target, target operator, frequency and aggregation.
++- Supported target operators: `AT_LEAST`, `AT_MOST`, `EQUALS`.
++- Supported aggregation: `LATEST`, `AVERAGE`, `SUM`, `MIN`, `MAX` over retained independently verified measurements.
++- Append-only measurement history with declared reporting period, source, notes and optional evidence document IDs.
++- Evidence documents must belong to the same project.
++- Observation date must fall within the declared measurement period.
++- Non-finite values are rejected.
++
++### 2.3 Review and evaluation
++
++- Objective approval and measurement verification use a separate reviewer permission.
++- A measurement recorder cannot verify their own measurement, including when the recorder is an administrator.
++- Unverified measurements remain visible but are excluded from performance and dashboard calculations.
++- An objective cannot be marked `ACHIEVED` unless every active metric has verified on-target data.
++- Objective reopen is explicit and audited.
++- Dashboard distinguishes no verified data from off-target performance; missing values are never silently treated as zero.
++
++### 2.4 Traceability and UI
++
++- Objectives can link to project-scoped assets, risks, gap assessments, SoA items and documents, or global ISO controls.
++- All writes create `AuditLog` events in the caller's transaction.
++- Added an `ISMS Governance` workspace to existing navigation and dispatch.
++- UI includes objective creation, reviewer approval, metric definition, measurement recording, independent verification, revision history, measurement history and record linking.
++
++## 3. Persistence
++
++Added schema migration **16 — `isms_objectives_and_measurements`**. It creates five additive tables:
++
++1. `isms_objectives`
++2. `isms_objective_revisions`
++3. `isms_objective_metrics`
++4. `isms_objective_measurements`
++5. `isms_objective_links`
++
++The migration is idempotent and non-destructive. It adds foreign keys, uniqueness constraints, check constraints and project-scoped indexes. No existing records are rewritten.
++
++## 4. Security and transaction boundaries
++
++- Every service operation revalidates the trusted session.
++- Reads require `VIEW_PROJECT`; writes require `MANAGE_ISMS_GOVERNANCE`; approval/verification require `REVIEW_ISMS_GOVERNANCE`.
++- Analyst receives the management permission; Auditor receives the review permission; Administrator retains all permissions.
++- Project ID is included in all objective/metric/measurement queries.
++- Nested IDs are validated against the requested project.
++- Service methods flush but do not commit. The caller owns the transaction, so business records and audit events commit or roll back together.
++- No new runtime dependency was introduced.
++
++## 5. Files changed
++
++### New application files
++
++- `src/iso_assistant/governance/__init__.py`
++- `src/iso_assistant/governance/contracts.py`
++- `src/iso_assistant/governance/errors.py`
++- `src/iso_assistant/services/isms_governance_service.py`
++- `ui/isms_governance.py`
++- `tests/unit/governance/__init__.py`
++- `tests/unit/governance/test_isms_governance_service.py`
++
++### Modified application files
++
++- `src/iso_assistant/db/models.py`
++- `src/iso_assistant/db/migrations.py`
++- `src/iso_assistant/constants.py`
++- `src/iso_assistant/services/__init__.py`
++- `ui/navigation.py`
++- `ui/auth.py`
++- `tests/unit/test_migrations.py`
++- `tests/unit/ui/test_navigation_targets.py`
++
++### New / updated documentation
++
++- `docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md`
++- `docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md`
++- `docs/MILESTONE_7_9_PRODUCT_ROADMAP.md`
++- `docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md`
++- `docs/reports/TASK_7_9_1_COMPLETION_REPORT.md`
++- `docs/reports/TASK_7_9_1_TEST_EVIDENCE.md`
++- `docs/reports/TASK_7_9_1_SHA256SUMS.txt`
++- `docs/reports/TASK_7_9_1_SHA256SUMS.txt`
++- `docs/DOCUMENTATION_INDEX.md`
++
++The delivery ZIP also contains full copies of every created or modified Python source/test file as audit appendices, and the exact patch contains the complete additions and modifications.
++
++## 6. Verification results
++
++**Targeted regression command:**
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/governance/test_isms_governance_service.py tests/unit/test_migrations.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++**Result:** 108 passed, exit code 0 (20.88 seconds on the final run before documentation-only report generation; 108 tests collected).
++
++Covered:
++
++- authentication and project service regression;
++- objective creation, validation, duplicate codes and project isolation;
++- revision history and no-op revision rejection;
++- approval preconditions and four-eyes separation;
++- metric target rules and aggregation;
++- evidence project isolation and link validation;
++- measurement period validation, independent verification and self-verification rejection;
++- achievement gating and reopening;
++- dashboard exclusion of unverified measurements;
++- migration 16 on fresh schema and upgrade from schema 15;
++- navigation mapping and project-scoped state keys.
++
++**Syntax check:** `python -m compileall -q ...` — PASS on all new/modified Python modules. Runtime: Python 3.13.5.
++
++### Environment limitations
++
++- The execution container does not have the OpenAI SDK installed. A temporary, external test stub was placed outside the repository solely to satisfy the existing eager `services` package import. No OpenAI provider behavior was tested or changed.
++- Streamlit and Ruff are not installed in the execution container. UI source passed Python compilation and navigation mapping tests, but no Streamlit runtime/browser test was performed. Ruff was not run.
++- Full pytest was not run.
++- The source archive has no Git metadata; live branch/HEAD, live working-tree preservation and `git apply --check` against the user's Windows checkout remain to be verified after delivery.
++
++## 7. Known limitations and follow-up
++
++- Metric-definition revisioning is not yet implemented; objective content revisions are implemented.
++- Aggregation is across all retained verified measurements for a metric, not a configurable rolling/reporting window.
++- Metric update/deactivation workflow and objective deletion are intentionally not provided in this slice.
++- Evidence is linked by existing project document IDs; this task does not add evidence upload or passage-evidence creation.
++- No automated schedule/reminder or external measurement connector is included.
++- TASK 7.9.2–7.9.5 remain planned: internal audit, corrective action, management review and continual-improvement overview.
++- Milestone 7.8 residual actions remain governed by its own residual-action register and are not closed by this task.
++
++## 8. Git and delivery disposition
++
++No commit, push, reset, clean, checkout, stash, rebase or branch switch was performed during patch preparation. No dependency was installed or updated. The patch is intended for manual application only after the user verifies its applicability in the live working tree.
++
++## 9. Final disposition
++
++**TASK 7.9.1: IMPLEMENTED AND TARGETED-TESTED ON THE SUPPLIED SOURCE SNAPSHOT.**
++
++**Live application acceptance: PENDING.** The user should run `git apply --check` in the current Windows checkout, review `git status --short`, then apply the patch only if the check passes. Do not commit or push until the live application and acceptance checks have been reviewed.
+diff --git a/docs/reports/TASK_7_9_1_SHA256SUMS.txt b/docs/reports/TASK_7_9_1_SHA256SUMS.txt
+new file mode 100644
+index 0000000..e96534e
+--- /dev/null
++++ b/docs/reports/TASK_7_9_1_SHA256SUMS.txt
+@@ -0,0 +1,26 @@
++# TASK 7.9.1 SHA-256 manifest
++
++Format: SHA256  SIZE_BYTES  REPOSITORY_PATH
++
++1447b6b233c4e7afa61493466eb4a960ce0361d611bdc1ddb71648ab4944bbde  117846  src/iso_assistant/db/models.py
++5a763b253080bdac614adcc9296447c1834411eb9c83b28f57c41f06a60aade1  74103  src/iso_assistant/db/migrations.py
++f8f29697d34c1ebcb33fcaf9f225ad479487f30b04b2111b8eb3c4a43fd28e17  15944  src/iso_assistant/constants.py
++047691d905161bd6fd789d12fa836665d9c267a43033d675c8a8bfc1a20553b4  2841  src/iso_assistant/services/__init__.py
++7893136ac72becb9ca865139177778c0a098a6b9f28bdb80634003520c10617f  35166  src/iso_assistant/services/isms_governance_service.py
++17abc20e3ac4942785fcd5919df8fecd3160ae7bd460c6bbdc6c3d4d59220c51  838  src/iso_assistant/governance/__init__.py
++f177e7774e99c58dbadf3ca4619892d934ffbaaeb312c0cd951b5407f77310f6  2300  src/iso_assistant/governance/contracts.py
++00fbfdb5456f633db43df80049b188080fa8bda2bf86f1a3bf8830173bc65307  697  src/iso_assistant/governance/errors.py
++3c7c55ef13e8140a0b8c4242f0feb0fc863f1331d88764bd8a2b8734c941eb85  32314  ui/auth.py
++82514bed432a82bb8043393d686578e33f1da3142e07eb173557dae0b68100b3  4322  ui/navigation.py
++f532751f184aaf42f251036c2d56b777e2ff1511876117e73043bfe98bfd2430  17573  ui/isms_governance.py
++4546c06d8f45e5258d160d7f51bfe8b90396b39278194892b08573b7e295d3cb  4388  tests/unit/test_migrations.py
++597b9187c3514c6231cd6e29d2c38b57efcdaad853aa032f23d136e7fd8c7953  5019  tests/unit/ui/test_navigation_targets.py
++7ec7a7965216ab41094e128ba40cc880c6fd4a6d737162daa1fe451945cf55c5  37  tests/unit/governance/__init__.py
++c177949faba64dd60f26b1ccfaf3b36673d396a69a9032ea95378b59eea6e754  17252  tests/unit/governance/test_isms_governance_service.py
++3abf25b13e4bb9fe3e36417d6de72c0a1e86335990300a7162ffbf77b56e22ee  6021  docs/DOCUMENTATION_INDEX.md
++e443ee0567f7f2d9e4dd0cce38f6d7c35fa6524e804cabc9412cf318156a9d9b  13268  docs/MILESTONE_7_9_PRODUCT_ROADMAP.md
++6527fafd31e819f9e235adc3b63e6797e8d3326bfb83971318c3eb67433c9e19  29856  docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md
++2bb7da9cd228a7d49d776a31361050e32ff42ac5f5471f8a5487695bc718a1f6  7785  docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md
++6d53c663e5d341b586cdf7d9a43a14a983b7564ee69bff6d6826e7b7b433eb94  6542  docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md
++9812ba5a0fd9a571f8d776f9b7a4e29e491fff9f31c6157e376df16e35ee3a73  9368  docs/reports/TASK_7_9_1_COMPLETION_REPORT.md
++5b3b2cbe2830a259bc4244f68b46d565a288ab1c60497e0f1ea6e1b58bc69964  2857  docs/reports/TASK_7_9_1_TEST_EVIDENCE.md
+diff --git a/docs/reports/TASK_7_9_1_TEST_EVIDENCE.md b/docs/reports/TASK_7_9_1_TEST_EVIDENCE.md
+new file mode 100644
+index 0000000..11b0f13
+--- /dev/null
++++ b/docs/reports/TASK_7_9_1_TEST_EVIDENCE.md
+@@ -0,0 +1,65 @@
++# TASK 7.9.1 — Targeted Test Evidence
++
++**Runtime:** Python 3.13.5
++**Test runner:** pytest
++**Final targeted run:** 108 passed, exit code 0
++**Full regression:** NOT RUN
++
++## Command
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/governance/test_isms_governance_service.py tests/unit/test_migrations.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++## Result
++
++```text
++........................................................................ [ 66%]
++....................................                                     [100%]
++108 passed in 19.04s
++```
++
++## Covered test modules
++
++- `tests/unit/test_authentication.py`
++- `tests/unit/services/test_project_service.py`
++- `tests/unit/governance/test_isms_governance_service.py`
++- `tests/unit/test_migrations.py`
++- `tests/unit/ui/test_navigation_targets.py`
++
++## New governance test scenarios
++
++- Project-scoped objective creation and audit event.
++- Invalid date range and duplicate objective code rejection.
++- Approval requires an owner, due date and active metric.
++- Creator/owner cannot approve their own objective.
++- Measurements do not count until independently verified.
++- Administrator cannot self-verify a measurement they recorded.
++- Objective achievement requires verified on-target measurements.
++- Cross-project objective lookup rejection.
++- Read/write permission separation.
++- Explicit reopen transition.
++- Dashboard does not count unverified data as off-target or zero.
++- Metric aggregation uses all verified records as configured.
++- Objective links validate target existence and record provenance.
++- Evidence documents from another project are rejected.
++- Objective updates create immutable revisions; no-op updates do not.
++- Caller rollback removes objective, revision and audit event together.
++
++## Migration checks
++
++- Fresh schema migration reaches version 16 and creates all five governance tables.
++- Existing schema version 15 upgrades by applying migration 16 only.
++- SQLite integrity check passes after migration.
++
++## Additional checks
++
++- `python -m compileall -q` over new and modified Python modules: PASS.
++- Navigation mapping unit tests: included in the 108 passing tests.
++- Ruff: NOT RUN (not installed in execution container).
++- Streamlit runtime/browser tests: NOT RUN (Streamlit not installed in execution container).
++- Full pytest: NOT RUN by design for this delivery stage.
++
++## Test environment caveat
++
++The container lacks the OpenAI SDK, while the repository's `services` package eagerly imports its OpenAI adapter. The test process used a temporary stub module located outside the repository (`/mnt/data/m79_test_stubs/openai.py`) to allow import-time collection. The stub does not implement provider behavior and no OpenAI functionality was exercised.
+diff --git a/docs/reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md b/docs/reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md
+new file mode 100644
+index 0000000..d66f732
+--- /dev/null
++++ b/docs/reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md
+@@ -0,0 +1,158 @@
++# TASKS 7.9.2–7.9.6 — Integrated Completion Report
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Tasks:** 7.9.2 Internal Audit · 7.9.3 Nonconformity & CAPA · 7.9.4 Management Review · 7.9.5 Continual Improvement Dashboard · 7.9.6 End-to-End Acceptance
++**Status:** IMPLEMENTED AND TARGETED-TESTED ON SUPPLIED SOURCE SNAPSHOT — LIVE CHECKOUT VERIFICATION PENDING
++**Date:** 2026-12-04
++**Schema version:** 17
++**Commit / push:** Not performed
++
++---
++
++## 1. Executive summary
++
++Implemented the remaining Milestone 7.9 governance capabilities as one integrated delivery package and combined them with the previously prepared TASK 7.9.1 objectives/measurement foundation. The result is one patch and one delivery ZIP covering TASKS 7.9.1–7.9.6.
++
++The implementation delivers risk-based internal-audit programmes and engagements, findings and report snapshots; source-linked nonconformities and corrective actions with independent effectiveness verification; immutable management-review input snapshots and attributable decisions; and a read-only continual-improvement dashboard. The UI is integrated into the existing `ISMS Governance` workspace. Schema migration 17 adds the remaining governance tables.
++
++**Important provenance boundary:** the implementation is based on the user-provided `docs(3).zip` source snapshot (15,457,104 bytes), overlaid with the TASK 7.9.1 implementation and reconstructed root metadata from the previously supplied `README.zip`. The source archive does not contain `.git` metadata. This package is not claimed to be byte-identical to the current Windows working tree and has not been applied to that live checkout.
++
++## 2. Delivered scope
++
++### 2.1 TASK 7.9.2 — Risk-Based Internal Audit
++
++- Risk-based programme with period, frequency, rationale, owner, approval and normalized coverage links.
++- Engagement with objective, scope, criteria, method, planned/actual dates and lead auditor.
++- Additional auditor assignments with active-membership and known ownership-conflict checks.
++- Four-eyes approval; approver and report reviewer must be outside the audit team.
++- Criterion results and project-validated normalized evidence links.
++- Findings classified as nonconformity, observation or improvement opportunity; reviewer disposition for non-NC findings.
++- Versioned immutable report snapshot. Later finding disposition or NC linkage does not rewrite the completed report.
++
++### 2.2 TASK 7.9.3 — Nonconformity & Corrective Actions
++
++- NC source validation for manual registration, completed internal-audit NC findings, existing Findings, AssessmentSnapshots and ControlEffectivenessReviews.
++- Explicit correction/containment and cause-analysis records.
++- One-to-many corrective actions with owner, due date, implementation notes and normalized evidence links.
++- Independent effectiveness verification; verifier must differ from creator, owner and implementer.
++- Failed effectiveness returns the NC to action planning. NC closure occurs only after every associated action is independently effective.
++- Explicit, audited reopening. Corrective actions remain distinct from risk-treatment actions.
++
++### 2.3 TASK 7.9.4 — Management Review
++
++- Review code/version, period, scope, chair, meeting date, attendees, minutes and approval state.
++- Append-only input snapshots with schema version, source fingerprint, capture time and completeness state.
++- Snapshot inputs: objectives/measurements, audit engagements/findings, nonconformities/corrective actions, risks, latest SoA version, control-effectiveness reviews and assessment snapshots.
++- Stale-source detection blocks the meeting/approval path until refreshed.
++- Partial input coverage requires explicit approval acknowledgement.
++- Decisions have category, rationale, active-member owner, due date, status and normalized links to objectives, risks, audits, NCs or corrective actions.
++- Approved review versions are superseded explicitly; approved snapshots remain immutable.
++
++### 2.4 TASK 7.9.5 — Continual Improvement Dashboard
++
++- Read-only aggregation over authoritative objective, audit, CAPA and management-review services.
++- Objective performance, audit completion and denominator, audit findings/opportunities, NC status, corrective-action effectiveness and denominator, overdue actions, management-review decisions and source counts.
++- Undefined rates are null, not zero. No opaque composite compliance score or duplicate status store.
++
++### 2.5 TASK 7.9.6 — End-to-End Acceptance
++
++- Added an end-to-end service journey from objective → risk-based audit programme → engagement → criterion/finding → NC → correction/cause analysis → corrective action → independent verification → management-review snapshot → decision/action → dashboard.
++- Added tests for project isolation, role permissions, auditor independence, reviewer separation, source evidence validation, stale snapshot blocking, partial-input acknowledgement, transaction rollback and migration upgrade.
++- Browser/Streamlit acceptance is not claimed; the execution environment lacked Streamlit and browser tooling.
++
++## 3. Persistence and migration
++
++`SCHEMA_VERSION` is now **17**. Migration 17 adds 14 tables:
++
++1. `internal_audit_programs`
++2. `internal_audit_engagements`
++3. `internal_audit_assignments`
++4. `internal_audit_criterion_results`
++5. `internal_audit_findings`
++6. `internal_audit_program_coverage_links`
++7. `internal_audit_engagement_scope_links`
++8. `isms_nonconformities`
++9. `isms_corrective_actions`
++10. `isms_management_reviews`
++11. `isms_management_review_snapshots`
++12. `isms_management_review_decisions`
++13. `isms_management_review_decision_links`
++14. `isms_governance_evidence_links`
++
++Migration tests cover fresh creation and upgrade from schema 16; SQLite integrity and foreign-key checks pass. Migration 16 from TASK 7.9.1 remains intact.
++
++## 4. Authorization and transaction model
++
++- Analyst: manage audits, nonconformities and corrective actions; prepare management reviews.
++- Auditor: conduct audits; approve audit programmes/engagements and management reviews; verify corrective-action effectiveness.
++- Risk Owner: no new governance approval permissions.
++- Administrator: all permissions, but explicit self-approval/self-verification and independence restrictions still apply.
++- Every service revalidates trusted context, permission and project access.
++- Nested source/evidence records are validated in the same project.
++- Domain writes and `AuditLog` rows share the caller-owned transaction; services flush but do not commit.
++
++## 5. Files changed
++
++### New application files
++
++- `src/iso_assistant/services/_isms_governance_common.py`
++- `src/iso_assistant/services/internal_audit_service.py`
++- `src/iso_assistant/services/corrective_action_service.py`
++- `src/iso_assistant/services/management_review_service.py`
++- `src/iso_assistant/services/governance_dashboard_service.py`
++- `ui/isms_governance_extended.py`
++- `tests/unit/governance/test_milestone_7_9_operations.py`
++- `docs/architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md`
++- `docs/reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md`
++- `docs/reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md`
++- `docs/reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md`
++- `docs/reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md`
++- `docs/reports/TASK_7_9_2_7_9_6_SHA256SUMS.txt`
++
++### Modified application files
++
++- `src/iso_assistant/constants.py`
++- `src/iso_assistant/db/models.py`
++- `src/iso_assistant/db/migrations.py`
++- `src/iso_assistant/services/__init__.py`
++- `ui/isms_governance.py`
++- `ui/navigation.py`
++- `tests/unit/test_migrations.py`
++
++The combined delivery ZIP includes full copies of all created/modified Python source and test files (including TASK 7.9.1 appendices) under `source_appendices/`, plus a complete inventory and SHA-256 manifest. No source appendix is intentionally truncated.
++
++## 6. Verification summary
++
++Final targeted command:
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/governance tests/unit/test_migrations.py tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++**Result:** 122 passed in 16.90 seconds; exit code 0.
++
++`python -m compileall -q` over modified/new Python source and UI modules passed. Migration 17 fresh and version-16 upgrade tests passed. See `TASK_7_9_2_7_9_6_TEST_EVIDENCE.md` for exact commands and limitations.
++
++## 7. Known limitations and residuals
++
++- Live Windows checkout, branch/HEAD and working-tree preservation have not been independently inspected. The package must pass `git apply --check` before application.
++- Full repository regression was not completed. An exploratory full-unit run on an earlier intermediate build timed out at 300 seconds after 753 passing tests and before reporting a failure; this is not counted as final acceptance evidence.
++- Final Streamlit/browser runtime acceptance was not possible because Streamlit/browser tooling is not installed in the preparation container. UI source compilation and navigation tests passed.
++- Ruff was unavailable and not run.
++- The OpenAI SDK was unavailable; a temporary external stub was used only to satisfy eager package imports for tests. No live provider behavior was tested.
++- No auditor-independence exception workflow, scheduled audits, automated sampling, external ticketing or external data integration.
++- Dashboard KPI-to-record deep links are not yet implemented.
++- Management-review input schema v1 is fixed; custom input definitions are not yet supported.
++
++These are explicitly listed in the final acceptance matrix and residual-action register. They must not be described as verified or closed.
++
++## 8. Git and delivery disposition
++
++No commit, push, reset, clean, checkout, stash, rebase or branch switch was performed. No dependency was installed or updated. The user's live working tree was not modified. The patch is a single combined change set covering TASKS 7.9.1–7.9.6.
++
++## 9. Final disposition
++
++**Implementation:** COMPLETE ON THE SUPPLIED SOURCE SNAPSHOT.
++**Targeted service/migration/navigation tests:** PASS (122/122).
++**Milestone acceptance:** PASS WITH LIMITATIONS ON THE PREPARATION SNAPSHOT; LIVE CHECKOUT AND BROWSER ACCEPTANCE PENDING.
+diff --git a/docs/reports/TASK_7_9_2_7_9_6_SHA256SUMS.txt b/docs/reports/TASK_7_9_2_7_9_6_SHA256SUMS.txt
+new file mode 100644
+index 0000000..4bf7baf
+--- /dev/null
++++ b/docs/reports/TASK_7_9_2_7_9_6_SHA256SUMS.txt
+@@ -0,0 +1,40 @@
++# SHA-256 manifest for changed Milestone 7.9 files (self-excluded).
++# Hashes use LF-normalized repository content, matching .gitattributes.
++# Format: SHA256  BYTES  PATH
++b18015f7d2fbff6250d69995aed4031fa054382200153ec674961c9526172d5f  4709  CHANGELOG.md
++60eb573e4e41d18ce785564b73d9fd8a2cc706e7045a217abcb0f5ca74695ed7  4328  MILESTONE_7_9_DELIVERY_README.md
++a9cfb28b013d595ec4922daacaceb09d6839de737be9ca48ecb82baa252b5e68  7139  docs/DOCUMENTATION_INDEX.md
++5b3ba367d21ac302148d6472b01bfdca787c9486684a1b26dfe292ff09c0d800  15542  docs/MILESTONE_7_9_PRODUCT_ROADMAP.md
++4f3c56929992430543425fe348e9d3342fba8373d5a3eee72b40d8d5cdc1e620  35566  docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md
++2bb7da9cd228a7d49d776a31361050e32ff42ac5f5471f8a5487695bc718a1f6  7785  docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md
++024e58f995d9bbc4b76f9d29431d0f05e37a56f349b69c0d072a8ad3e32cc86b  10241  docs/architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md
++8db02d3977addd3ec460e6ec630f6e7013a4d07783be830c00fa81b15fc3070f  3653  docs/reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md
++fc8dfc3258902962c13895ac09a76638cc42d6073d7760f8e3aa5be049b53659  2668  docs/reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md
++6d53c663e5d341b586cdf7d9a43a14a983b7564ee69bff6d6826e7b7b433eb94  6542  docs/reports/TASK_7_9_0_ARCHITECTURE_ROADMAP.md
++9812ba5a0fd9a571f8d776f9b7a4e29e491fff9f31c6157e376df16e35ee3a73  9368  docs/reports/TASK_7_9_1_COMPLETION_REPORT.md
++ed179be4417c4c0bb295fb2589611a2dd4e9a011ef1ab89ce5246fcebfa32726  2521  docs/reports/TASK_7_9_1_SHA256SUMS.txt
++5b3b2cbe2830a259bc4244f68b46d565a288ab1c60497e0f1ea6e1b58bc69964  2857  docs/reports/TASK_7_9_1_TEST_EVIDENCE.md
++ff9ea55a63dc850694b5d5b1b384932bc5e43e0bf6fc258f45143d2292d437b8  10279  docs/reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md
++bb555511983b850136422c5ceaa6636c7c267fd9542eae128c022e2d082b85d0  4301  docs/reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md
++d40d9932ef8532e741c996d2cc43cdf9ade0f34f8bff2222ce7344420b51ac22  18004  src/iso_assistant/constants.py
++2df966ada7351ee1e7d81302af436b544f06bc262483bac0727c1dbf7d87c039  92921  src/iso_assistant/db/migrations.py
++cc1d76234d2c4566e79994b91f4e35097c2faa2a6d24ba82f0e742e9730621ff  139542  src/iso_assistant/db/models.py
++17abc20e3ac4942785fcd5919df8fecd3160ae7bd460c6bbdc6c3d4d59220c51  838  src/iso_assistant/governance/__init__.py
++f177e7774e99c58dbadf3ca4619892d934ffbaaeb312c0cd951b5407f77310f6  2300  src/iso_assistant/governance/contracts.py
++00fbfdb5456f633db43df80049b188080fa8bda2bf86f1a3bf8830173bc65307  697  src/iso_assistant/governance/errors.py
++9dd91494b8eeb65337ee8444c9f7f19737376d46bdc475d85629e52ca5161e63  3305  src/iso_assistant/services/__init__.py
++2221a8935f88b9347baf81846e1a65058174704f7913545509ed6ea9f952e090  4216  src/iso_assistant/services/_isms_governance_common.py
++effd98479edc49d15cea998ebaa07cf4fae69a343709a48a616338afcde5f25d  16399  src/iso_assistant/services/corrective_action_service.py
++73cebd90e603cc695ef99b41f038ec2ed00a1101a2825c1670810b32216efdc2  5525  src/iso_assistant/services/governance_dashboard_service.py
++cdf59def4743809202158aad618d59ad9bfd3b992aa47a5c8fe0f29765c55518  24315  src/iso_assistant/services/internal_audit_service.py
++7893136ac72becb9ca865139177778c0a098a6b9f28bdb80634003520c10617f  35166  src/iso_assistant/services/isms_governance_service.py
++de3d2e2ced61f79c7f725ac99fe9b3e767d070d6bcf8aec2a62d5e0cbb45158c  20911  src/iso_assistant/services/management_review_service.py
++7ec7a7965216ab41094e128ba40cc880c6fd4a6d737162daa1fe451945cf55c5  37  tests/unit/governance/__init__.py
++c177949faba64dd60f26b1ccfaf3b36673d396a69a9032ea95378b59eea6e754  17252  tests/unit/governance/test_isms_governance_service.py
++67221cc041e2b69774221ae124292c95e1c944fc809059c98ef71267b2ebbd36  23820  tests/unit/governance/test_milestone_7_9_operations.py
++29ea2860531bbde223596478a008b265d0aa8eadf7a4a4bd583ec8be31762f30  5638  tests/unit/test_migrations.py
++597b9187c3514c6231cd6e29d2c38b57efcdaad853aa032f23d136e7fd8c7953  5019  tests/unit/ui/test_navigation_targets.py
++d46fac2495dba54357bc14eff220ec84cd59ee71ce996fa370c3f04e81af2ff1  31453  ui/auth.py
++862f6b39a22af0d8a575000695030584da8efbf49fecb8957328d8c616460a56  17692  ui/isms_governance.py
++323f3f265b922b67ad70e0f9586bab677bb43a3ad4a3d2c484d8c10a0765a6c0  25768  ui/isms_governance_extended.py
++355eeed4aba64eab6427751855e36c7501765044c92d8396262e0ff885bd3823  4424  ui/navigation.py
+diff --git a/docs/reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md b/docs/reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md
+new file mode 100644
+index 0000000..6bf689d
+--- /dev/null
++++ b/docs/reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md
+@@ -0,0 +1,76 @@
++# TASKS 7.9.2–7.9.6 — Test Evidence
++
++**Date:** 2026-12-04
++**Snapshot:** supplied `docs(3).zip` plus integrated TASK 7.9.1 and TASKS 7.9.2–7.9.6 changes
++**Runtime:** Python 3.13
++**Status:** targeted checks passed; full/UI runtime checks limited by environment
++
++## 1. Final targeted regression
++
++Command:
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/governance tests/unit/test_migrations.py tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++Result:
++
++```text
++122 passed in 16.90s
++exit code: 0
++```
++
++The selected suite includes the TASK 7.9.1 objective/measurement tests, the integrated 7.9.2–7.9.6 governance journey, migration tests, authentication, project service and navigation mapping.
++
++## 2. Coverage in the final targeted suite
++
++- Objective creation, metric definitions, measurement verification, achievement gating and objective dashboard semantics.
++- Risk-based audit programme create/approve and engagement create/approve/start.
++- Normalized programme coverage and engagement scope links.
++- Auditor assignment, owner-conflict rejection, reviewer/team separation and finding disposition.
++- Criterion results, normalized project-scoped evidence links and immutable audit report snapshots.
++- Source-linked NC creation from a completed audit finding; manual NC creation; correction/containment; cause analysis; one-to-many corrective actions; implementation and independent effectiveness verification.
++- Failed effectiveness path, automatic NC closure only after effective actions and explicit reopening support.
++- Management-review input snapshot, SHA-256 fingerprint, stale-source detection, partial completeness acknowledgement, meeting metadata, decisions and normalized source links.
++- Continual-improvement dashboard counts, denominators, null rate semantics and cross-domain integration.
++- Project isolation, role permissions, caller-owned transaction rollback and audit-event atomicity.
++- Fresh schema migration to version 17 and upgrade from version 16, with SQLite integrity and foreign-key checks.
++
++## 3. Syntax / compilation
++
++Command:
++
++```bash
++python -m compileall -q src/iso_assistant/db/models.py src/iso_assistant/db/migrations.py src/iso_assistant/services ui/isms_governance.py ui/isms_governance_extended.py
++```
++
++Result: PASS, exit code 0.
++
++## 4. Migration evidence
++
++- Fresh database applies migrations 1–17 in ascending order.
++- Migration 17 creates all 14 new governance tables and indexes.
++- Upgrade from schema 16 applies only migration 17.
++- `PRAGMA integrity_check` returns `ok`.
++- `PRAGMA foreign_key_check` returns no violations.
++
++The migration test file includes both fresh and version-16 upgrade tests.
++
++## 5. Checks not completed
++
++| Check | Result | Reason / boundary |
++|---|---|---|
++| Full repository unit suite | NOT VERIFIED | An exploratory run on an earlier intermediate build timed out after 300 seconds at 753 passed / about 49% progress. No failure was reported before timeout, but it is not final-build evidence. |
++| Streamlit runtime/browser acceptance | NOT RUN | Streamlit and browser tooling are not installed in the preparation container. |
++| Integration UI RBAC suite | BLOCKED AT COLLECTION | Import failed because `streamlit` is unavailable. |
++| Ruff | NOT RUN | Ruff is not installed. |
++| Live LLM provider tests | NOT RUN | OpenAI SDK is not installed; a temporary external stub only satisfied eager imports. No network/provider call was made. |
++| Live Windows checkout apply check | PENDING | Source archive has no `.git`; the current live branch/HEAD/working tree were not inspected. |
++
++## 6. Test-environment note
++
++The temporary test stub is outside the repository at `/mnt/data/m79_test_stubs/openai.py`. It is not part of the patch or delivery ZIP. It does not emulate or validate provider behavior. No dependency installation or version change was performed.
++
++## 7. Acceptance interpretation
++
++The final targeted service/migration/authentication/project/navigation suite is **122/122 PASS**. The integrated service journey passes. This does not establish full repository regression, real Streamlit/browser behavior or live-checkout compatibility. Those remain explicit residual actions, not implied passes.
+diff --git a/docs/reports/milestone_7_9/MILESTONE_7_9_COMPLETE_DELIVERY.sha256 b/docs/reports/milestone_7_9/MILESTONE_7_9_COMPLETE_DELIVERY.sha256
+new file mode 100644
+index 0000000..866c524
+--- /dev/null
++++ b/docs/reports/milestone_7_9/MILESTONE_7_9_COMPLETE_DELIVERY.sha256
+@@ -0,0 +1,2 @@
++d5f91160b572ce0eda4008dd4010eac94a664e665dd39ae6d19448dab9781061  /mnt/data/MILESTONE_7_9_COMPLETE_DELIVERY.zip
++2f79b2e78613fd99f419a577befad82333ac3efd9bdf2e303eab7a71293068e2  /mnt/data/MILESTONE_7_9_COMPLETE_IMPLEMENTATION.patch
+diff --git a/docs/reports/milestone_7_9/MILESTONE_7_9_COMPLETION_REPORT.md b/docs/reports/milestone_7_9/MILESTONE_7_9_COMPLETION_REPORT.md
+new file mode 100644
+index 0000000..d66f732
+--- /dev/null
++++ b/docs/reports/milestone_7_9/MILESTONE_7_9_COMPLETION_REPORT.md
+@@ -0,0 +1,158 @@
++# TASKS 7.9.2–7.9.6 — Integrated Completion Report
++
++**Project:** AI-ISO27001
++**Milestone:** 7.9 — ISMS Governance & Continual Improvement
++**Tasks:** 7.9.2 Internal Audit · 7.9.3 Nonconformity & CAPA · 7.9.4 Management Review · 7.9.5 Continual Improvement Dashboard · 7.9.6 End-to-End Acceptance
++**Status:** IMPLEMENTED AND TARGETED-TESTED ON SUPPLIED SOURCE SNAPSHOT — LIVE CHECKOUT VERIFICATION PENDING
++**Date:** 2026-12-04
++**Schema version:** 17
++**Commit / push:** Not performed
++
++---
++
++## 1. Executive summary
++
++Implemented the remaining Milestone 7.9 governance capabilities as one integrated delivery package and combined them with the previously prepared TASK 7.9.1 objectives/measurement foundation. The result is one patch and one delivery ZIP covering TASKS 7.9.1–7.9.6.
++
++The implementation delivers risk-based internal-audit programmes and engagements, findings and report snapshots; source-linked nonconformities and corrective actions with independent effectiveness verification; immutable management-review input snapshots and attributable decisions; and a read-only continual-improvement dashboard. The UI is integrated into the existing `ISMS Governance` workspace. Schema migration 17 adds the remaining governance tables.
++
++**Important provenance boundary:** the implementation is based on the user-provided `docs(3).zip` source snapshot (15,457,104 bytes), overlaid with the TASK 7.9.1 implementation and reconstructed root metadata from the previously supplied `README.zip`. The source archive does not contain `.git` metadata. This package is not claimed to be byte-identical to the current Windows working tree and has not been applied to that live checkout.
++
++## 2. Delivered scope
++
++### 2.1 TASK 7.9.2 — Risk-Based Internal Audit
++
++- Risk-based programme with period, frequency, rationale, owner, approval and normalized coverage links.
++- Engagement with objective, scope, criteria, method, planned/actual dates and lead auditor.
++- Additional auditor assignments with active-membership and known ownership-conflict checks.
++- Four-eyes approval; approver and report reviewer must be outside the audit team.
++- Criterion results and project-validated normalized evidence links.
++- Findings classified as nonconformity, observation or improvement opportunity; reviewer disposition for non-NC findings.
++- Versioned immutable report snapshot. Later finding disposition or NC linkage does not rewrite the completed report.
++
++### 2.2 TASK 7.9.3 — Nonconformity & Corrective Actions
++
++- NC source validation for manual registration, completed internal-audit NC findings, existing Findings, AssessmentSnapshots and ControlEffectivenessReviews.
++- Explicit correction/containment and cause-analysis records.
++- One-to-many corrective actions with owner, due date, implementation notes and normalized evidence links.
++- Independent effectiveness verification; verifier must differ from creator, owner and implementer.
++- Failed effectiveness returns the NC to action planning. NC closure occurs only after every associated action is independently effective.
++- Explicit, audited reopening. Corrective actions remain distinct from risk-treatment actions.
++
++### 2.3 TASK 7.9.4 — Management Review
++
++- Review code/version, period, scope, chair, meeting date, attendees, minutes and approval state.
++- Append-only input snapshots with schema version, source fingerprint, capture time and completeness state.
++- Snapshot inputs: objectives/measurements, audit engagements/findings, nonconformities/corrective actions, risks, latest SoA version, control-effectiveness reviews and assessment snapshots.
++- Stale-source detection blocks the meeting/approval path until refreshed.
++- Partial input coverage requires explicit approval acknowledgement.
++- Decisions have category, rationale, active-member owner, due date, status and normalized links to objectives, risks, audits, NCs or corrective actions.
++- Approved review versions are superseded explicitly; approved snapshots remain immutable.
++
++### 2.4 TASK 7.9.5 — Continual Improvement Dashboard
++
++- Read-only aggregation over authoritative objective, audit, CAPA and management-review services.
++- Objective performance, audit completion and denominator, audit findings/opportunities, NC status, corrective-action effectiveness and denominator, overdue actions, management-review decisions and source counts.
++- Undefined rates are null, not zero. No opaque composite compliance score or duplicate status store.
++
++### 2.5 TASK 7.9.6 — End-to-End Acceptance
++
++- Added an end-to-end service journey from objective → risk-based audit programme → engagement → criterion/finding → NC → correction/cause analysis → corrective action → independent verification → management-review snapshot → decision/action → dashboard.
++- Added tests for project isolation, role permissions, auditor independence, reviewer separation, source evidence validation, stale snapshot blocking, partial-input acknowledgement, transaction rollback and migration upgrade.
++- Browser/Streamlit acceptance is not claimed; the execution environment lacked Streamlit and browser tooling.
++
++## 3. Persistence and migration
++
++`SCHEMA_VERSION` is now **17**. Migration 17 adds 14 tables:
++
++1. `internal_audit_programs`
++2. `internal_audit_engagements`
++3. `internal_audit_assignments`
++4. `internal_audit_criterion_results`
++5. `internal_audit_findings`
++6. `internal_audit_program_coverage_links`
++7. `internal_audit_engagement_scope_links`
++8. `isms_nonconformities`
++9. `isms_corrective_actions`
++10. `isms_management_reviews`
++11. `isms_management_review_snapshots`
++12. `isms_management_review_decisions`
++13. `isms_management_review_decision_links`
++14. `isms_governance_evidence_links`
++
++Migration tests cover fresh creation and upgrade from schema 16; SQLite integrity and foreign-key checks pass. Migration 16 from TASK 7.9.1 remains intact.
++
++## 4. Authorization and transaction model
++
++- Analyst: manage audits, nonconformities and corrective actions; prepare management reviews.
++- Auditor: conduct audits; approve audit programmes/engagements and management reviews; verify corrective-action effectiveness.
++- Risk Owner: no new governance approval permissions.
++- Administrator: all permissions, but explicit self-approval/self-verification and independence restrictions still apply.
++- Every service revalidates trusted context, permission and project access.
++- Nested source/evidence records are validated in the same project.
++- Domain writes and `AuditLog` rows share the caller-owned transaction; services flush but do not commit.
++
++## 5. Files changed
++
++### New application files
++
++- `src/iso_assistant/services/_isms_governance_common.py`
++- `src/iso_assistant/services/internal_audit_service.py`
++- `src/iso_assistant/services/corrective_action_service.py`
++- `src/iso_assistant/services/management_review_service.py`
++- `src/iso_assistant/services/governance_dashboard_service.py`
++- `ui/isms_governance_extended.py`
++- `tests/unit/governance/test_milestone_7_9_operations.py`
++- `docs/architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md`
++- `docs/reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md`
++- `docs/reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md`
++- `docs/reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md`
++- `docs/reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md`
++- `docs/reports/TASK_7_9_2_7_9_6_SHA256SUMS.txt`
++
++### Modified application files
++
++- `src/iso_assistant/constants.py`
++- `src/iso_assistant/db/models.py`
++- `src/iso_assistant/db/migrations.py`
++- `src/iso_assistant/services/__init__.py`
++- `ui/isms_governance.py`
++- `ui/navigation.py`
++- `tests/unit/test_migrations.py`
++
++The combined delivery ZIP includes full copies of all created/modified Python source and test files (including TASK 7.9.1 appendices) under `source_appendices/`, plus a complete inventory and SHA-256 manifest. No source appendix is intentionally truncated.
++
++## 6. Verification summary
++
++Final targeted command:
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/governance tests/unit/test_migrations.py tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++**Result:** 122 passed in 16.90 seconds; exit code 0.
++
++`python -m compileall -q` over modified/new Python source and UI modules passed. Migration 17 fresh and version-16 upgrade tests passed. See `TASK_7_9_2_7_9_6_TEST_EVIDENCE.md` for exact commands and limitations.
++
++## 7. Known limitations and residuals
++
++- Live Windows checkout, branch/HEAD and working-tree preservation have not been independently inspected. The package must pass `git apply --check` before application.
++- Full repository regression was not completed. An exploratory full-unit run on an earlier intermediate build timed out at 300 seconds after 753 passing tests and before reporting a failure; this is not counted as final acceptance evidence.
++- Final Streamlit/browser runtime acceptance was not possible because Streamlit/browser tooling is not installed in the preparation container. UI source compilation and navigation tests passed.
++- Ruff was unavailable and not run.
++- The OpenAI SDK was unavailable; a temporary external stub was used only to satisfy eager package imports for tests. No live provider behavior was tested.
++- No auditor-independence exception workflow, scheduled audits, automated sampling, external ticketing or external data integration.
++- Dashboard KPI-to-record deep links are not yet implemented.
++- Management-review input schema v1 is fixed; custom input definitions are not yet supported.
++
++These are explicitly listed in the final acceptance matrix and residual-action register. They must not be described as verified or closed.
++
++## 8. Git and delivery disposition
++
++No commit, push, reset, clean, checkout, stash, rebase or branch switch was performed. No dependency was installed or updated. The user's live working tree was not modified. The patch is a single combined change set covering TASKS 7.9.1–7.9.6.
++
++## 9. Final disposition
++
++**Implementation:** COMPLETE ON THE SUPPLIED SOURCE SNAPSHOT.
++**Targeted service/migration/navigation tests:** PASS (122/122).
++**Milestone acceptance:** PASS WITH LIMITATIONS ON THE PREPARATION SNAPSHOT; LIVE CHECKOUT AND BROWSER ACCEPTANCE PENDING.
+diff --git a/docs/reports/milestone_7_9/MILESTONE_7_9_DELIVERY_README.md b/docs/reports/milestone_7_9/MILESTONE_7_9_DELIVERY_README.md
+new file mode 100644
+index 0000000..5483983
+--- /dev/null
++++ b/docs/reports/milestone_7_9/MILESTONE_7_9_DELIVERY_README.md
+@@ -0,0 +1,77 @@
++# Milestone 7.9 — Complete Integrated Delivery
++
++**Package:** TASKS 7.9.1–7.9.6
++**Date:** 2026-12-04
++**Status:** source-snapshot implementation package; live-checkout apply/acceptance pending
++
++## 1. What is included
++
++This is one combined implementation package for the entire Milestone 7.9 governance cycle:
++
++- 7.9.1 — ISMS Objectives & Measurement Foundation;
++- 7.9.2 — Risk-Based Internal Audit;
++- 7.9.3 — Nonconformity & Corrective Actions;
++- 7.9.4 — Management Review;
++- 7.9.5 — Continual Improvement Dashboard;
++- 7.9.6 — end-to-end service acceptance and closure evidence.
++
++The package contains one combined patch, documentation, completion/test reports, acceptance matrix, residual-action register, full source/test appendices and SHA-256 manifests.
++
++**Important:** use `MILESTONE_7_9_COMPLETE_IMPLEMENTATION.patch` as the only patch if applying the whole milestone. Do not apply the older standalone `TASK_7_9_1_ISMS_OBJECTIVES_IMPLEMENTATION.patch` as well; the combined patch already includes TASK 7.9.1.
++
++## 2. Provenance and compatibility boundary
++
++The source basis is the supplied `docs(3).zip` archive (15,457,104 bytes), with root project metadata reconstructed from the previously supplied `README.zip`, and the prior TASK 7.9.1 implementation integrated into that baseline. The source archive has no `.git` metadata. The patch was validated against a reconstructed copy of that source snapshot, not the live Windows working tree.
++
++No claim is made that the package is byte-identical to the current checkout. The live branch, HEAD and local modifications must be checked before application. Preserve all pre-existing working-tree changes.
++
++## 3. Safe application procedure (PowerShell)
++
++Run from the actual repository root:
++
++```powershell
++git status --short
++git rev-parse --abbrev-ref HEAD
++git rev-parse HEAD
++git -c core.whitespace=cr-at-eol apply --check .\MILESTONE_7_9_COMPLETE_IMPLEMENTATION.patch
++```
++
++If and only if the apply check exits with code 0, inspect the reported status and then apply:
++
++```powershell
++git -c core.whitespace=cr-at-eol apply .\MILESTONE_7_9_COMPLETE_IMPLEMENTATION.patch
++git -c core.whitespace=cr-at-eol diff --check
++git status --short
++```
++
++If the check reports a conflict, stop and preserve the output. Do not use `--reject`, `--3way`, force, reset, clean, checkout, stash, rebase or branch switching to bypass it. Send the conflict output and relevant current file contents so a minimal patch can be prepared against the actual tree.
++
++## 4. Database safety
++
++The package raises the schema version to 17. Before starting the application after patch application, back up the actual application database. Prefer validating the 16 → 17 migration on a database copy first. Verify the migration result and SQLite integrity/foreign-key checks before using the application database.
++
++The migration is additive and creates the governance tables listed in the completion report. No historical risk, SoA, finding, assessment or AuditLog rows are rewritten.
++
++## 5. Live verification commands
++
++Targeted verification command:
++
++```powershell
++$env:PYTHONPATH = "src"
++pytest -q tests/unit/governance tests/unit/test_migrations.py tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++Also run the configured Ruff command and perform manual Streamlit/browser acceptance in the project's installed environment. Full repository regression is a milestone/release gate and was not represented as completed in this package.
++
++## 6. Delivery contents
++
++- `MILESTONE_7_9_COMPLETE_IMPLEMENTATION.patch` — one patch for TASKS 7.9.1–7.9.6.
++- `reports/` — completion report, test evidence, final acceptance matrix, residual-action register and prior 7.9.0/7.9.1 reports.
++- `documentation/` — full changed Milestone 7.9 documentation.
++- `source_appendices/` — complete copies of all created/modified Python source and test files.
++- `SOURCE_FILE_INVENTORY.txt` — source appendix inventory, sizes and SHA-256.
++- `DELIVERY_SHA256SUMS.txt` — package artifact manifest.
++
++## 7. Git disposition
++
++No commit or push is included or authorized. Do not commit until the patch is applied in the live checkout, the application/migration is verified, and the user accepts the UI and test results.
+diff --git a/docs/reports/milestone_7_9/MILESTONE_7_9_TEST_EVIDENCE.md b/docs/reports/milestone_7_9/MILESTONE_7_9_TEST_EVIDENCE.md
+new file mode 100644
+index 0000000..6bf689d
+--- /dev/null
++++ b/docs/reports/milestone_7_9/MILESTONE_7_9_TEST_EVIDENCE.md
+@@ -0,0 +1,76 @@
++# TASKS 7.9.2–7.9.6 — Test Evidence
++
++**Date:** 2026-12-04
++**Snapshot:** supplied `docs(3).zip` plus integrated TASK 7.9.1 and TASKS 7.9.2–7.9.6 changes
++**Runtime:** Python 3.13
++**Status:** targeted checks passed; full/UI runtime checks limited by environment
++
++## 1. Final targeted regression
++
++Command:
++
++```bash
++PYTHONPATH=/mnt/data/m79_test_stubs:src pytest -q tests/unit/governance tests/unit/test_migrations.py tests/unit/test_authentication.py tests/unit/services/test_project_service.py tests/unit/ui/test_navigation_targets.py --disable-warnings --maxfail=1
++```
++
++Result:
++
++```text
++122 passed in 16.90s
++exit code: 0
++```
++
++The selected suite includes the TASK 7.9.1 objective/measurement tests, the integrated 7.9.2–7.9.6 governance journey, migration tests, authentication, project service and navigation mapping.
++
++## 2. Coverage in the final targeted suite
++
++- Objective creation, metric definitions, measurement verification, achievement gating and objective dashboard semantics.
++- Risk-based audit programme create/approve and engagement create/approve/start.
++- Normalized programme coverage and engagement scope links.
++- Auditor assignment, owner-conflict rejection, reviewer/team separation and finding disposition.
++- Criterion results, normalized project-scoped evidence links and immutable audit report snapshots.
++- Source-linked NC creation from a completed audit finding; manual NC creation; correction/containment; cause analysis; one-to-many corrective actions; implementation and independent effectiveness verification.
++- Failed effectiveness path, automatic NC closure only after effective actions and explicit reopening support.
++- Management-review input snapshot, SHA-256 fingerprint, stale-source detection, partial completeness acknowledgement, meeting metadata, decisions and normalized source links.
++- Continual-improvement dashboard counts, denominators, null rate semantics and cross-domain integration.
++- Project isolation, role permissions, caller-owned transaction rollback and audit-event atomicity.
++- Fresh schema migration to version 17 and upgrade from version 16, with SQLite integrity and foreign-key checks.
++
++## 3. Syntax / compilation
++
++Command:
++
++```bash
++python -m compileall -q src/iso_assistant/db/models.py src/iso_assistant/db/migrations.py src/iso_assistant/services ui/isms_governance.py ui/isms_governance_extended.py
++```
++
++Result: PASS, exit code 0.
++
++## 4. Migration evidence
++
++- Fresh database applies migrations 1–17 in ascending order.
++- Migration 17 creates all 14 new governance tables and indexes.
++- Upgrade from schema 16 applies only migration 17.
++- `PRAGMA integrity_check` returns `ok`.
++- `PRAGMA foreign_key_check` returns no violations.
++
++The migration test file includes both fresh and version-16 upgrade tests.
++
++## 5. Checks not completed
++
++| Check | Result | Reason / boundary |
++|---|---|---|
++| Full repository unit suite | NOT VERIFIED | An exploratory run on an earlier intermediate build timed out after 300 seconds at 753 passed / about 49% progress. No failure was reported before timeout, but it is not final-build evidence. |
++| Streamlit runtime/browser acceptance | NOT RUN | Streamlit and browser tooling are not installed in the preparation container. |
++| Integration UI RBAC suite | BLOCKED AT COLLECTION | Import failed because `streamlit` is unavailable. |
++| Ruff | NOT RUN | Ruff is not installed. |
++| Live LLM provider tests | NOT RUN | OpenAI SDK is not installed; a temporary external stub only satisfied eager imports. No network/provider call was made. |
++| Live Windows checkout apply check | PENDING | Source archive has no `.git`; the current live branch/HEAD/working tree were not inspected. |
++
++## 6. Test-environment note
++
++The temporary test stub is outside the repository at `/mnt/data/m79_test_stubs/openai.py`. It is not part of the patch or delivery ZIP. It does not emulate or validate provider behavior. No dependency installation or version change was performed.
++
++## 7. Acceptance interpretation
++
++The final targeted service/migration/authentication/project/navigation suite is **122/122 PASS**. The integrated service journey passes. This does not establish full repository regression, real Streamlit/browser behavior or live-checkout compatibility. Those remain explicit residual actions, not implied passes.
+diff --git a/src/iso_assistant/ai/pipeline/__init__.py b/src/iso_assistant/ai/pipeline/__init__.py
+new file mode 100644
+index 0000000..d401bb0
+--- /dev/null
++++ b/src/iso_assistant/ai/pipeline/__init__.py
+@@ -0,0 +1,31 @@
++"""Versioned document-intelligence pipeline public API."""
++
++from iso_assistant.ai.pipeline.contracts import (
++    DOCUMENT_PIPELINE_CONTRACT_VERSION,
++    DocumentIndexRequest,
++    DocumentPipelineRequest,
++    DocumentPipelineResult,
++    PassageEvidenceRequest,
++    PipelineErrorCategory,
++    PipelineExecutionStatus,
++    PipelineStage,
++    PipelineStageError,
++    PipelineStageResult,
++    PipelineStageStatus,
++)
++from iso_assistant.ai.pipeline.service import DocumentPipelineService
++
++__all__ = [
++    "DOCUMENT_PIPELINE_CONTRACT_VERSION",
++    "DocumentIndexRequest",
++    "DocumentPipelineRequest",
++    "DocumentPipelineResult",
++    "DocumentPipelineService",
++    "PassageEvidenceRequest",
++    "PipelineErrorCategory",
++    "PipelineExecutionStatus",
++    "PipelineStage",
++    "PipelineStageError",
++    "PipelineStageResult",
++    "PipelineStageStatus",
++]
+diff --git a/src/iso_assistant/ai/pipeline/contracts.py b/src/iso_assistant/ai/pipeline/contracts.py
+new file mode 100644
+index 0000000..90b7da4
+--- /dev/null
++++ b/src/iso_assistant/ai/pipeline/contracts.py
+@@ -0,0 +1,143 @@
++"""Versioned contracts for the document-intelligence pipeline.
++
++Version 1 formalizes the existing synchronous stages without changing their
++persistence models or business rules. Contract payloads intentionally contain
++identifiers and counts, not document text, credentials or provider responses.
++"""
++
++from __future__ import annotations
++
++from enum import StrEnum
++from typing import Any
++
++from pydantic import BaseModel, ConfigDict, Field, model_validator
++
++
++DOCUMENT_PIPELINE_CONTRACT_VERSION = "1.0"
++
++
++class PipelineStage(StrEnum):
++    INGESTION = "INGESTION"
++    INDEXING = "INDEXING"
++    EVIDENCE = "EVIDENCE"
++
++
++class PipelineStageStatus(StrEnum):
++    SUCCEEDED = "SUCCEEDED"
++    FAILED = "FAILED"
++
++
++class PipelineExecutionStatus(StrEnum):
++    COMPLETED = "COMPLETED"
++    PARTIAL = "PARTIAL"
++    FAILED = "FAILED"
++
++
++class PipelineErrorCategory(StrEnum):
++    VALIDATION = "VALIDATION"
++    DUPLICATE = "DUPLICATE"
++    AUTHORIZATION = "AUTHORIZATION"
++    EXTRACTION = "EXTRACTION"
++    PROVIDER = "PROVIDER"
++    NOT_FOUND = "NOT_FOUND"
++    UNEXPECTED = "UNEXPECTED"
++
++
++class DocumentPipelineRequest(BaseModel):
++    """Input for ingestion followed by deterministic document indexing."""
++
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    project_id: str = Field(min_length=1)
++    filename: str = Field(min_length=1)
++    content: bytes = Field(repr=False, exclude=True, min_length=1)
++    use_ai: bool = False
++    force_reindex: bool = False
++
++
++class DocumentIndexRequest(BaseModel):
++    """Retryable indexing request for an already persisted document."""
++
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    document_id: str = Field(min_length=1)
++    use_ai: bool = False
++    force_reindex: bool = False
++
++
++class PassageEvidenceRequest(BaseModel):
++    """Create provenance-backed evidence and optional control associations."""
++
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    project_id: str = Field(min_length=1)
++    passage_id: str = Field(min_length=1)
++    control_ids: tuple[str, ...] = ()
++    origin: str = "MANUAL"
++    mapping_reason: str | None = None
++
++
++class PipelineStageError(BaseModel):
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    category: PipelineErrorCategory
++    code: str = Field(min_length=1)
++    retryable: bool = False
++    message: str = Field(min_length=1)
++
++
++class PipelineStageResult(BaseModel):
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    contract_version: str = DOCUMENT_PIPELINE_CONTRACT_VERSION
++    stage: PipelineStage
++    status: PipelineStageStatus
++    document_id: str | None = None
++    output: dict[str, Any] = Field(default_factory=dict)
++    error: PipelineStageError | None = None
++
++    @model_validator(mode="after")
++    def validate_error_state(self) -> "PipelineStageResult":
++        if self.status is PipelineStageStatus.SUCCEEDED and self.error is not None:
++            raise ValueError("A successful stage cannot contain an error.")
++        if self.status is PipelineStageStatus.FAILED and self.error is None:
++            raise ValueError("A failed stage must contain a structured error.")
++        return self
++
++
++class DocumentPipelineResult(BaseModel):
++    model_config = ConfigDict(frozen=True, extra="forbid")
++
++    contract_version: str = DOCUMENT_PIPELINE_CONTRACT_VERSION
++    status: PipelineExecutionStatus
++    document_id: str | None = None
++    stages: tuple[PipelineStageResult, ...]
++    completed_stages: tuple[PipelineStage, ...] = ()
++    failed_stage: PipelineStage | None = None
++
++    @model_validator(mode="after")
++    def validate_execution_state(self) -> "DocumentPipelineResult":
++        failed = [stage for stage in self.stages if stage.status is PipelineStageStatus.FAILED]
++        completed = tuple(stage.stage for stage in self.stages if stage.status is PipelineStageStatus.SUCCEEDED)
++        if completed != self.completed_stages:
++            raise ValueError("completed_stages must match successful stage results.")
++        if failed and self.failed_stage is None:
++            raise ValueError("failed_stage is required when a stage failed.")
++        if not failed and self.failed_stage is not None:
++            raise ValueError("failed_stage must be empty when all stages succeeded.")
++        return self
++
++
++__all__ = [
++    "DOCUMENT_PIPELINE_CONTRACT_VERSION",
++    "DocumentIndexRequest",
++    "DocumentPipelineRequest",
++    "DocumentPipelineResult",
++    "PassageEvidenceRequest",
++    "PipelineErrorCategory",
++    "PipelineExecutionStatus",
++    "PipelineStage",
++    "PipelineStageError",
++    "PipelineStageResult",
++    "PipelineStageStatus",
++]
+diff --git a/src/iso_assistant/ai/pipeline/service.py b/src/iso_assistant/ai/pipeline/service.py
+new file mode 100644
+index 0000000..02d64ad
+--- /dev/null
++++ b/src/iso_assistant/ai/pipeline/service.py
+@@ -0,0 +1,232 @@
++"""Version 1 adapter over the existing document processing services."""
++
++from __future__ import annotations
++
++from pathlib import Path
++from typing import Any
++
++from sqlalchemy.orm import Session
++
++from iso_assistant.ai.pipeline.contracts import (
++    DocumentIndexRequest,
++    DocumentPipelineRequest,
++    DocumentPipelineResult,
++    PassageEvidenceRequest,
++    PipelineErrorCategory,
++    PipelineExecutionStatus,
++    PipelineStage,
++    PipelineStageError,
++    PipelineStageResult,
++    PipelineStageStatus,
++)
++from iso_assistant.domain_config import UnauthorizedActionError, UserContext
++from iso_assistant.extractors.base import DocumentExtractionError
++from iso_assistant.llm.contracts import LLMClient
++from iso_assistant.llm.exceptions import LLMError
++from iso_assistant.security.file_validator import (
++    DocumentValidationError,
++    DuplicateDocumentError,
++)
++from iso_assistant.services.document_intelligence_service import (
++    DocumentIntelligenceNotFoundError,
++    DocumentIntelligenceService,
++)
++from iso_assistant.services.document_service import DocumentPostCommitError, DocumentService
++from iso_assistant.services.passage_evidence_service import (
++    PassageEvidenceNotFoundError,
++    PassageEvidenceService,
++    PassageEvidenceValidationError,
++)
++
++
++class DocumentPipelineService:
++    """Expose versioned stage contracts while delegating to existing services.
++
++    Ingestion and indexing retain their existing transaction boundaries. If
++    indexing fails after ingestion commits, ``run`` returns PARTIAL and the
++    persisted ``document_id`` can be passed to ``index_document`` without
++    re-uploading the file. Evidence creation is a separate explicit operation
++    so human review and control association remain deliberate.
++    """
++
++    @staticmethod
++    def _error(exc: Exception) -> PipelineStageError:
++        if isinstance(exc, DuplicateDocumentError):
++            category = PipelineErrorCategory.DUPLICATE
++        elif isinstance(exc, (DocumentValidationError, ValueError)):
++            category = PipelineErrorCategory.VALIDATION
++        elif isinstance(exc, UnauthorizedActionError):
++            category = PipelineErrorCategory.AUTHORIZATION
++        elif isinstance(exc, DocumentExtractionError):
++            category = PipelineErrorCategory.EXTRACTION
++        elif isinstance(exc, LLMError):
++            category = PipelineErrorCategory.PROVIDER
++        elif isinstance(exc, (DocumentIntelligenceNotFoundError, PassageEvidenceNotFoundError)):
++            category = PipelineErrorCategory.NOT_FOUND
++        elif isinstance(exc, PassageEvidenceValidationError):
++            category = PipelineErrorCategory.VALIDATION
++        else:
++            category = PipelineErrorCategory.UNEXPECTED
++        # Never expose exception text, file paths, document content or provider details.
++        retryable = category is PipelineErrorCategory.PROVIDER
++        return PipelineStageError(
++            category=category,
++            code=type(exc).__name__,
++            retryable=retryable,
++            message="The document processing stage could not be completed.",
++        )
++
++    @classmethod
++    def run(
++        cls,
++        db: Session,
++        user_context: UserContext | None,
++        request: DocumentPipelineRequest,
++        *,
++        upload_dir: Path | None = None,
++        llm_client: LLMClient | None = None,
++        model: str | None = None,
++    ) -> DocumentPipelineResult:
++        """Ingest and index one document, preserving partial-stage outcomes."""
++
++        try:
++            document = DocumentService.ingest_document(
++                db,
++                request.project_id,
++                request.filename,
++                request.content,
++                upload_dir=upload_dir,
++                user_context=user_context,
++            )
++        except Exception as exc:  # stage boundary converts failures to contract results
++            persisted_id = exc.document_id if isinstance(exc, DocumentPostCommitError) else None
++            failed = PipelineStageResult(
++                stage=PipelineStage.INGESTION,
++                status=PipelineStageStatus.FAILED,
++                document_id=persisted_id,
++                error=cls._error(exc),
++            )
++            return DocumentPipelineResult(
++                status=(
++                    PipelineExecutionStatus.PARTIAL
++                    if persisted_id is not None
++                    else PipelineExecutionStatus.FAILED
++                ),
++                document_id=persisted_id,
++                stages=(failed,),
++                failed_stage=PipelineStage.INGESTION,
++            )
++
++        ingested = PipelineStageResult(
++            stage=PipelineStage.INGESTION,
++            status=PipelineStageStatus.SUCCEEDED,
++            document_id=document.id,
++            output={"filename": document.filename, "extraction_status": document.extraction_status},
++        )
++        indexed = cls.index_document(
++            db,
++            user_context,
++            DocumentIndexRequest(
++                document_id=document.id,
++                use_ai=request.use_ai,
++                force_reindex=request.force_reindex,
++            ),
++            llm_client=llm_client,
++            model=model,
++        )
++        if indexed.status is PipelineStageStatus.FAILED:
++            return DocumentPipelineResult(
++                status=PipelineExecutionStatus.PARTIAL,
++                document_id=document.id,
++                stages=(ingested, indexed),
++                completed_stages=(PipelineStage.INGESTION,),
++                failed_stage=PipelineStage.INDEXING,
++            )
++        return DocumentPipelineResult(
++            status=PipelineExecutionStatus.COMPLETED,
++            document_id=document.id,
++            stages=(ingested, indexed),
++            completed_stages=(PipelineStage.INGESTION, PipelineStage.INDEXING),
++        )
++
++    @classmethod
++    def index_document(
++        cls,
++        db: Session,
++        user_context: UserContext | None,
++        request: DocumentIndexRequest,
++        *,
++        llm_client: LLMClient | None = None,
++        model: str | None = None,
++    ) -> PipelineStageResult:
++        """Run or retry indexing for an already persisted document."""
++
++        try:
++            result = DocumentIntelligenceService.process_document(
++                db,
++                request.document_id,
++                user_context,
++                use_ai=request.use_ai,
++                llm_client=llm_client,
++                model=model,
++                force=request.force_reindex,
++            )
++        except Exception as exc:  # stage boundary converts failures to contract results
++            return PipelineStageResult(
++                stage=PipelineStage.INDEXING,
++                status=PipelineStageStatus.FAILED,
++                document_id=request.document_id,
++                error=cls._error(exc),
++            )
++        return PipelineStageResult(
++            stage=PipelineStage.INDEXING,
++            status=PipelineStageStatus.SUCCEEDED,
++            document_id=result.document_id,
++            output={
++                "category": result.classification.category,
++                "section_count": result.section_count,
++                "passage_count": result.passage_count,
++            },
++        )
++
++    @classmethod
++    def create_evidence(
++        cls,
++        db: Session,
++        user_context: UserContext | None,
++        request: PassageEvidenceRequest,
++        *,
++        commit: bool = True,
++    ) -> PipelineStageResult:
++        """Create provenance-backed evidence and optional control mappings."""
++
++        try:
++            evidence = PassageEvidenceService.create_from_passage(
++                db,
++                request.project_id,
++                request.passage_id,
++                user_context,
++                control_ids=list(request.control_ids),
++                origin=request.origin,
++                mapping_reason=request.mapping_reason,
++                commit=commit,
++            )
++        except Exception as exc:  # stage boundary converts failures to contract results
++            return PipelineStageResult(
++                stage=PipelineStage.EVIDENCE,
++                status=PipelineStageStatus.FAILED,
++                error=cls._error(exc),
++            )
++        return PipelineStageResult(
++            stage=PipelineStage.EVIDENCE,
++            status=PipelineStageStatus.SUCCEEDED,
++            document_id=evidence.document_id,
++            output={
++                "evidence_id": evidence.evidence_id,
++                "control_link_count": len(evidence.control_links),
++                "source_status": evidence.source_status,
++            },
++        )
++
++
++__all__ = ["DocumentPipelineService"]
+diff --git a/src/iso_assistant/services/__init__.py b/src/iso_assistant/services/__init__.py
+index ebeee97..e66ac02 100644
+--- a/src/iso_assistant/services/__init__.py
++++ b/src/iso_assistant/services/__init__.py
+@@ -38,6 +38,11 @@ from iso_assistant.services.internal_audit_service import InternalAuditService
+ from iso_assistant.services.corrective_action_service import CorrectiveActionService
+ from iso_assistant.services.management_review_service import ManagementReviewService
+ from iso_assistant.services.governance_dashboard_service import GovernanceDashboardService
++from iso_assistant.services.governance_facade import (
++    GovernanceServiceFacade,
++    get_governance_services,
++    governance_services,
++)
+ from iso_assistant.services.gap_analysis import GapAnalysisService
+ from iso_assistant.services.report_service import ReportService
+ from iso_assistant.services.risk_assessment_service import RiskAssessmentService
+@@ -84,6 +89,9 @@ __all__ = [
+     "CorrectiveActionService",
+     "ManagementReviewService",
+     "GovernanceDashboardService",
++    "GovernanceServiceFacade",
++    "get_governance_services",
++    "governance_services",
+     "InvalidExecutionContextError",
+     "ReconciliationPlan",
+     "ReconciliationResult",
+diff --git a/src/iso_assistant/services/governance_facade.py b/src/iso_assistant/services/governance_facade.py
+new file mode 100644
+index 0000000..cb1f3eb
+--- /dev/null
++++ b/src/iso_assistant/services/governance_facade.py
+@@ -0,0 +1,48 @@
++"""Stable service boundary for ISMS governance operations.
++
++The facade deliberately composes the existing domain services instead of
++moving or duplicating their business logic. UI modules and other application
++entry points should import this module rather than depend on the internal
++module layout of individual governance services.
++
++All methods on the composed service classes continue to receive the caller's
++SQLAlchemy Session and trusted UserContext. Transaction ownership,
++authorization, project isolation and audit logging therefore remain in the
++existing domain services.
++"""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++
++from iso_assistant.services.corrective_action_service import CorrectiveActionService
++from iso_assistant.services.governance_dashboard_service import GovernanceDashboardService
++from iso_assistant.services.internal_audit_service import InternalAuditService
++from iso_assistant.services.isms_governance_service import ISMSGovernanceService
++from iso_assistant.services.management_review_service import ManagementReviewService
++
++
++@dataclass(frozen=True, slots=True)
++class GovernanceServiceFacade:
++    """Explicit, immutable registry of supported governance service domains."""
++
++    objectives: type[ISMSGovernanceService] = ISMSGovernanceService
++    internal_audits: type[InternalAuditService] = InternalAuditService
++    corrective_actions: type[CorrectiveActionService] = CorrectiveActionService
++    management_reviews: type[ManagementReviewService] = ManagementReviewService
++    dashboard: type[GovernanceDashboardService] = GovernanceDashboardService
++
++
++# One application-wide, immutable service-resolution seam. The facade does not
++# create sessions or hide transaction boundaries; callers continue to inject DB
++# sessions and trusted contexts explicitly.
++governance_services = GovernanceServiceFacade()
++
++
++def get_governance_services() -> GovernanceServiceFacade:
++    """Return the canonical governance service facade."""
++
++    return governance_services
++
++
++__all__ = ["GovernanceServiceFacade", "get_governance_services", "governance_services"]
+diff --git a/tests/integration/automation/test_iso_workflow.py b/tests/integration/automation/test_iso_workflow.py
+index 7fed18d..50c8f5b 100644
+--- a/tests/integration/automation/test_iso_workflow.py
++++ b/tests/integration/automation/test_iso_workflow.py
+@@ -221,7 +221,7 @@ def test_full_iso_workflow_invalid_chunk_overlap():
+                 input_mapping=new_mapping,
+             )
+             break
+-    definition = definition.copy(update={"nodes": tuple(nodes)})
++    definition = definition.model_copy(update={"nodes": tuple(nodes)})
+ 
+     ctx = build_context()
+     doc_bytes = load_document_bytes()
+diff --git a/tests/integration/workflow_contracts/test_workflow_contracts.py b/tests/integration/workflow_contracts/test_workflow_contracts.py
+new file mode 100644
+index 0000000..7255f27
+--- /dev/null
++++ b/tests/integration/workflow_contracts/test_workflow_contracts.py
+@@ -0,0 +1,116 @@
++"""Evidence-backed contracts for the twelve principal product workflows.
++
++These tests verify that every workflow has a real registry page target (where
++applicable) and a callable backend service boundary. Optional Streamlit
++renderer resolution is exercised when Streamlit is installed. The suite does
++not claim browser-level interaction coverage.
++"""
++
++from __future__ import annotations
++
++import importlib
++import importlib.util
++from dataclasses import dataclass
++from pathlib import Path
++
++import pytest
++
++from ui.navigation import MAIN_PAGE_TARGETS
++from ui.runtime import execute_page
++
++
++@dataclass(frozen=True)
++class WorkflowBoundary:
++    workflow_id: str
++    name: str
++    page_label: str | None
++    service_module: str
++    service_path: str
++
++
++WORKFLOWS = (
++    WorkflowBoundary("W01", "Login and trusted session", None,
++                     "iso_assistant.security.authentication", "AuthenticationService.validate_session"),
++    WorkflowBoundary("W02", "Project create/select", "Dashboard",
++                     "iso_assistant.services.project_service", "ProjectService.create_project"),
++    WorkflowBoundary("W03", "Document ingestion and evidence", "Document Workspace",
++                     "iso_assistant.ai.pipeline", "DocumentPipelineService.run"),
++    WorkflowBoundary("W04", "Control monitoring", "Control Monitoring",
++                     "iso_assistant.soa.implementation_service", "ControlImplementationService.monitor"),
++    WorkflowBoundary("W05", "Gap analysis", "Gap Analysis",
++                     "iso_assistant.services.gap_analysis", "GapAnalysisService.get_compliance_metrics"),
++    WorkflowBoundary("W06", "Risk register and treatment", "Risk Register",
++                     "iso_assistant.services.risk_assessment_service", "RiskAssessmentService.list_risks"),
++    WorkflowBoundary("W07", "Assessment report generation", "Reports",
++                     "iso_assistant.services.assessment_report_service", "AssessmentReportService.generate_report"),
++    WorkflowBoundary("W08", "ISMS objectives and measurements", "ISMS Governance",
++                     "iso_assistant.services.governance_facade", "governance_services.objectives.list_objectives"),
++    WorkflowBoundary("W09", "Governance operations and reviews", "ISMS Governance",
++                     "iso_assistant.services.governance_facade", "governance_services.internal_audits.list_programs"),
++    WorkflowBoundary("W10", "Automation execution", "Automation Center",
++                     "iso_assistant.services.automation_center_service", "AutomationCenterService.execute_workflow"),
++    WorkflowBoundary("W11", "Backup and restore", "Backup & Restore",
++                     "iso_assistant.services.database_backup_service", "DatabaseSnapshotService.create"),
++    WorkflowBoundary("W12", "Data integrity verification", "Data Integrity",
++                     "iso_assistant.services.data_integrity_service", "DataIntegrityService.inventory"),
++)
++
++
++def _resolve_path(value, dotted_path: str):
++    for part in dotted_path.split("."):
++        value = getattr(value, part)
++    return value
++
++
++@pytest.mark.parametrize("workflow", WORKFLOWS, ids=lambda item: item.workflow_id)
++def test_workflow_has_callable_backend_boundary(workflow: WorkflowBoundary):
++    module = importlib.import_module(workflow.service_module)
++    target = _resolve_path(module, workflow.service_path)
++    assert callable(target), f"{workflow.workflow_id} has no callable service boundary"
++
++
++@pytest.mark.parametrize("workflow", WORKFLOWS, ids=lambda item: item.workflow_id)
++def test_workflow_page_target_is_present_and_resolves_to_a_module(workflow: WorkflowBoundary):
++    if workflow.page_label is None:
++        module_name = "ui.auth"
++    else:
++        assert workflow.page_label in MAIN_PAGE_TARGETS
++        module_name, renderer_name = MAIN_PAGE_TARGETS[workflow.page_label]
++        assert renderer_name
++    spec = importlib.util.find_spec(module_name)
++    assert spec is not None, f"{workflow.workflow_id} page module {module_name} is missing"
++    assert spec.origin is not None and Path(spec.origin).is_file()
++
++
++@pytest.mark.parametrize(
++    "workflow",
++    [item for item in WORKFLOWS if item.page_label is not None],
++    ids=lambda item: item.workflow_id,
++)
++def test_streamlit_registry_resolves_real_renderer_when_available(workflow: WorkflowBoundary):
++    pytest.importorskip("streamlit")
++    from ui.navigation import resolve_renderer
++
++    renderer = resolve_renderer(workflow.page_label, MAIN_PAGE_TARGETS)
++    assert callable(renderer)
++
++
++@pytest.mark.parametrize("workflow", WORKFLOWS, ids=lambda item: item.workflow_id)
++def test_workflow_dispatch_boundary_executes_and_contains_page_failure(workflow: WorkflowBoundary):
++    observed: list[str] = []
++    result = execute_page(workflow.name, lambda: workflow.workflow_id)
++    assert result == workflow.workflow_id
++
++    def fail():
++        raise ValueError("synthetic boundary failure")
++
++    stopped: list[bool] = []
++    failed = execute_page(
++        workflow.name,
++        fail,
++        report=lambda name, severity, message: observed.append(name),
++        stop=lambda: stopped.append(True),
++    )
++    assert failed is None
++    assert observed == [workflow.name]
++    assert stopped == [True]
+diff --git a/tests/unit/ai/test_document_pipeline_contract.py b/tests/unit/ai/test_document_pipeline_contract.py
+new file mode 100644
+index 0000000..0217182
+--- /dev/null
++++ b/tests/unit/ai/test_document_pipeline_contract.py
+@@ -0,0 +1,138 @@
++from __future__ import annotations
++
++from types import SimpleNamespace
++
++import pytest
++from pydantic import ValidationError
++
++from iso_assistant.ai.pipeline import (
++    DOCUMENT_PIPELINE_CONTRACT_VERSION,
++    DocumentPipelineRequest,
++    DocumentPipelineService,
++    PipelineExecutionStatus,
++    PipelineStage,
++    PipelineStageStatus,
++)
++from iso_assistant.services.document_intelligence_service import DocumentIntelligenceService
++from iso_assistant.services.document_service import DocumentService
++from iso_assistant.services.passage_evidence_service import PassageEvidenceService
++
++
++def _request(**overrides):
++    values = {
++        "project_id": "project-1",
++        "filename": "policy.pdf",
++        "content": b"%PDF-1.4 test",
++    }
++    values.update(overrides)
++    return DocumentPipelineRequest(**values)
++
++
++def test_pipeline_contract_is_explicit_and_versioned():
++    request = _request()
++    assert DOCUMENT_PIPELINE_CONTRACT_VERSION == "1.0"
++    assert request.project_id == "project-1"
++    assert request.content == b"%PDF-1.4 test"
++    assert "content" not in request.model_dump()
++
++
++def test_pipeline_request_rejects_missing_project_and_empty_content():
++    with pytest.raises(ValidationError):
++        _request(project_id="")
++    with pytest.raises(ValidationError):
++        _request(content=b"")
++
++
++def test_pipeline_run_returns_completed_ingestion_and_indexing(monkeypatch):
++    document = SimpleNamespace(id="doc-1", filename="policy.pdf", extraction_status="SUCCESS")
++    processing = SimpleNamespace(
++        document_id="doc-1",
++        classification=SimpleNamespace(category="POLICY"),
++        section_count=2,
++        passage_count=4,
++    )
++    monkeypatch.setattr(DocumentService, "ingest_document", staticmethod(lambda *a, **k: document))
++    monkeypatch.setattr(
++        DocumentIntelligenceService,
++        "process_document",
++        staticmethod(lambda *a, **k: processing),
++    )
++
++    result = DocumentPipelineService.run(object(), object(), _request())
++
++    assert result.status is PipelineExecutionStatus.COMPLETED
++    assert result.document_id == "doc-1"
++    assert result.completed_stages == (PipelineStage.INGESTION, PipelineStage.INDEXING)
++    assert [stage.status for stage in result.stages] == [
++        PipelineStageStatus.SUCCEEDED,
++        PipelineStageStatus.SUCCEEDED,
++    ]
++    assert result.stages[1].output["passage_count"] == 4
++
++
++def test_pipeline_run_reports_partial_when_indexing_fails(monkeypatch):
++    document = SimpleNamespace(id="doc-2", filename="policy.pdf", extraction_status="SUCCESS")
++    monkeypatch.setattr(DocumentService, "ingest_document", staticmethod(lambda *a, **k: document))
++
++    def fail_index(*args, **kwargs):
++        raise RuntimeError("private document text must not escape")
++
++    monkeypatch.setattr(DocumentIntelligenceService, "process_document", staticmethod(fail_index))
++    result = DocumentPipelineService.run(object(), object(), _request())
++
++    assert result.status is PipelineExecutionStatus.PARTIAL
++    assert result.document_id == "doc-2"
++    assert result.completed_stages == (PipelineStage.INGESTION,)
++    assert result.failed_stage is PipelineStage.INDEXING
++    assert result.stages[-1].error is not None
++    assert "private document text" not in result.stages[-1].error.message
++
++
++def test_pipeline_run_reports_ingestion_failure_without_document_id(monkeypatch):
++    def fail_ingest(*args, **kwargs):
++        raise ValueError("private path")
++
++    monkeypatch.setattr(DocumentService, "ingest_document", staticmethod(fail_ingest))
++    result = DocumentPipelineService.run(object(), object(), _request())
++
++    assert result.status is PipelineExecutionStatus.FAILED
++    assert result.document_id is None
++    assert result.failed_stage is PipelineStage.INGESTION
++    assert result.stages[0].error is not None
++    assert result.stages[0].error.category.value == "VALIDATION"
++    assert "private path" not in result.stages[0].error.message
++
++
++def test_evidence_stage_delegates_project_and_control_scope(monkeypatch):
++    expected = SimpleNamespace(
++        evidence_id="evidence-1",
++        document_id="doc-3",
++        control_links=[object(), object()],
++        source_status="CURRENT",
++    )
++    captured = {}
++
++    def create(db, project_id, passage_id, user_context, **kwargs):
++        captured.update(project_id=project_id, passage_id=passage_id, kwargs=kwargs)
++        return expected
++
++    monkeypatch.setattr(PassageEvidenceService, "create_from_passage", staticmethod(create))
++    from iso_assistant.ai.pipeline import PassageEvidenceRequest
++
++    result = DocumentPipelineService.create_evidence(
++        object(),
++        object(),
++        PassageEvidenceRequest(
++            project_id="project-3",
++            passage_id="passage-3",
++            control_ids=("A.5.1", "A.5.2"),
++        ),
++    )
++
++    assert result.status is PipelineStageStatus.SUCCEEDED
++    assert result.document_id == "doc-3"
++    assert result.output["evidence_id"] == "evidence-1"
++    assert result.output["control_link_count"] == 2
++    assert captured["project_id"] == "project-3"
++    assert captured["passage_id"] == "passage-3"
++    assert captured["kwargs"]["control_ids"] == ["A.5.1", "A.5.2"]
+diff --git a/tests/unit/automation/test_pydantic_v2_model_copy.py b/tests/unit/automation/test_pydantic_v2_model_copy.py
+new file mode 100644
+index 0000000..4a3593d
+--- /dev/null
++++ b/tests/unit/automation/test_pydantic_v2_model_copy.py
+@@ -0,0 +1,19 @@
++from __future__ import annotations
++
++from iso_assistant.automation.workflow.models import WorkflowDefinition
++
++
++def test_workflow_definition_model_copy_preserves_type_and_original():
++    original = WorkflowDefinition(
++        workflow_id="copy-contract",
++        name="Original workflow",
++        version="1.0.0",
++        description="Original description",
++    )
++
++    updated = original.model_copy(update={"description": "Updated description"})
++
++    assert isinstance(updated, WorkflowDefinition)
++    assert updated.description == "Updated description"
++    assert original.description == "Original description"
++    assert updated.nodes == original.nodes
+diff --git a/tests/unit/governance/test_governance_facade.py b/tests/unit/governance/test_governance_facade.py
+new file mode 100644
+index 0000000..800fbcd
+--- /dev/null
++++ b/tests/unit/governance/test_governance_facade.py
+@@ -0,0 +1,41 @@
++from __future__ import annotations
++
++from iso_assistant.services.corrective_action_service import CorrectiveActionService
++from iso_assistant.services.governance_dashboard_service import GovernanceDashboardService
++from iso_assistant.services.governance_facade import (
++    GovernanceServiceFacade,
++    get_governance_services,
++    governance_services,
++)
++from iso_assistant.services.internal_audit_service import InternalAuditService
++from iso_assistant.services.isms_governance_service import ISMSGovernanceService
++from iso_assistant.services.management_review_service import ManagementReviewService
++
++
++def test_governance_facade_is_a_stable_explicit_service_boundary():
++    facade = get_governance_services()
++
++    assert facade is governance_services
++    assert isinstance(facade, GovernanceServiceFacade)
++    assert facade.objectives is ISMSGovernanceService
++    assert facade.internal_audits is InternalAuditService
++    assert facade.corrective_actions is CorrectiveActionService
++    assert facade.management_reviews is ManagementReviewService
++    assert facade.dashboard is GovernanceDashboardService
++
++
++def test_governance_facade_exposes_expected_public_operations():
++    assert callable(governance_services.objectives.list_objectives)
++    assert callable(governance_services.internal_audits.list_programs)
++    assert callable(governance_services.corrective_actions.list_nonconformities)
++    assert callable(governance_services.management_reviews.list_reviews)
++    assert callable(governance_services.dashboard.build)
++
++
++def test_governance_facade_is_immutable():
++    try:
++        governance_services.objectives = object()  # type: ignore[misc]
++    except (AttributeError, TypeError):
++        pass
++    else:  # pragma: no cover - defensive assertion
++        raise AssertionError("The governance facade must be immutable.")
+diff --git a/ui/isms_governance.py b/ui/isms_governance.py
+index 28934c3..3768e1e 100644
+--- a/ui/isms_governance.py
++++ b/ui/isms_governance.py
+@@ -1,7 +1,7 @@
+ """ISMS Objectives & Performance UI.
+ 
+ This page is intentionally thin: authorization, project isolation, validation,
+-state transitions and audit logging are enforced by ISMSGovernanceService.
++state transitions and audit logging are enforced by the governance domain services.
+ """
+ 
+ from __future__ import annotations
+@@ -15,7 +15,7 @@ from iso_assistant.constants import Permission
+ from iso_assistant.db.connection import SessionLocal
+ from iso_assistant.domain_config import DomainValidationError, UnauthorizedActionError
+ from iso_assistant.governance.errors import ISMSGovernanceError
+-from iso_assistant.services.isms_governance_service import ISMSGovernanceService
++from iso_assistant.services.governance_facade import governance_services
+ from ui.isms_governance_extended import render_governance_extension
+ 
+ 
+@@ -39,8 +39,8 @@ def render_isms_governance(trusted, project) -> None:
+ 
+     db = SessionLocal()
+     try:
+-        dashboard = ISMSGovernanceService.dashboard(db, trusted.context, project.id)
+-        objectives = ISMSGovernanceService.list_objectives(db, trusted.context, project.id)
++        dashboard = governance_services.objectives.dashboard(db, trusted.context, project.id)
++        objectives = governance_services.objectives.list_objectives(db, trusted.context, project.id)
+     except UnauthorizedActionError:
+         st.error(_ACCESS_ERROR)
+         return
+@@ -104,7 +104,7 @@ def render_isms_governance(trusted, project) -> None:
+             if submitted:
+                 db = SessionLocal()
+                 try:
+-                    ISMSGovernanceService.create_objective(
++                    governance_services.objectives.create_objective(
+                         db, trusted.context, project.id, objective_code=code, title=title,
+                         description=description, intended_outcome=outcome, scope=scope,
+                         owner_user_id=owner.strip() or None, priority=priority,
+@@ -134,11 +134,11 @@ def render_isms_governance(trusted, project) -> None:
+         db = SessionLocal()
+         try:
+             selected = next(o for o in objectives if o.id == objective_id)
+-            metrics = ISMSGovernanceService.list_metrics(db, trusted.context, project.id, objective_id)
+-            measurements = ISMSGovernanceService.list_measurements(db, trusted.context, project.id, objective_id)
+-            revisions = ISMSGovernanceService.list_revisions(db, trusted.context, project.id, objective_id)
++            metrics = governance_services.objectives.list_metrics(db, trusted.context, project.id, objective_id)
++            measurements = governance_services.objectives.list_measurements(db, trusted.context, project.id, objective_id)
++            revisions = governance_services.objectives.list_revisions(db, trusted.context, project.id, objective_id)
+             performance = [
+-                ISMSGovernanceService.performance_for_metric(db, trusted.context, project.id, objective_id, m.id)
++                governance_services.objectives.performance_for_metric(db, trusted.context, project.id, objective_id, m.id)
+                 for m in metrics if m.is_active
+             ]
+         except UnauthorizedActionError:
+@@ -157,7 +157,7 @@ def render_isms_governance(trusted, project) -> None:
+             if st.button("Approve and activate objective", key="isms_approve_objective"):
+                 db = SessionLocal()
+                 try:
+-                    ISMSGovernanceService.approve_objective(db, trusted.context, project.id, objective_id)
++                    governance_services.objectives.approve_objective(db, trusted.context, project.id, objective_id)
+                     db.commit()
+                     st.success("Objective approved and activated.")
+                     st.rerun()
+@@ -197,7 +197,7 @@ def render_isms_governance(trusted, project) -> None:
+                 if metric_submit:
+                     db = SessionLocal()
+                     try:
+-                        ISMSGovernanceService.create_metric(
++                        governance_services.objectives.create_metric(
+                             db, trusted.context, project.id, objective_id,
+                             metric_code=m_code, name=m_name, unit=m_unit,
+                             target_value=m_target, baseline_value=m_baseline if baseline_known else None,
+@@ -234,7 +234,7 @@ def render_isms_governance(trusted, project) -> None:
+                     db = SessionLocal()
+                     try:
+                         ids = [part.strip() for part in evidence_ids.split(",") if part.strip()]
+-                        ISMSGovernanceService.record_measurement(
++                        governance_services.objectives.record_measurement(
+                             db, trusted.context, project.id, objective_id, metric_labels[chosen_metric],
+                             measured_value=measured_value, period_start=period_start,
+                             period_end=period_end,
+@@ -273,7 +273,7 @@ def render_isms_governance(trusted, project) -> None:
+                 if link_submit:
+                     db = SessionLocal()
+                     try:
+-                        ISMSGovernanceService.link_entity(
++                        governance_services.objectives.link_entity(
+                             db, trusted.context, project.id, objective_id,
+                             entity_type=link_type, entity_id=link_id,
+                             relationship=link_relation, rationale=link_rationale,
+@@ -309,7 +309,7 @@ def render_isms_governance(trusted, project) -> None:
+                         if st.button("Verify measurement", key=f"verify_{measurement.id}"):
+                             db = SessionLocal()
+                             try:
+-                                ISMSGovernanceService.verify_measurement(
++                                governance_services.objectives.verify_measurement(
+                                     db, trusted.context, project.id, measurement.id,
+                                     comment="Verified through ISMS Governance workspace.",
+                                 )
+diff --git a/ui/isms_governance_extended.py b/ui/isms_governance_extended.py
+index 0018baf..bd77221 100644
+--- a/ui/isms_governance_extended.py
++++ b/ui/isms_governance_extended.py
+@@ -7,10 +7,7 @@ import streamlit as st
+ from sqlalchemy.exc import SQLAlchemyError
+ 
+ from iso_assistant.domain_config import DomainValidationError, UnauthorizedActionError
+-from iso_assistant.services.corrective_action_service import CorrectiveActionService
+-from iso_assistant.services.governance_dashboard_service import GovernanceDashboardService
+-from iso_assistant.services.internal_audit_service import InternalAuditService
+-from iso_assistant.services.management_review_service import ManagementReviewService
++from iso_assistant.services.governance_facade import governance_services
+ from iso_assistant.db.connection import SessionLocal
+ 
+ 
+@@ -39,7 +36,7 @@ def render_governance_extension(trusted, project) -> None:
+     with tabs[0]:
+         db = SessionLocal()
+         try:
+-            view = GovernanceDashboardService.build(db, trusted.context, project.id)
++            view = governance_services.dashboard.build(db, trusted.context, project.id)
+         except Exception:
+             st.error("The continual-improvement dashboard could not be loaded.")
+             return
+@@ -73,9 +70,9 @@ def render_governance_extension(trusted, project) -> None:
+     with tabs[1]:
+         db = SessionLocal()
+         try:
+-            programs = InternalAuditService.list_programs(db, trusted.context, project.id)
+-            engagements = InternalAuditService.list_engagements(db, trusted.context, project.id)
+-            audit_findings = InternalAuditService.list_findings(db, trusted.context, project.id)
++            programs = governance_services.internal_audits.list_programs(db, trusted.context, project.id)
++            engagements = governance_services.internal_audits.list_engagements(db, trusted.context, project.id)
++            audit_findings = governance_services.internal_audits.list_findings(db, trusted.context, project.id)
+         finally:
+             db.close()
+         st.markdown("#### Risk-based audit programme")
+@@ -89,7 +86,7 @@ def render_governance_extension(trusted, project) -> None:
+                 frequency = st.selectbox("Frequency", ["ANNUAL", "SEMIANNUAL", "QUARTERLY", "RISK_TRIGGERED"])
+                 rationale = st.text_area("Risk-based rationale and prioritization")
+                 if st.form_submit_button("Create draft programme"):
+-                    _run(lambda db: InternalAuditService.create_program(db, trusted.context, project.id,
++                    _run(lambda db: governance_services.internal_audits.create_program(db, trusted.context, project.id,
+                         program_code=code, title=title, period_start=start, period_end=end,
+                         owner_user_id=owner, frequency=frequency, risk_based_rationale=rationale), "Draft audit programme created.")
+         if programs:
+@@ -98,7 +95,7 @@ def render_governance_extension(trusted, project) -> None:
+             if draft_programs:
+                 chosen = st.selectbox("Programme to approve", draft_programs, format_func=lambda p: f"{p.program_code} — {p.title}", key="gov_approve_program")
+                 if st.button("Approve selected programme"):
+-                    _run(lambda db: InternalAuditService.approve_program(db, trusted.context, project.id, chosen.id), "Audit programme approved.")
++                    _run(lambda db: governance_services.internal_audits.approve_program(db, trusted.context, project.id, chosen.id), "Audit programme approved.")
+         st.markdown("#### Audit engagements")
+         approved_programs = [p for p in programs if p.status == "APPROVED"]
+         if approved_programs:
+@@ -115,7 +112,7 @@ def render_governance_extension(trusted, project) -> None:
+                     pend = st.date_input("Planned end", value=min(date.today() + timedelta(days=7), program.period_end))
+                     lead = st.text_input("Lead auditor user ID")
+                     if st.form_submit_button("Create engagement"):
+-                        _run(lambda db: InternalAuditService.create_engagement(db, trusted.context, project.id, program.id,
++                        _run(lambda db: governance_services.internal_audits.create_engagement(db, trusted.context, project.id, program.id,
+                             engagement_code=ecode, title=etitle, audit_objective=objective, scope=scope,
+                             criteria=criteria, method=method, planned_start=pstart, planned_end=pend,
+                             lead_auditor_user_id=lead), "Audit engagement created.")
+@@ -135,7 +132,7 @@ def render_governance_extension(trusted, project) -> None:
+                             disposition = st.text_area("Disposition rationale")
+                             close_finding = st.checkbox("Close finding")
+                             if st.form_submit_button("Record disposition"):
+-                                _run(lambda db: InternalAuditService.disposition_finding(db, trusted.context, project.id,
++                                _run(lambda db: governance_services.internal_audits.disposition_finding(db, trusted.context, project.id,
+                                     finding_choice.id, disposition=disposition, close=close_finding), "Finding disposition recorded.")
+             selectable = [e for e in engagements if e.status in {"DRAFT", "APPROVED", "IN_PROGRESS"}]
+             if selectable:
+@@ -146,12 +143,12 @@ def render_governance_extension(trusted, project) -> None:
+                             auditor_id = st.text_input("Auditor user ID")
+                             assignment_role = st.selectbox("Assignment role", ["AUDITOR", "OBSERVER"])
+                             if st.form_submit_button("Assign auditor"):
+-                                _run(lambda db: InternalAuditService.assign_auditor(db, trusted.context, project.id, selected.id,
++                                _run(lambda db: governance_services.internal_audits.assign_auditor(db, trusted.context, project.id, selected.id,
+                                     auditor_user_id=auditor_id, role=assignment_role), "Auditor assigned and independence checked.")
+                 if selected.status == "DRAFT" and st.button("Approve engagement"):
+-                    _run(lambda db: InternalAuditService.approve_engagement(db, trusted.context, project.id, selected.id), "Engagement approved.")
++                    _run(lambda db: governance_services.internal_audits.approve_engagement(db, trusted.context, project.id, selected.id), "Engagement approved.")
+                 if selected.status == "APPROVED" and st.button("Start fieldwork"):
+-                    _run(lambda db: InternalAuditService.start_engagement(db, trusted.context, project.id, selected.id), "Fieldwork started.")
++                    _run(lambda db: governance_services.internal_audits.start_engagement(db, trusted.context, project.id, selected.id), "Fieldwork started.")
+                 if selected.status == "IN_PROGRESS":
+                     with st.form("gov_audit_criterion"):
+                         ccode = st.text_input("Criterion code")
+@@ -159,7 +156,7 @@ def render_governance_extension(trusted, project) -> None:
+                         result = st.selectbox("Result", ["PASS", "FAIL", "PARTIAL", "NOT_APPLICABLE"])
+                         rationale = st.text_area("Auditor rationale / evidence summary")
+                         if st.form_submit_button("Record criterion result"):
+-                            _run(lambda db: InternalAuditService.record_criterion(db, trusted.context, project.id, selected.id,
++                            _run(lambda db: governance_services.internal_audits.record_criterion(db, trusted.context, project.id, selected.id,
+                                 criterion_code=ccode, criterion_title=ctitle, result=result, rationale=rationale), "Criterion result recorded.")
+                     with st.form("gov_audit_finding"):
+                         fcode = st.text_input("Finding code")
+@@ -169,16 +166,16 @@ def render_governance_extension(trusted, project) -> None:
+                         evidence = st.text_area("Objective evidence")
+                         requirement = st.text_input("Requirement / criterion reference")
+                         if st.form_submit_button("Record finding"):
+-                            _run(lambda db: InternalAuditService.create_finding(db, trusted.context, project.id, selected.id,
++                            _run(lambda db: governance_services.internal_audits.create_finding(db, trusted.context, project.id, selected.id,
+                                 finding_code=fcode, finding_type=ftype, severity=severity, description=desc,
+                                 objective_evidence=evidence, requirement_reference=requirement), "Audit finding recorded.")
+                     if st.button("Complete and freeze audit report"):
+-                        _run(lambda db: InternalAuditService.complete_report(db, trusted.context, project.id, selected.id), "Audit report completed and versioned.")
++                        _run(lambda db: governance_services.internal_audits.complete_report(db, trusted.context, project.id, selected.id), "Audit report completed and versioned.")
+ 
+     with tabs[2]:
+         db = SessionLocal()
+         try:
+-            ncs = CorrectiveActionService.list_nonconformities(db, trusted.context, project.id)
++            ncs = governance_services.corrective_actions.list_nonconformities(db, trusted.context, project.id)
+         finally:
+             db.close()
+         eligible_findings = [f for f in audit_findings if f.finding_type == "NONCONFORMITY" and not f.nonconformity_id]
+@@ -191,7 +188,7 @@ def render_governance_extension(trusted, project) -> None:
+                     nc_owner = st.text_input("Accountable owner user ID")
+                     nc_severity = st.selectbox("Severity", ["LOW", "MEDIUM", "HIGH", "CRITICAL"], index=2)
+                     if st.form_submit_button("Create linked nonconformity"):
+-                        _run(lambda db: CorrectiveActionService.create_nonconformity(db, trusted.context, project.id,
++                        _run(lambda db: governance_services.corrective_actions.create_nonconformity(db, trusted.context, project.id,
+                             nonconformity_code=nc_code, requirement_reference=source_finding.requirement_reference or source_finding.criterion_code,
+                             description=source_finding.description, objective_evidence=source_finding.objective_evidence,
+                             owner_user_id=nc_owner, severity=nc_severity, source_type="INTERNAL_AUDIT_FINDING", source_id=source_finding.id),
+@@ -205,7 +202,7 @@ def render_governance_extension(trusted, project) -> None:
+                 owner = st.text_input("Accountable owner user ID")
+                 severity = st.selectbox("Severity", ["LOW", "MEDIUM", "HIGH", "CRITICAL"])
+                 if st.form_submit_button("Register nonconformity"):
+-                    _run(lambda db: CorrectiveActionService.create_nonconformity(db, trusted.context, project.id,
++                    _run(lambda db: governance_services.corrective_actions.create_nonconformity(db, trusted.context, project.id,
+                         nonconformity_code=code, requirement_reference=requirement, description=description,
+                         objective_evidence=evidence, owner_user_id=owner, severity=severity), "Nonconformity registered.")
+         if ncs:
+@@ -218,44 +215,44 @@ def render_governance_extension(trusted, project) -> None:
+                         correction = st.text_area("Immediate correction")
+                         containment = st.text_area("Containment")
+                         if st.form_submit_button("Record correction and containment"):
+-                            _run(lambda db: CorrectiveActionService.record_correction_and_containment(db, trusted.context, project.id, nc.id, correction=correction, containment=containment), "Correction and containment recorded.")
++                            _run(lambda db: governance_services.corrective_actions.record_correction_and_containment(db, trusted.context, project.id, nc.id, correction=correction, containment=containment), "Correction and containment recorded.")
+                     with st.form("gov_nc_cause"):
+                         cause = st.text_area("Cause analysis")
+                         if st.form_submit_button("Record cause analysis"):
+-                            _run(lambda db: CorrectiveActionService.record_cause_analysis(db, trusted.context, project.id, nc.id, cause_analysis=cause), "Cause analysis recorded.")
++                            _run(lambda db: governance_services.corrective_actions.record_cause_analysis(db, trusted.context, project.id, nc.id, cause_analysis=cause), "Cause analysis recorded.")
+                     with st.form("gov_nc_action"):
+                         acode = st.text_input("Corrective action code")
+                         adesc = st.text_area("Corrective action")
+                         aowner = st.text_input("Action owner user ID")
+                         due = st.date_input("Due date", value=date.today() + timedelta(days=30))
+                         if st.form_submit_button("Create corrective action"):
+-                            _run(lambda db: CorrectiveActionService.create_action(db, trusted.context, project.id, nc.id, action_code=acode, description=adesc, owner_user_id=aowner, due_date=due), "Corrective action created.")
++                            _run(lambda db: governance_services.corrective_actions.create_action(db, trusted.context, project.id, nc.id, action_code=acode, description=adesc, owner_user_id=aowner, due_date=due), "Corrective action created.")
+                 db = SessionLocal()
+                 try:
+-                    actions = CorrectiveActionService.list_actions(db, trusted.context, project.id, nc.id)
++                    actions = governance_services.corrective_actions.list_actions(db, trusted.context, project.id, nc.id)
+                 finally:
+                     db.close()
+                 for action in actions:
+                     with st.expander(f"{action.action_code} — {action.status} (due {action.due_date})"):
+                         st.write(action.description)
+                         if action.status == "OPEN" and st.button("Start action", key=f"gov_start_{action.id}"):
+-                            _run(lambda db, aid=action.id: CorrectiveActionService.start_action(db, trusted.context, project.id, aid), "Corrective action started.")
++                            _run(lambda db, aid=action.id: governance_services.corrective_actions.start_action(db, trusted.context, project.id, aid), "Corrective action started.")
+                         if action.status in {"OPEN", "IN_PROGRESS", "INEFFECTIVE"}:
+                             with st.form(f"gov_implement_{action.id}"):
+                                 notes = st.text_area("Implementation notes", key=f"gov_impl_notes_{action.id}")
+                                 if st.form_submit_button("Mark implemented"):
+-                                    _run(lambda db, aid=action.id, n=notes: CorrectiveActionService.mark_implemented(db, trusted.context, project.id, aid, implementation_notes=n), "Action marked implemented; independent verification is still required.")
++                                    _run(lambda db, aid=action.id, n=notes: governance_services.corrective_actions.mark_implemented(db, trusted.context, project.id, aid, implementation_notes=n), "Action marked implemented; independent verification is still required.")
+                         if action.status == "IMPLEMENTED":
+                             with st.form(f"gov_verify_{action.id}"):
+                                 effective = st.checkbox("Effectiveness demonstrated")
+                                 notes = st.text_area("Verification evidence and rationale")
+                                 if st.form_submit_button("Verify effectiveness"):
+-                                    _run(lambda db, aid=action.id, e=effective, n=notes: CorrectiveActionService.verify_effectiveness(db, trusted.context, project.id, aid, effective=e, verification_notes=n), "Effectiveness review recorded.")
++                                    _run(lambda db, aid=action.id, e=effective, n=notes: governance_services.corrective_actions.verify_effectiveness(db, trusted.context, project.id, aid, effective=e, verification_notes=n), "Effectiveness review recorded.")
+ 
+     with tabs[3]:
+         db = SessionLocal()
+         try:
+-            reviews = ManagementReviewService.list_reviews(db, trusted.context, project.id)
++            reviews = governance_services.management_reviews.list_reviews(db, trusted.context, project.id)
+         finally:
+             db.close()
+         with st.expander("Create management review"):
+@@ -266,7 +263,7 @@ def render_governance_extension(trusted, project) -> None:
+                 scope = st.text_area("Review scope")
+                 chair = st.text_input("Management-review chair user ID")
+                 if st.form_submit_button("Create review"):
+-                    _run(lambda db: ManagementReviewService.create_review(db, trusted.context, project.id,
++                    _run(lambda db: governance_services.management_reviews.create_review(db, trusted.context, project.id,
+                         review_code=code, period_start=start, period_end=end, scope=scope, chair_user_id=chair), "Management review created.")
+         if reviews:
+             st.dataframe([{"Code": r.review_code, "Version": r.version_number, "Period": f"{r.period_start} – {r.period_end}", "Chair": r.chair_user_id, "Status": r.status} for r in reviews], use_container_width=True, hide_index=True)
+@@ -274,14 +271,14 @@ def render_governance_extension(trusted, project) -> None:
+             if active_reviews:
+                 review = st.selectbox("Management review", active_reviews, format_func=lambda r: f"{r.review_code} v{r.version_number} — {r.status}", key="gov_review_select")
+                 if review.status in {"DRAFT", "PREPARED"} and st.button("Capture / refresh immutable input snapshot"):
+-                    _run(lambda db: ManagementReviewService.prepare_snapshot(db, trusted.context, project.id, review.id), "Management-review snapshot captured.")
++                    _run(lambda db: governance_services.management_reviews.prepare_snapshot(db, trusted.context, project.id, review.id), "Management-review snapshot captured.")
+                 if review.status == "PREPARED":
+                     with st.form("gov_hold_review"):
+                         meeting_day = st.date_input("Meeting date", value=date.today())
+                         attendees = st.text_input("Attendees (comma-separated)")
+                         minutes = st.text_area("Minutes / retained record")
+                         if st.form_submit_button("Mark meeting held"):
+-                            _run(lambda db: ManagementReviewService.hold_review(db, trusted.context, project.id, review.id,
++                            _run(lambda db: governance_services.management_reviews.hold_review(db, trusted.context, project.id, review.id,
+                                 meeting_date=datetime.combine(meeting_day, time(12)), attendees=[x.strip() for x in attendees.split(",") if x.strip()], minutes=minutes), "Management review marked held.")
+                 if review.status == "HELD":
+                     with st.form("gov_review_decision"):
+@@ -291,11 +288,11 @@ def render_governance_extension(trusted, project) -> None:
+                         owner = st.text_input("Action owner user ID")
+                         due = st.date_input("Due date", value=date.today() + timedelta(days=30))
+                         if st.form_submit_button("Record decision"):
+-                            _run(lambda db: ManagementReviewService.add_decision(db, trusted.context, project.id, review.id,
++                            _run(lambda db: governance_services.management_reviews.add_decision(db, trusted.context, project.id, review.id,
+                                 category=category, description=desc, rationale=rationale, owner_user_id=owner, due_date=due), "Management-review decision recorded.")
+                     db = SessionLocal()
+                     try:
+-                        decision_rows = ManagementReviewService.list_decisions(db, trusted.context, project.id, review.id)
++                        decision_rows = governance_services.management_reviews.list_decisions(db, trusted.context, project.id, review.id)
+                     finally:
+                         db.close()
+                     if decision_rows:
+@@ -307,7 +304,7 @@ def render_governance_extension(trusted, project) -> None:
+                                 relationship = st.selectbox("Relationship", ["ADDRESSES", "TRACKS", "REQUIRES"])
+                                 link_rationale = st.text_input("Link rationale")
+                                 if st.form_submit_button("Link source record"):
+-                                    _run(lambda db: ManagementReviewService.link_decision(db, trusted.context, project.id, selected_decision.id,
++                                    _run(lambda db: governance_services.management_reviews.link_decision(db, trusted.context, project.id, selected_decision.id,
+                                         entity_type=source_type, entity_id=source_id, relationship=relationship, rationale=link_rationale), "Decision source linked.")
+                     if decision_rows:
+                         with st.expander("Track management-review actions"):
+@@ -316,8 +313,8 @@ def render_governance_extension(trusted, project) -> None:
+                                     format_func=lambda d: f"{d.category} — {d.status}: {d.description[:60]}")
+                                 new_status = st.selectbox("New status", ["OPEN", "IN_PROGRESS", "COMPLETED", "CANCELLED"])
+                                 if st.form_submit_button("Update decision status"):
+-                                    _run(lambda db: ManagementReviewService.update_decision_status(db, trusted.context, project.id,
++                                    _run(lambda db: governance_services.management_reviews.update_decision_status(db, trusted.context, project.id,
+                                         decision_to_update.id, status=new_status), "Management-review action status updated.")
+                     acknowledge_partial = st.checkbox("I acknowledge any missing input limitations in the snapshot", key=f"gov_partial_ack_{review.id}")
+                     if st.button("Approve management review"):
+-                        _run(lambda db: ManagementReviewService.approve_review(db, trusted.context, project.id, review.id, acknowledge_partial=acknowledge_partial), "Management review approved.")
++                        _run(lambda db: governance_services.management_reviews.approve_review(db, trusted.context, project.id, review.id, acknowledge_partial=acknowledge_partial), "Management review approved.")

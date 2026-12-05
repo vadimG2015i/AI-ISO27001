@@ -1,0 +1,48 @@
+TASK 7.8.3-R2 A2 - FULL REGRESSION NODE IDS
+
+Source: docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B4_TASK_7_8_3_full_regression.txt
+Command: pytest tests/unit tests/integration -q --continue-on-collection-errors --tb=line -p no:cacheprovider
+Summary: 8 failed, 1996 passed, 22 skipped, 1 warning, 27 errors in 582.79s
+Passed node IDs: NOT AVAILABLE (quiet mode; progress dots are not identifiers)
+Skipped node IDs: NOT AVAILABLE (quiet mode)
+Failed node IDs: 8
+Error node IDs: 27
+
+=== FAILED NODE IDS ===
+FAILED tests/unit/runtime/test_default_analyzer.py::test_mock_provider_fails_closed
+FAILED tests/unit/runtime/test_default_analyzer.py::test_unsupported_provider_fails_closed
+FAILED tests/unit/runtime/test_default_analyzer.py::test_ollama_provider_builds_analyzer
+FAILED tests/unit/runtime/test_default_analyzer.py::test_ollama_requires_base_url
+FAILED tests/unit/runtime/test_default_analyzer.py::test_ollama_requires_model
+FAILED tests/unit/runtime/test_default_analyzer.py::test_invalid_provider_value_fails_closed
+FAILED tests/unit/test_config_safety.py::test_invalid_ollama_url_is_rejected_without_leaking_secret
+FAILED tests/unit/test_diagnostics_service.py::test_ai_configuration_check_does_not_use_network
+
+=== ERROR NODE IDS ===
+ERROR tests/unit/llm/test_ollama_adapter.py
+ERROR tests/unit/test_ai_provider_selection.py
+ERROR tests/unit/test_config.py
+ERROR tests/unit/test_e2e08_cleanup_helpers.py
+ERROR tests/unit/test_e2e08_runtime_context.py
+ERROR tests/unit/test_e2e08_smoke.py
+ERROR tests/unit/test_e2e_harness_integrity.py
+ERROR tests/unit/test_ollama_provider.py
+ERROR tests/unit/test_task_05_4_ai_integrity.py
+ERROR tests/unit/test_workflow_correlation.py
+ERROR tests/integration/test_assessment_reports_ui.py
+ERROR tests/integration/test_backup_restore_ui.py
+ERROR tests/integration/test_data_integrity_ui.py
+ERROR tests/integration/test_findings_review_ui.py
+ERROR tests/integration/test_risk_register_ui.py
+ERROR tests/integration/test_task_05_6a_streamlit_shell.py
+ERROR tests/integration/test_task_05_6b_e2e_08c2_valid_pdf.py - FileNotFoundE...
+ERROR tests/integration/test_task_05_6b_evidence_ui.py
+ERROR tests/integration/test_ui_rbac.py
+ERROR tests/integration/browser/test_backup_restore_browser_journeys.py::test_admin_backup_restore_journey
+ERROR tests/integration/browser/test_backup_restore_browser_journeys.py::test_auditor_cannot_access_admin_controls
+ERROR tests/integration/browser/test_streamlit_browser_smoke.py::test_browser_smoke_all_modules
+ERROR tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_admin_full_browser_journey
+ERROR tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_persisted_document_browser_journey
+ERROR tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_document_workspace_browser_journey
+ERROR tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_document_workspace_read_only_browser_scenario
+ERROR tests/integration/browser/test_task_6_3_5_browser_journeys.py::test_rbac_and_negative_browser_scenarios

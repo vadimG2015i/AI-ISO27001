@@ -50,7 +50,7 @@ __all__ = [
 
 # Bump this constant (and append a Migration) whenever the model changes in a
 # way that requires an explicit, versioned migration step.
-SCHEMA_VERSION = 15
+SCHEMA_VERSION = 17
 
 _MIGRATIONS_TABLE = "schema_migrations"
 
@@ -1507,6 +1507,313 @@ def _remove_redundant_project_index(conn: Connection) -> None:
         conn.execute(text("DROP INDEX IF EXISTS uq_projects_name_org"))
 
 
+def _isms_objectives_and_measurements(conn: Connection) -> None:
+    """Version 16: ISMS objectives, metrics, measurement history and traceability."""
+    statements = (
+        """CREATE TABLE IF NOT EXISTS isms_objectives (
+            id VARCHAR(36) NOT NULL PRIMARY KEY,
+            project_id VARCHAR(36) NOT NULL,
+            objective_code VARCHAR(64) NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            description TEXT NOT NULL DEFAULT '',
+            intended_outcome TEXT NOT NULL DEFAULT '',
+            scope TEXT NOT NULL DEFAULT '',
+            owner_user_id VARCHAR(36),
+            priority VARCHAR(16) NOT NULL DEFAULT 'MEDIUM',
+            status VARCHAR(24) NOT NULL DEFAULT 'DRAFT',
+            revision_number INTEGER NOT NULL DEFAULT 1,
+            start_date DATE,
+            due_date DATE,
+            approved_by VARCHAR(128),
+            approved_at DATETIME,
+            closed_at DATETIME,
+            created_by VARCHAR(128) NOT NULL,
+            created_at DATETIME NOT NULL,
+            updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_objectives_project_code UNIQUE (project_id, objective_code),
+            CONSTRAINT ck_isms_objectives_priority CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
+            CONSTRAINT ck_isms_objectives_status CHECK (status IN ('DRAFT', 'ACTIVE', 'ON_HOLD', 'ACHIEVED', 'CANCELLED')),
+            CONSTRAINT ck_isms_objectives_revision_positive CHECK (revision_number >= 1),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(owner_user_id) REFERENCES local_users(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_objective_revisions (
+            id VARCHAR(36) NOT NULL PRIMARY KEY,
+            project_id VARCHAR(36) NOT NULL,
+            objective_id VARCHAR(36) NOT NULL,
+            revision_number INTEGER NOT NULL,
+            snapshot_json TEXT NOT NULL,
+            change_reason TEXT NOT NULL DEFAULT '',
+            changed_by VARCHAR(128) NOT NULL,
+            created_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_objective_revisions_number UNIQUE (project_id, objective_id, revision_number),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_objective_metrics (
+            id VARCHAR(36) NOT NULL PRIMARY KEY,
+            project_id VARCHAR(36) NOT NULL,
+            objective_id VARCHAR(36) NOT NULL,
+            metric_code VARCHAR(64) NOT NULL,
+            name VARCHAR(255) NOT NULL,
+            description TEXT NOT NULL DEFAULT '',
+            unit VARCHAR(64) NOT NULL,
+            baseline_value FLOAT,
+            target_value FLOAT NOT NULL,
+            target_operator VARCHAR(16) NOT NULL DEFAULT 'AT_LEAST',
+            frequency VARCHAR(24) NOT NULL DEFAULT 'MONTHLY',
+            aggregation VARCHAR(16) NOT NULL DEFAULT 'LATEST',
+            is_active BOOLEAN NOT NULL DEFAULT 1,
+            created_by VARCHAR(128) NOT NULL,
+            created_at DATETIME NOT NULL,
+            updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_objective_metrics_code UNIQUE (project_id, objective_id, metric_code),
+            CONSTRAINT ck_isms_objective_metrics_operator CHECK (target_operator IN ('AT_LEAST', 'AT_MOST', 'EQUALS')),
+            CONSTRAINT ck_isms_objective_metrics_frequency CHECK (frequency IN ('WEEKLY', 'MONTHLY', 'QUARTERLY', 'ANNUALLY', 'AD_HOC')),
+            CONSTRAINT ck_isms_objective_metrics_aggregation CHECK (aggregation IN ('LATEST', 'AVERAGE', 'SUM', 'MIN', 'MAX')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_objective_measurements (
+            id VARCHAR(36) NOT NULL PRIMARY KEY,
+            project_id VARCHAR(36) NOT NULL,
+            objective_id VARCHAR(36) NOT NULL,
+            metric_id VARCHAR(36) NOT NULL,
+            measured_value FLOAT NOT NULL,
+            period_start DATE NOT NULL,
+            period_end DATE NOT NULL,
+            measured_at DATETIME NOT NULL,
+            source VARCHAR(64) NOT NULL DEFAULT 'MANUAL',
+            notes TEXT NOT NULL DEFAULT '',
+            evidence_document_ids_json TEXT NOT NULL DEFAULT '[]',
+            recorded_by VARCHAR(128) NOT NULL,
+            verified_by VARCHAR(128),
+            verified_at DATETIME,
+            created_at DATETIME NOT NULL,
+            CONSTRAINT ck_isms_objective_measurements_period CHECK (period_end >= period_start),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE,
+            FOREIGN KEY(metric_id) REFERENCES isms_objective_metrics(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_objective_links (
+            id VARCHAR(36) NOT NULL PRIMARY KEY,
+            project_id VARCHAR(36) NOT NULL,
+            objective_id VARCHAR(36) NOT NULL,
+            entity_type VARCHAR(32) NOT NULL,
+            entity_id VARCHAR(36) NOT NULL,
+            relationship VARCHAR(32) NOT NULL DEFAULT 'SUPPORTS',
+            rationale TEXT NOT NULL DEFAULT '',
+            created_by VARCHAR(128) NOT NULL,
+            created_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_objective_links_identity UNIQUE (project_id, objective_id, entity_type, entity_id),
+            CONSTRAINT ck_isms_objective_links_entity_type CHECK (entity_type IN ('ASSET', 'RISK', 'GAP_ASSESSMENT', 'SOA_ITEM', 'DOCUMENT', 'CONTROL')),
+            CONSTRAINT ck_isms_objective_links_relationship CHECK (relationship IN ('SUPPORTS', 'MEASURES', 'MITIGATES', 'DEPENDS_ON', 'EVIDENCES')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(objective_id) REFERENCES isms_objectives(id) ON DELETE CASCADE
+        )""",
+        "CREATE INDEX IF NOT EXISTS ix_isms_objectives_project_status ON isms_objectives(project_id, status)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_objectives_project_due ON isms_objectives(project_id, due_date)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_objective_revisions_objective ON isms_objective_revisions(project_id, objective_id, revision_number)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_objective_metrics_project_objective ON isms_objective_metrics(project_id, objective_id)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_objective_measurements_metric_time ON isms_objective_measurements(project_id, metric_id, measured_at)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_objective_measurements_objective ON isms_objective_measurements(project_id, objective_id, measured_at)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_objective_links_entity ON isms_objective_links(project_id, entity_type, entity_id)",
+    )
+    for statement in statements:
+        conn.execute(text(statement))
+
+
+def _isms_governance_operations(conn: Connection) -> None:
+    """Version 17: internal audits, nonconformity/CAPA and management reviews."""
+    statements = (
+        """CREATE TABLE IF NOT EXISTS internal_audit_programs (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, program_code VARCHAR(64) NOT NULL,
+            title VARCHAR(255) NOT NULL, period_start DATE NOT NULL, period_end DATE NOT NULL,
+            frequency VARCHAR(32) NOT NULL DEFAULT 'ANNUAL', risk_based_rationale TEXT NOT NULL,
+            coverage_json TEXT NOT NULL DEFAULT '[]', owner_user_id VARCHAR(36), status VARCHAR(16) NOT NULL DEFAULT 'DRAFT',
+            revision_number INTEGER NOT NULL DEFAULT 1, created_by VARCHAR(128) NOT NULL, approved_by VARCHAR(128),
+            approved_at DATETIME, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_internal_audit_program_code UNIQUE(project_id, program_code),
+            CONSTRAINT ck_internal_audit_program_period CHECK(period_end >= period_start),
+            CONSTRAINT ck_internal_audit_program_status CHECK(status IN ('DRAFT','APPROVED','CLOSED')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(owner_user_id) REFERENCES local_users(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS internal_audit_engagements (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, program_id VARCHAR(36) NOT NULL,
+            engagement_code VARCHAR(64) NOT NULL, title VARCHAR(255) NOT NULL, audit_objective TEXT NOT NULL,
+            scope TEXT NOT NULL, criteria TEXT NOT NULL, method TEXT NOT NULL, scope_refs_json TEXT NOT NULL DEFAULT '[]',
+            planned_start DATE NOT NULL, planned_end DATE NOT NULL, actual_start DATE, actual_end DATE,
+            lead_auditor_user_id VARCHAR(36), status VARCHAR(24) NOT NULL DEFAULT 'DRAFT', report_version INTEGER NOT NULL DEFAULT 0,
+            report_snapshot_json TEXT, completed_at DATETIME, created_by VARCHAR(128) NOT NULL,
+            approved_by VARCHAR(128), approved_at DATETIME, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_internal_audit_engagement_code UNIQUE(project_id, program_id, engagement_code),
+            CONSTRAINT ck_internal_audit_engagement_period CHECK(planned_end >= planned_start),
+            CONSTRAINT ck_internal_audit_engagement_status CHECK(status IN ('DRAFT','APPROVED','IN_PROGRESS','REPORT_DRAFT','COMPLETED','CLOSED','CANCELLED')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(program_id) REFERENCES internal_audit_programs(id) ON DELETE RESTRICT,
+            FOREIGN KEY(lead_auditor_user_id) REFERENCES local_users(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS internal_audit_assignments (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, engagement_id VARCHAR(36) NOT NULL,
+            auditor_user_id VARCHAR(36) NOT NULL, assignment_role VARCHAR(16) NOT NULL DEFAULT 'AUDITOR',
+            independence_status VARCHAR(24) NOT NULL DEFAULT 'PENDING', conflict_reason TEXT NOT NULL DEFAULT '',
+            assessed_by VARCHAR(128) NOT NULL, assessed_at DATETIME NOT NULL,
+            CONSTRAINT uq_internal_audit_assignment UNIQUE(project_id, engagement_id, auditor_user_id),
+            CONSTRAINT ck_internal_audit_assignment_role CHECK(assignment_role IN ('LEAD','AUDITOR','OBSERVER')),
+            CONSTRAINT ck_internal_audit_assignment_independence CHECK(independence_status IN ('PENDING','CLEARED','CONFLICT','EXCEPTION_APPROVED')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(engagement_id) REFERENCES internal_audit_engagements(id) ON DELETE CASCADE,
+            FOREIGN KEY(auditor_user_id) REFERENCES local_users(id) ON DELETE RESTRICT
+        )""",
+        """CREATE TABLE IF NOT EXISTS internal_audit_criterion_results (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, engagement_id VARCHAR(36) NOT NULL,
+            criterion_code VARCHAR(64) NOT NULL, criterion_title VARCHAR(255) NOT NULL, result VARCHAR(24) NOT NULL,
+            rationale TEXT NOT NULL, evidence_refs_json TEXT NOT NULL DEFAULT '[]', recorded_by VARCHAR(128) NOT NULL,
+            reviewed_by VARCHAR(128), reviewed_at DATETIME, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_internal_audit_criterion_result UNIQUE(project_id, engagement_id, criterion_code),
+            CONSTRAINT ck_internal_audit_criterion_result CHECK(result IN ('PASS','FAIL','PARTIAL','NOT_APPLICABLE')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(engagement_id) REFERENCES internal_audit_engagements(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_nonconformities (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, nonconformity_code VARCHAR(64) NOT NULL,
+            source_type VARCHAR(32) NOT NULL, source_id VARCHAR(36), requirement_reference TEXT NOT NULL,
+            description TEXT NOT NULL, objective_evidence TEXT NOT NULL, impact TEXT NOT NULL DEFAULT '',
+            severity VARCHAR(16) NOT NULL DEFAULT 'MEDIUM', detected_at DATETIME NOT NULL, owner_user_id VARCHAR(36),
+            correction TEXT NOT NULL DEFAULT '', containment TEXT NOT NULL DEFAULT '', cause_analysis TEXT NOT NULL DEFAULT '',
+            status VARCHAR(32) NOT NULL DEFAULT 'OPEN', closure_rationale TEXT NOT NULL DEFAULT '', closed_by VARCHAR(128),
+            closed_at DATETIME, created_by VARCHAR(128) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_nonconformity_code UNIQUE(project_id, nonconformity_code),
+            CONSTRAINT uq_isms_nonconformity_source UNIQUE(project_id, source_type, source_id),
+            CONSTRAINT ck_isms_nonconformity_source_type CHECK(source_type IN ('MANUAL','INTERNAL_AUDIT_FINDING','EXISTING_FINDING','ASSESSMENT_SNAPSHOT','CONTROL_EFFECTIVENESS_REVIEW')),
+            CONSTRAINT ck_isms_nonconformity_status CHECK(status IN ('OPEN','CONTAINED','CAUSE_ANALYSIS','ACTION_PLANNED','IMPLEMENTING','EFFECTIVENESS_REVIEW','CLOSED','CANCELLED')),
+            CONSTRAINT ck_isms_nonconformity_severity CHECK(severity IN ('LOW','MEDIUM','HIGH','CRITICAL')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(owner_user_id) REFERENCES local_users(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS internal_audit_findings (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, engagement_id VARCHAR(36) NOT NULL,
+            finding_code VARCHAR(64) NOT NULL, finding_type VARCHAR(32) NOT NULL, severity VARCHAR(16) NOT NULL DEFAULT 'MEDIUM',
+            criterion_code VARCHAR(64) NOT NULL DEFAULT '', requirement_reference TEXT NOT NULL DEFAULT '',
+            description TEXT NOT NULL, objective_evidence TEXT NOT NULL, status VARCHAR(24) NOT NULL DEFAULT 'OPEN',
+            disposition TEXT NOT NULL DEFAULT '', nonconformity_id VARCHAR(36), created_by VARCHAR(128) NOT NULL,
+            created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_internal_audit_finding_code UNIQUE(project_id, engagement_id, finding_code),
+            CONSTRAINT ck_internal_audit_finding_type CHECK(finding_type IN ('NONCONFORMITY','OBSERVATION','IMPROVEMENT_OPPORTUNITY')),
+            CONSTRAINT ck_internal_audit_finding_severity CHECK(severity IN ('LOW','MEDIUM','HIGH','CRITICAL')),
+            CONSTRAINT ck_internal_audit_finding_status CHECK(status IN ('OPEN','DISPOSITIONED','LINKED_TO_NC','CLOSED')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(engagement_id) REFERENCES internal_audit_engagements(id) ON DELETE CASCADE,
+            FOREIGN KEY(nonconformity_id) REFERENCES isms_nonconformities(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_corrective_actions (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, nonconformity_id VARCHAR(36) NOT NULL,
+            action_code VARCHAR(64) NOT NULL, description TEXT NOT NULL, owner_user_id VARCHAR(36), due_date DATE NOT NULL,
+            status VARCHAR(16) NOT NULL DEFAULT 'OPEN', implementation_notes TEXT NOT NULL DEFAULT '',
+            implemented_by VARCHAR(128), implemented_at DATETIME, verification_notes TEXT NOT NULL DEFAULT '',
+            verified_by VARCHAR(128), verified_at DATETIME, effectiveness_passed BOOLEAN, created_by VARCHAR(128) NOT NULL,
+            created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_corrective_action_code UNIQUE(project_id, nonconformity_id, action_code),
+            CONSTRAINT ck_isms_corrective_action_status CHECK(status IN ('OPEN','IN_PROGRESS','IMPLEMENTED','EFFECTIVE','INEFFECTIVE','CANCELLED')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(nonconformity_id) REFERENCES isms_nonconformities(id) ON DELETE RESTRICT,
+            FOREIGN KEY(owner_user_id) REFERENCES local_users(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_management_reviews (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, review_code VARCHAR(64) NOT NULL,
+            version_number INTEGER NOT NULL DEFAULT 1, period_start DATE NOT NULL, period_end DATE NOT NULL,
+            scope TEXT NOT NULL, chair_user_id VARCHAR(36), status VARCHAR(16) NOT NULL DEFAULT 'DRAFT',
+            meeting_date DATETIME, attendees_json TEXT NOT NULL DEFAULT '[]', minutes TEXT NOT NULL DEFAULT '',
+            approved_by VARCHAR(128), approved_at DATETIME, completeness_acknowledged_by VARCHAR(128),
+            completeness_acknowledged_at DATETIME, supersedes_review_id VARCHAR(36),
+            created_by VARCHAR(128) NOT NULL, created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_management_review_version UNIQUE(project_id, review_code, version_number),
+            CONSTRAINT ck_isms_management_review_period CHECK(period_end >= period_start),
+            CONSTRAINT ck_isms_management_review_status CHECK(status IN ('DRAFT','PREPARED','HELD','APPROVED','SUPERSEDED')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(chair_user_id) REFERENCES local_users(id) ON DELETE SET NULL,
+            FOREIGN KEY(supersedes_review_id) REFERENCES isms_management_reviews(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_management_review_snapshots (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, review_id VARCHAR(36) NOT NULL,
+            snapshot_version INTEGER NOT NULL, schema_version INTEGER NOT NULL DEFAULT 1, captured_at DATETIME NOT NULL,
+            source_fingerprint VARCHAR(64) NOT NULL, payload_json TEXT NOT NULL, completeness_status VARCHAR(16) NOT NULL,
+            missing_inputs_json TEXT NOT NULL DEFAULT '[]', created_by VARCHAR(128) NOT NULL,
+            CONSTRAINT uq_isms_management_review_snapshot_version UNIQUE(project_id, review_id, snapshot_version),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(review_id) REFERENCES isms_management_reviews(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_management_review_decisions (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, review_id VARCHAR(36) NOT NULL,
+            category VARCHAR(24) NOT NULL, description TEXT NOT NULL, rationale TEXT NOT NULL DEFAULT '',
+            owner_user_id VARCHAR(36), due_date DATE, status VARCHAR(16) NOT NULL DEFAULT 'OPEN',
+            completed_by VARCHAR(128), completed_at DATETIME, created_by VARCHAR(128) NOT NULL,
+            created_at DATETIME NOT NULL, updated_at DATETIME NOT NULL,
+            CONSTRAINT ck_isms_management_review_decision_category CHECK(category IN ('SUITABILITY','ADEQUACY','EFFECTIVENESS','CHANGE','RESOURCE','IMPROVEMENT','RISK','OTHER')),
+            CONSTRAINT ck_isms_management_review_decision_status CHECK(status IN ('OPEN','IN_PROGRESS','COMPLETED','CANCELLED')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(review_id) REFERENCES isms_management_reviews(id) ON DELETE RESTRICT,
+            FOREIGN KEY(owner_user_id) REFERENCES local_users(id) ON DELETE SET NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS internal_audit_program_coverage_links (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, program_id VARCHAR(36) NOT NULL,
+            entity_type VARCHAR(32) NOT NULL, entity_id VARCHAR(36) NOT NULL, rationale TEXT NOT NULL DEFAULT '',
+            created_by VARCHAR(128) NOT NULL, created_at DATETIME NOT NULL,
+            CONSTRAINT uq_internal_audit_program_coverage UNIQUE(project_id, program_id, entity_type, entity_id),
+            CONSTRAINT ck_internal_audit_program_coverage_type CHECK(entity_type IN ('OBJECTIVE','RISK','ASSET','CONTROL_IMPLEMENTATION','SOA_ITEM')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(program_id) REFERENCES internal_audit_programs(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS internal_audit_engagement_scope_links (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, engagement_id VARCHAR(36) NOT NULL,
+            entity_type VARCHAR(32) NOT NULL, entity_id VARCHAR(36) NOT NULL, rationale TEXT NOT NULL DEFAULT '',
+            created_by VARCHAR(128) NOT NULL, created_at DATETIME NOT NULL,
+            CONSTRAINT uq_internal_audit_engagement_scope UNIQUE(project_id, engagement_id, entity_type, entity_id),
+            CONSTRAINT ck_internal_audit_engagement_scope_type CHECK(entity_type IN ('OBJECTIVE','RISK','ASSET','CONTROL_IMPLEMENTATION','SOA_ITEM')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(engagement_id) REFERENCES internal_audit_engagements(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_management_review_decision_links (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, decision_id VARCHAR(36) NOT NULL,
+            entity_type VARCHAR(32) NOT NULL, entity_id VARCHAR(36) NOT NULL, relationship VARCHAR(24) NOT NULL DEFAULT 'ADDRESSES',
+            rationale TEXT NOT NULL DEFAULT '', created_by VARCHAR(128) NOT NULL, created_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_management_review_decision_link UNIQUE(project_id, decision_id, entity_type, entity_id),
+            CONSTRAINT ck_isms_management_review_decision_link_type CHECK(entity_type IN ('OBJECTIVE','RISK','AUDIT_ENGAGEMENT','NONCONFORMITY','CORRECTIVE_ACTION')),
+            CONSTRAINT ck_isms_management_review_decision_link_relationship CHECK(relationship IN ('ADDRESSES','TRACKS','REQUIRES')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE,
+            FOREIGN KEY(decision_id) REFERENCES isms_management_review_decisions(id) ON DELETE CASCADE
+        )""",
+        """CREATE TABLE IF NOT EXISTS isms_governance_evidence_links (
+            id VARCHAR(36) PRIMARY KEY, project_id VARCHAR(36) NOT NULL, entity_type VARCHAR(24) NOT NULL,
+            entity_id VARCHAR(36) NOT NULL, source_type VARCHAR(32) NOT NULL, source_id VARCHAR(36) NOT NULL,
+            purpose TEXT NOT NULL DEFAULT '', created_by VARCHAR(128) NOT NULL, created_at DATETIME NOT NULL,
+            CONSTRAINT uq_isms_governance_evidence_link UNIQUE(project_id, entity_type, entity_id, source_type, source_id),
+            CONSTRAINT ck_isms_governance_evidence_entity_type CHECK(entity_type IN ('AUDIT_CRITERION','AUDIT_FINDING','NONCONFORMITY','CORRECTIVE_ACTION')),
+            CONSTRAINT ck_isms_governance_evidence_source_type CHECK(source_type IN ('DOCUMENT','PASSAGE_EVIDENCE','ASSESSMENT_SNAPSHOT','CONTROL_EVIDENCE')),
+            FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE
+        )""",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_program_project_status ON internal_audit_programs(project_id,status)",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_engagement_project_status ON internal_audit_engagements(project_id,status)",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_engagement_program ON internal_audit_engagements(project_id,program_id)",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_assignment_engagement ON internal_audit_assignments(project_id,engagement_id)",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_criterion_engagement ON internal_audit_criterion_results(project_id,engagement_id)",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_finding_project_status ON internal_audit_findings(project_id,status)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_nonconformity_project_status ON isms_nonconformities(project_id,status)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_corrective_action_project_status ON isms_corrective_actions(project_id,status)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_corrective_action_due ON isms_corrective_actions(project_id,due_date)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_management_review_project_status ON isms_management_reviews(project_id,status)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_management_review_snapshot_review ON isms_management_review_snapshots(project_id,review_id,snapshot_version)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_management_review_decision_project_status ON isms_management_review_decisions(project_id,status)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_management_review_decision_due ON isms_management_review_decisions(project_id,due_date)",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_program_coverage_entity ON internal_audit_program_coverage_links(project_id,entity_type,entity_id)",
+        "CREATE INDEX IF NOT EXISTS ix_internal_audit_engagement_scope_entity ON internal_audit_engagement_scope_links(project_id,entity_type,entity_id)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_management_review_decision_link_entity ON isms_management_review_decision_links(project_id,entity_type,entity_id)",
+        "CREATE INDEX IF NOT EXISTS ix_isms_governance_evidence_entity ON isms_governance_evidence_links(project_id,entity_type,entity_id)",
+    )
+    for statement in statements:
+        conn.execute(text(statement))
+
 MIGRATIONS: tuple[Migration, ...] = (
     Migration(version=1, name="baseline", func=_baseline),
     Migration(version=2, name="document_intelligence", func=_document_intelligence),
@@ -1567,6 +1874,9 @@ MIGRATIONS: tuple[Migration, ...] = (
         name="project_index_dedup",
         func=_remove_redundant_project_index,
     ),
+    Migration(version=16, name="isms_objectives_and_measurements", func=_isms_objectives_and_measurements),
+    Migration(version=17, name="isms_governance_operations", func=_isms_governance_operations),
+
 )
 
 

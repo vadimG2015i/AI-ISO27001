@@ -1,0 +1,32 @@
+﻿{
+  "overall": "NOT VERIFIED",
+  "verified": [
+    "G5"
+  ],
+  "verified_with_limitations": [],
+  "blocked": [
+    "G6",
+    "G7",
+    "G8",
+    "G9"
+  ],
+  "unverified": [
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "partial": [],
+  "not_applicable": [],
+  "reasons": [
+    "G1: IMPLEMENTED \u2014 NOT FULLY VERIFIED",
+    "G2: IMPLEMENTED \u2014 NOT FULLY VERIFIED",
+    "G3: IMPLEMENTED \u2014 NOT FULLY VERIFIED",
+    "G4: IMPLEMENTED \u2014 NOT FULLY VERIFIED",
+    "G6: blocked by environment (MISSING_EXECUTABLE)",
+    "G7: blocked by environment (MISSING_REQUIRED_DEPENDENCY)",
+    "G8: blocked by environment (MISSING_REQUIRED_DEPENDENCY)",
+    "G9: blocked by environment (MISSING_REQUIRED_DEPENDENCY)",
+    "overall: mandatory gate(s) not verified"
+  ]
+}

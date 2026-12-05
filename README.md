@@ -19,15 +19,35 @@ The **AI ISO 27001 Compliance Assistant** streamlines this process:
 
 ## Documentation map
 
-- [Architecture overview](docs/ARCHITECTURE.md)
-- [Phase 1 â€” Secure Document Ingestion](docs/PHASE1_SPECIFICATION.md)
-- [Phase 2 â€” specification](docs/PHASE2_SPECIFICATION.md)
-- [AI pipeline](docs/AI_PIPELINE.md)
-- [Database design](docs/DATABASE.md)
-- [Security](docs/SECURITY.md)
-- [Testing strategy](docs/TESTING.md)
+Start here for the current, code-verified state:
 
-Phase 1 documentation describes the implementation visible in the source tree. Phase 2 documentation is a design specification unless a feature is separately marked as implemented.
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md) — what is actually built
+- [Master roadmap](docs/MASTER_ROADMAP.md) — unified plan and task-number cross-reference
+- [Documentation index](docs/DOCUMENTATION_INDEX.md) — full map of docs & evidence
+- [Requirements traceability](docs/REQUIREMENTS_TRACEABILITY.md)
+
+Architecture & specifications (under `docs/architecture/`):
+
+- [Architecture overview](docs/architecture/ARCHITECTURE.md) (canonical)
+- [Phase 6 overview](docs/architecture/PHASE6_OVERVIEW.md)
+- [Automation Engine Specification](docs/architecture/AUTOMATION_ENGINE_SPECIFICATION.md) (target)
+- [Phase 1 — Secure Document Ingestion](docs/architecture/PHASE1_SPECIFICATION.md)
+- [Phase 2 — specification](docs/architecture/PHASE2_SPECIFICATION.md)
+- [Phase 3 — specification](docs/architecture/PHASE3_SPECIFICATION.md)
+- [AI pipeline](docs/architecture/AI_PIPELINE.md)
+- [Database design](docs/architecture/DATABASE.md)
+- [Security](docs/architecture/SECURITY.md)
+- [Testing strategy](docs/architecture/TESTING.md)
+
+User guides (under `docs/guides/`):
+
+- [Automation Center guide](docs/guides/AUTOMATION_CENTER_GUIDE.md)
+- [Workflow execution](docs/guides/WORKFLOW_EXECUTION.md)
+- [Workflow history & recovery](docs/guides/WORKFLOW_HISTORY_AND_RECOVERY.md)
+
+Phase 1 documentation describes the implementation visible in the source tree. Phase 2/3 and the
+Automation Engine worker/scheduler milestones are design specifications unless a feature is
+separately marked as implemented in `docs/IMPLEMENTATION_STATUS.md`.
 
 ---
 
@@ -363,7 +383,7 @@ CREATE TABLE audit_logs (
 - [ ] Make domain changes and audit events atomic; preserve approved history.
 - [ ] Add unit, integration, migration, authorization and concurrency tests.
 
-Detailed target behavior: [`docs/PHASE3_SPECIFICATION.md`](docs/PHASE3_SPECIFICATION.md). The current service methods are scaffolds; this phase is not represented as implemented.
+Detailed target behavior: [`docs/architecture/PHASE3_SPECIFICATION.md`](docs/architecture/PHASE3_SPECIFICATION.md). The current service methods are scaffolds; this phase is not represented as implemented.
 
 ### Phase 4: Streamlit Interactive Interface (after Phase 3 domain services)
 - [ ] Build Streamlit core application shell and navigation state.
@@ -377,6 +397,12 @@ Detailed target behavior: [`docs/PHASE3_SPECIFICATION.md`](docs/PHASE3_SPECIFICA
 - [ ] End-to-end integration testing with realistic compliance documents.
 - [ ] Performance optimization (caching extracted texts, batched database operations).
 - [ ] Final documentation and user guide.
+
+> **Note on Phase 4 / Phase 5:** the repository contains **no approved Phase 4 or Phase 5
+> specification**. The items above are aspirational and are tracked as an open question in
+> [`docs/MASTER_ROADMAP.md`](docs/MASTER_ROADMAP.md) §6. Parts of "Phase 4" (the Streamlit shell and
+> pages) exist de-facto; see `docs/IMPLEMENTATION_STATUS.md` for the verified state. Do not treat
+> Phase 4/5 as specified work.
 
 ---
 
@@ -408,11 +434,11 @@ pip install -r requirements.txt -r requirements-dev.txt
 ```
 
 ### 3. Environment Configuration
-```bash
+```powershell
 # Copy example environment configuration
-cp .env.example .env
+Copy-Item .env.example .env
 ```
-*Note: By default, `LLM_PROVIDER="mock"` is enabled. The application runs 100% offline without requiring paid API keys or external network connections.*
+*Note: By default, `AI_PROVIDER="mock"` is enabled. Mock mode supports local/offline legacy AI paths only; real semantic analysis requires `AI_PROVIDER="ollama"` with `OLLAMA_BASE_URL` and `OLLAMA_MODEL`. See `docs/deployment/CONFIGURATION.md`.*
 
 ### 4. Initialize Local Access (TASK 05.6A shell)
 - The Streamlit UI is a **presentation layer**: authentication, session validation, authorization, project access, and dashboard metrics are handled by existing backend services.
@@ -421,7 +447,7 @@ cp .env.example .env
 - **Mandatory password change:** if the authenticated account has `must_change_password=True`, access is restricted to the password-change flow until the backend service completes the change (non-bypassable UI gate; trusted session still revalidated).
 - **Project selection:** accessible projects are derived from trusted active memberships and validated server-side on every request; the UI never trusts user-supplied/project URL IDs and does not silently fall back to another project.
 - **Dashboard:** project-scoped metrics are sourced from authorized existing services where available; unavailable metrics are shown as **"Not available"** and AI draft assessments are not counted as approved.
-- **Current module status (05.6A):** Dashboard and protected shell are implemented. **Evidence, ISO Controls, Gap Analysis, Risk Register, and Reports** are **RBAC-aware placeholders marked "Not implemented yet"** (not functional workflows). Settings does not expose sensitive runtime secrets/DB URI/tokens.
+- **Current module status:** Dashboard and protected shell are implemented. The **Automation Center** (workflow catalogue, execution, history, recovery view) is implemented — see `ui/automation_center.py` and `docs/guides/AUTOMATION_CENTER_GUIDE.md`. Evidence management is implemented (see §T5.6B below). For the authoritative per-module status of Evidence, ISO Controls, Gap Analysis, Risk Register and Reports, consult `docs/IMPLEMENTATION_STATUS.md` rather than this README. Settings does not expose sensitive runtime secrets/DB URI/tokens.
 
 ### 5. Run Test Suite & Linter
 ```bash
@@ -461,3 +487,29 @@ Protected, project-scoped Evidence management in the existing Streamlit shell us
 - Delete with confirmation: DB delete + audit are atomic, stored-file cleanup is best-effort after commit (UI states cleanup attempted, not guaranteed).
 
 **Known limitations:** no backend unlink/unmap API and no CONTROL_UNMAPPED action (UI does not provide fake unmap; mappings removed by cascade on document delete per backend/schema behavior). Stabilization details: docs/reports/task_05_6b_stabilization_report.md. Browser E2E for this stabilization run: NOT VERIFIED (AppTest/integration, full pytest, and ruff passed).
+
+## Backup & Restore Operational Readiness (Stage 5.3)
+
+Automatic Backup (via the existing Automation Engine `iso27001.backup_create`
+task), retention planning with quarantine-based safe deletion, operational
+monitoring, internal notifications, and isolated Restore Drills are implemented
+in `src/iso_assistant/services/backup_operations_service.py` and surfaced in the
+existing **Administration -> Backup & Restore** workspace. All automation is
+disabled by default; automatic Backup and scheduled Drills require explicit
+administrative enablement, and retention deletion is forbidden unless a policy
+is enabled. See `docs/operations/BACKUP_RESTORE_RUNBOOK.md` and
+`docs/reports/TASK_6_4_3_STAGE_5_3_BACKUP_RESTORE_OPERATIONAL_READINESS.md`.
+
+## Deployment & Upgrade Readiness (Milestone 6.4.6)
+
+Reproducible installation, controlled upgrade and recovery are documented in:
+
+- `docs/INSTALLATION.md` � prerequisites, virtualenv, configuration, bootstrap, run.
+- `docs/DEPLOYMENT.md` � supported profiles (Local Development, Local/Single-Host).
+- `docs/UPGRADE.md` � preflight, backup, migrate, postflight, statuses.
+- `docs/DATABASE_MIGRATIONS.md` � versioned SQLite migration mechanism.
+- `docs/RECOVERY.md` � restore via the existing Backup & Restore.
+- `docs/SUPPORTED_ENVIRONMENTS.md` � supported environment matrix.
+
+CLI: `iso-assistant readiness`, `iso-assistant migrate [--dry-run]`,
+`iso-assistant upgrade [--dry-run] [--backup-verified]`.

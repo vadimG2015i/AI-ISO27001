@@ -1,4 +1,4 @@
-﻿"""SQLAlchemy 2.0 declarative database entities for ISO 27001 compliance management."""
+"""SQLAlchemy 2.0 declarative database entities for ISO 27001 compliance management."""
 
 import uuid
 from datetime import UTC, datetime
@@ -7,6 +7,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     Column,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -16,6 +17,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     event,
+    inspect as sa_inspect,
     text,
 )
 from sqlalchemy.orm import relationship
@@ -2630,3 +2632,505 @@ class AssetEvidenceLink(Base):
     provenance = Column(String(64), nullable=False, default="MANUAL")
     created_by = Column(String(128), nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+class ISMSObjective(Base):
+    """A measurable, project-scoped information-security objective."""
+
+    __tablename__ = "isms_objectives"
+    __table_args__ = (
+        UniqueConstraint("project_id", "objective_code", name="uq_isms_objectives_project_code"),
+        CheckConstraint("priority IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')", name="ck_isms_objectives_priority"),
+        CheckConstraint("status IN ('DRAFT', 'ACTIVE', 'ON_HOLD', 'ACHIEVED', 'CANCELLED')", name="ck_isms_objectives_status"),
+        CheckConstraint("revision_number >= 1", name="ck_isms_objectives_revision_positive"),
+        Index("ix_isms_objectives_project_status", "project_id", "status"),
+        Index("ix_isms_objectives_project_due", "project_id", "due_date"),
+    )
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    objective_code = Column(String(64), nullable=False)
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=False, default="")
+    intended_outcome = Column(Text, nullable=False, default="")
+    scope = Column(Text, nullable=False, default="")
+    owner_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
+    priority = Column(String(16), nullable=False, default="MEDIUM")
+    status = Column(String(24), nullable=False, default="DRAFT")
+    revision_number = Column(Integer, nullable=False, default=1)
+    start_date = Column(Date, nullable=True)
+    due_date = Column(Date, nullable=True)
+    approved_by = Column(String(128), nullable=True)
+    approved_at = Column(DateTime, nullable=True)
+    closed_at = Column(DateTime, nullable=True)
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class ISMSObjectiveRevision(Base):
+    """Immutable content snapshot for each objective revision."""
+
+    __tablename__ = "isms_objective_revisions"
+    __table_args__ = (
+        UniqueConstraint("project_id", "objective_id", "revision_number", name="uq_isms_objective_revisions_number"),
+        Index("ix_isms_objective_revisions_objective", "project_id", "objective_id", "revision_number"),
+    )
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
+    revision_number = Column(Integer, nullable=False)
+    snapshot_json = Column(Text, nullable=False)
+    change_reason = Column(Text, nullable=False, default="")
+    changed_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+
+class ISMSObjectiveMetric(Base):
+    """A quantitative or qualitative indicator used to evaluate an objective."""
+
+    __tablename__ = "isms_objective_metrics"
+    __table_args__ = (
+        UniqueConstraint("project_id", "objective_id", "metric_code", name="uq_isms_objective_metrics_code"),
+        CheckConstraint("target_operator IN ('AT_LEAST', 'AT_MOST', 'EQUALS')", name="ck_isms_objective_metrics_operator"),
+        CheckConstraint("frequency IN ('WEEKLY', 'MONTHLY', 'QUARTERLY', 'ANNUALLY', 'AD_HOC')", name="ck_isms_objective_metrics_frequency"),
+        CheckConstraint("aggregation IN ('LATEST', 'AVERAGE', 'SUM', 'MIN', 'MAX')", name="ck_isms_objective_metrics_aggregation"),
+        Index("ix_isms_objective_metrics_project_objective", "project_id", "objective_id"),
+    )
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
+    metric_code = Column(String(64), nullable=False)
+    name = Column(String(255), nullable=False)
+    description = Column(Text, nullable=False, default="")
+    unit = Column(String(64), nullable=False)
+    baseline_value = Column(Float, nullable=True)
+    target_value = Column(Float, nullable=False)
+    target_operator = Column(String(16), nullable=False, default="AT_LEAST")
+    frequency = Column(String(24), nullable=False, default="MONTHLY")
+    aggregation = Column(String(16), nullable=False, default="LATEST")
+    is_active = Column(Boolean, nullable=False, default=True)
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class ISMSObjectiveMeasurement(Base):
+    """An immutable measurement event with optional evidence references."""
+
+    __tablename__ = "isms_objective_measurements"
+    __table_args__ = (
+        CheckConstraint("period_end >= period_start", name="ck_isms_objective_measurements_period"),
+        Index("ix_isms_objective_measurements_metric_time", "project_id", "metric_id", "measured_at"),
+        Index("ix_isms_objective_measurements_objective", "project_id", "objective_id", "measured_at"),
+    )
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
+    metric_id = Column(String(36), ForeignKey("isms_objective_metrics.id", ondelete="CASCADE"), nullable=False)
+    measured_value = Column(Float, nullable=False)
+    period_start = Column(Date, nullable=False)
+    period_end = Column(Date, nullable=False)
+    measured_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    source = Column(String(64), nullable=False, default="MANUAL")
+    notes = Column(Text, nullable=False, default="")
+    evidence_document_ids_json = Column(Text, nullable=False, default="[]")
+    recorded_by = Column(String(128), nullable=False)
+    verified_by = Column(String(128), nullable=True)
+    verified_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+
+class ISMSObjectiveLink(Base):
+    """A validated, project-scoped link from an objective to an ISMS entity."""
+
+    __tablename__ = "isms_objective_links"
+    __table_args__ = (
+        UniqueConstraint("project_id", "objective_id", "entity_type", "entity_id", name="uq_isms_objective_links_identity"),
+        CheckConstraint("entity_type IN ('ASSET', 'RISK', 'GAP_ASSESSMENT', 'SOA_ITEM', 'DOCUMENT', 'CONTROL')", name="ck_isms_objective_links_entity_type"),
+        CheckConstraint("relationship IN ('SUPPORTS', 'MEASURES', 'MITIGATES', 'DEPENDS_ON', 'EVIDENCES')", name="ck_isms_objective_links_relationship"),
+        Index("ix_isms_objective_links_entity", "project_id", "entity_type", "entity_id"),
+    )
+
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    objective_id = Column(String(36), ForeignKey("isms_objectives.id", ondelete="CASCADE"), nullable=False)
+    entity_type = Column(String(32), nullable=False)
+    entity_id = Column(String(36), nullable=False)
+    relationship = Column(String(32), nullable=False, default="SUPPORTS")
+    rationale = Column(Text, nullable=False, default="")
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+# ---------------------------------------------------------------------------
+# Milestone 7.9.2â€“7.9.4: internal audit, corrective action and management review
+# ---------------------------------------------------------------------------
+
+class InternalAuditProgram(Base):
+    """Risk-based, period-bound internal audit programme."""
+    __tablename__ = "internal_audit_programs"
+    __table_args__ = (
+        UniqueConstraint("project_id", "program_code", name="uq_internal_audit_program_code"),
+        CheckConstraint("period_end >= period_start", name="ck_internal_audit_program_period"),
+        CheckConstraint("status IN ('DRAFT','APPROVED','CLOSED')", name="ck_internal_audit_program_status"),
+        Index("ix_internal_audit_program_project_status", "project_id", "status"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    program_code = Column(String(64), nullable=False)
+    title = Column(String(255), nullable=False)
+    period_start = Column(Date, nullable=False)
+    period_end = Column(Date, nullable=False)
+    frequency = Column(String(32), nullable=False, default="ANNUAL")
+    risk_based_rationale = Column(Text, nullable=False)
+    coverage_json = Column(Text, nullable=False, default="[]")
+    owner_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
+    status = Column(String(16), nullable=False, default="DRAFT")
+    revision_number = Column(Integer, nullable=False, default=1)
+    created_by = Column(String(128), nullable=False)
+    approved_by = Column(String(128), nullable=True)
+    approved_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class InternalAuditEngagement(Base):
+    """An individual audit engagement under an approved programme."""
+    __tablename__ = "internal_audit_engagements"
+    __table_args__ = (
+        UniqueConstraint("project_id", "program_id", "engagement_code", name="uq_internal_audit_engagement_code"),
+        CheckConstraint("planned_end >= planned_start", name="ck_internal_audit_engagement_planned_period"),
+        CheckConstraint("status IN ('DRAFT','APPROVED','IN_PROGRESS','REPORT_DRAFT','COMPLETED','CLOSED','CANCELLED')", name="ck_internal_audit_engagement_status"),
+        Index("ix_internal_audit_engagement_project_status", "project_id", "status"),
+        Index("ix_internal_audit_engagement_program", "project_id", "program_id"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    program_id = Column(String(36), ForeignKey("internal_audit_programs.id", ondelete="RESTRICT"), nullable=False)
+    engagement_code = Column(String(64), nullable=False)
+    title = Column(String(255), nullable=False)
+    audit_objective = Column(Text, nullable=False)
+    scope = Column(Text, nullable=False)
+    criteria = Column(Text, nullable=False)
+    method = Column(Text, nullable=False)
+    scope_refs_json = Column(Text, nullable=False, default="[]")
+    planned_start = Column(Date, nullable=False)
+    planned_end = Column(Date, nullable=False)
+    actual_start = Column(Date, nullable=True)
+    actual_end = Column(Date, nullable=True)
+    lead_auditor_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
+    status = Column(String(24), nullable=False, default="DRAFT")
+    report_version = Column(Integer, nullable=False, default=0)
+    report_snapshot_json = Column(Text, nullable=True)
+    completed_at = Column(DateTime, nullable=True)
+    created_by = Column(String(128), nullable=False)
+    approved_by = Column(String(128), nullable=True)
+    approved_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class InternalAuditAssignment(Base):
+    """Auditor assignment and explicit independence assessment."""
+    __tablename__ = "internal_audit_assignments"
+    __table_args__ = (
+        UniqueConstraint("project_id", "engagement_id", "auditor_user_id", name="uq_internal_audit_assignment"),
+        CheckConstraint("assignment_role IN ('LEAD','AUDITOR','OBSERVER')", name="ck_internal_audit_assignment_role"),
+        CheckConstraint("independence_status IN ('PENDING','CLEARED','CONFLICT','EXCEPTION_APPROVED')", name="ck_internal_audit_assignment_independence"),
+        Index("ix_internal_audit_assignment_engagement", "project_id", "engagement_id"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    engagement_id = Column(String(36), ForeignKey("internal_audit_engagements.id", ondelete="CASCADE"), nullable=False)
+    auditor_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="RESTRICT"), nullable=False)
+    assignment_role = Column(String(16), nullable=False, default="AUDITOR")
+    independence_status = Column(String(24), nullable=False, default="PENDING")
+    conflict_reason = Column(Text, nullable=False, default="")
+    assessed_by = Column(String(128), nullable=False)
+    assessed_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+
+class InternalAuditCriterionResult(Base):
+    """Auditor's result for one engagement criterion."""
+    __tablename__ = "internal_audit_criterion_results"
+    __table_args__ = (
+        UniqueConstraint("project_id", "engagement_id", "criterion_code", name="uq_internal_audit_criterion_result"),
+        CheckConstraint("result IN ('PASS','FAIL','PARTIAL','NOT_APPLICABLE')", name="ck_internal_audit_criterion_result"),
+        Index("ix_internal_audit_criterion_engagement", "project_id", "engagement_id"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    engagement_id = Column(String(36), ForeignKey("internal_audit_engagements.id", ondelete="CASCADE"), nullable=False)
+    criterion_code = Column(String(64), nullable=False)
+    criterion_title = Column(String(255), nullable=False)
+    result = Column(String(24), nullable=False)
+    rationale = Column(Text, nullable=False)
+    evidence_refs_json = Column(Text, nullable=False, default="[]")
+    recorded_by = Column(String(128), nullable=False)
+    reviewed_by = Column(String(128), nullable=True)
+    reviewed_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class InternalAuditFinding(Base):
+    """A finding, observation or improvement opportunity from an audit."""
+    __tablename__ = "internal_audit_findings"
+    __table_args__ = (
+        UniqueConstraint("project_id", "engagement_id", "finding_code", name="uq_internal_audit_finding_code"),
+        CheckConstraint("finding_type IN ('NONCONFORMITY','OBSERVATION','IMPROVEMENT_OPPORTUNITY')", name="ck_internal_audit_finding_type"),
+        CheckConstraint("severity IN ('LOW','MEDIUM','HIGH','CRITICAL')", name="ck_internal_audit_finding_severity"),
+        CheckConstraint("status IN ('OPEN','DISPOSITIONED','LINKED_TO_NC','CLOSED')", name="ck_internal_audit_finding_status"),
+        Index("ix_internal_audit_finding_project_status", "project_id", "status"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    engagement_id = Column(String(36), ForeignKey("internal_audit_engagements.id", ondelete="CASCADE"), nullable=False)
+    finding_code = Column(String(64), nullable=False)
+    finding_type = Column(String(32), nullable=False)
+    severity = Column(String(16), nullable=False, default="MEDIUM")
+    criterion_code = Column(String(64), nullable=False, default="")
+    requirement_reference = Column(Text, nullable=False, default="")
+    description = Column(Text, nullable=False)
+    objective_evidence = Column(Text, nullable=False)
+    status = Column(String(24), nullable=False, default="OPEN")
+    disposition = Column(Text, nullable=False, default="")
+    nonconformity_id = Column(String(36), ForeignKey("isms_nonconformities.id", ondelete="SET NULL"), nullable=True)
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class ISMSNonconformity(Base):
+    """A recorded failure to meet an ISMS requirement or other defined criterion."""
+    __tablename__ = "isms_nonconformities"
+    __table_args__ = (
+        UniqueConstraint("project_id", "nonconformity_code", name="uq_isms_nonconformity_code"),
+        UniqueConstraint("project_id", "source_type", "source_id", name="uq_isms_nonconformity_source"),
+        CheckConstraint("source_type IN ('MANUAL','INTERNAL_AUDIT_FINDING','EXISTING_FINDING','ASSESSMENT_SNAPSHOT','CONTROL_EFFECTIVENESS_REVIEW')", name="ck_isms_nonconformity_source_type"),
+        CheckConstraint("status IN ('OPEN','CONTAINED','CAUSE_ANALYSIS','ACTION_PLANNED','IMPLEMENTING','EFFECTIVENESS_REVIEW','CLOSED','CANCELLED')", name="ck_isms_nonconformity_status"),
+        CheckConstraint("severity IN ('LOW','MEDIUM','HIGH','CRITICAL')", name="ck_isms_nonconformity_severity"),
+        Index("ix_isms_nonconformity_project_status", "project_id", "status"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    nonconformity_code = Column(String(64), nullable=False)
+    source_type = Column(String(32), nullable=False)
+    source_id = Column(String(36), nullable=True)
+    requirement_reference = Column(Text, nullable=False)
+    description = Column(Text, nullable=False)
+    objective_evidence = Column(Text, nullable=False)
+    impact = Column(Text, nullable=False, default="")
+    severity = Column(String(16), nullable=False, default="MEDIUM")
+    detected_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    owner_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
+    correction = Column(Text, nullable=False, default="")
+    containment = Column(Text, nullable=False, default="")
+    cause_analysis = Column(Text, nullable=False, default="")
+    status = Column(String(32), nullable=False, default="OPEN")
+    closure_rationale = Column(Text, nullable=False, default="")
+    closed_by = Column(String(128), nullable=True)
+    closed_at = Column(DateTime, nullable=True)
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class ISMSCorrectiveAction(Base):
+    """An assigned corrective action; distinct from risk-treatment actions."""
+    __tablename__ = "isms_corrective_actions"
+    __table_args__ = (
+        UniqueConstraint("project_id", "nonconformity_id", "action_code", name="uq_isms_corrective_action_code"),
+        CheckConstraint("status IN ('OPEN','IN_PROGRESS','IMPLEMENTED','EFFECTIVE','INEFFECTIVE','CANCELLED')", name="ck_isms_corrective_action_status"),
+        Index("ix_isms_corrective_action_project_status", "project_id", "status"),
+        Index("ix_isms_corrective_action_due", "project_id", "due_date"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    nonconformity_id = Column(String(36), ForeignKey("isms_nonconformities.id", ondelete="RESTRICT"), nullable=False)
+    action_code = Column(String(64), nullable=False)
+    description = Column(Text, nullable=False)
+    owner_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
+    due_date = Column(Date, nullable=False)
+    status = Column(String(16), nullable=False, default="OPEN")
+    implementation_notes = Column(Text, nullable=False, default="")
+    implemented_by = Column(String(128), nullable=True)
+    implemented_at = Column(DateTime, nullable=True)
+    verification_notes = Column(Text, nullable=False, default="")
+    verified_by = Column(String(128), nullable=True)
+    verified_at = Column(DateTime, nullable=True)
+    effectiveness_passed = Column(Boolean, nullable=True)
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class ManagementReview(Base):
+    """A period-bound management review with immutable approved versions."""
+    __tablename__ = "isms_management_reviews"
+    __table_args__ = (
+        UniqueConstraint("project_id", "review_code", "version_number", name="uq_isms_management_review_version"),
+        CheckConstraint("period_end >= period_start", name="ck_isms_management_review_period"),
+        CheckConstraint("status IN ('DRAFT','PREPARED','HELD','APPROVED','SUPERSEDED')", name="ck_isms_management_review_status"),
+        Index("ix_isms_management_review_project_status", "project_id", "status"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    review_code = Column(String(64), nullable=False)
+    version_number = Column(Integer, nullable=False, default=1)
+    period_start = Column(Date, nullable=False)
+    period_end = Column(Date, nullable=False)
+    scope = Column(Text, nullable=False)
+    chair_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
+    status = Column(String(16), nullable=False, default="DRAFT")
+    meeting_date = Column(DateTime, nullable=True)
+    attendees_json = Column(Text, nullable=False, default="[]")
+    minutes = Column(Text, nullable=False, default="")
+    approved_by = Column(String(128), nullable=True)
+    approved_at = Column(DateTime, nullable=True)
+    completeness_acknowledged_by = Column(String(128), nullable=True)
+    completeness_acknowledged_at = Column(DateTime, nullable=True)
+    supersedes_review_id = Column(String(36), ForeignKey("isms_management_reviews.id", ondelete="SET NULL"), nullable=True)
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+
+class ManagementReviewSnapshot(Base):
+    """Append-only source snapshot captured for a management review."""
+    __tablename__ = "isms_management_review_snapshots"
+    __table_args__ = (
+        UniqueConstraint("project_id", "review_id", "snapshot_version", name="uq_isms_management_review_snapshot_version"),
+        Index("ix_isms_management_review_snapshot_review", "project_id", "review_id", "snapshot_version"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    review_id = Column(String(36), ForeignKey("isms_management_reviews.id", ondelete="CASCADE"), nullable=False)
+    snapshot_version = Column(Integer, nullable=False)
+    schema_version = Column(Integer, nullable=False, default=1)
+    captured_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    source_fingerprint = Column(String(64), nullable=False)
+    payload_json = Column(Text, nullable=False)
+    completeness_status = Column(String(16), nullable=False)
+    missing_inputs_json = Column(Text, nullable=False, default="[]")
+    created_by = Column(String(128), nullable=False)
+
+
+class ManagementReviewDecision(Base):
+    """An attributable management-review decision or action."""
+    __tablename__ = "isms_management_review_decisions"
+    __table_args__ = (
+        CheckConstraint("category IN ('SUITABILITY','ADEQUACY','EFFECTIVENESS','CHANGE','RESOURCE','IMPROVEMENT','RISK','OTHER')", name="ck_isms_management_review_decision_category"),
+        CheckConstraint("status IN ('OPEN','IN_PROGRESS','COMPLETED','CANCELLED')", name="ck_isms_management_review_decision_status"),
+        Index("ix_isms_management_review_decision_project_status", "project_id", "status"),
+        Index("ix_isms_management_review_decision_due", "project_id", "due_date"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    review_id = Column(String(36), ForeignKey("isms_management_reviews.id", ondelete="RESTRICT"), nullable=False)
+    category = Column(String(24), nullable=False)
+    description = Column(Text, nullable=False)
+    rationale = Column(Text, nullable=False, default="")
+    owner_user_id = Column(String(36), ForeignKey("local_users.id", ondelete="SET NULL"), nullable=True)
+    due_date = Column(Date, nullable=True)
+    status = Column(String(16), nullable=False, default="OPEN")
+    completed_by = Column(String(128), nullable=True)
+    completed_at = Column(DateTime, nullable=True)
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+    updated_at = Column(DateTime, default=lambda: datetime.now(UTC), onupdate=lambda: datetime.now(UTC), nullable=False)
+
+class ISMSGovernanceEvidenceLink(Base):
+    """Validated project-scoped evidence association for audit and CAPA records."""
+    __tablename__ = "isms_governance_evidence_links"
+    __table_args__ = (
+        UniqueConstraint("project_id", "entity_type", "entity_id", "source_type", "source_id", name="uq_isms_governance_evidence_link"),
+        CheckConstraint("entity_type IN ('AUDIT_CRITERION','AUDIT_FINDING','NONCONFORMITY','CORRECTIVE_ACTION')", name="ck_isms_governance_evidence_entity_type"),
+        CheckConstraint("source_type IN ('DOCUMENT','PASSAGE_EVIDENCE','ASSESSMENT_SNAPSHOT','CONTROL_EVIDENCE')", name="ck_isms_governance_evidence_source_type"),
+        Index("ix_isms_governance_evidence_entity", "project_id", "entity_type", "entity_id"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    entity_type = Column(String(24), nullable=False)
+    entity_id = Column(String(36), nullable=False)
+    source_type = Column(String(32), nullable=False)
+    source_id = Column(String(36), nullable=False)
+    purpose = Column(Text, nullable=False, default="")
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+class InternalAuditProgramCoverageLink(Base):
+    """Normalized link from a risk-based audit programme to covered ISMS records."""
+    __tablename__ = "internal_audit_program_coverage_links"
+    __table_args__ = (
+        UniqueConstraint("project_id", "program_id", "entity_type", "entity_id", name="uq_internal_audit_program_coverage"),
+        CheckConstraint("entity_type IN ('OBJECTIVE','RISK','ASSET','CONTROL_IMPLEMENTATION','SOA_ITEM')", name="ck_internal_audit_program_coverage_type"),
+        Index("ix_internal_audit_program_coverage_entity", "project_id", "entity_type", "entity_id"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    program_id = Column(String(36), ForeignKey("internal_audit_programs.id", ondelete="CASCADE"), nullable=False)
+    entity_type = Column(String(32), nullable=False)
+    entity_id = Column(String(36), nullable=False)
+    rationale = Column(Text, nullable=False, default="")
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+
+class InternalAuditEngagementScopeLink(Base):
+    """Normalized engagement scope references to project-owned records."""
+    __tablename__ = "internal_audit_engagement_scope_links"
+    __table_args__ = (
+        UniqueConstraint("project_id", "engagement_id", "entity_type", "entity_id", name="uq_internal_audit_engagement_scope"),
+        CheckConstraint("entity_type IN ('OBJECTIVE','RISK','ASSET','CONTROL_IMPLEMENTATION','SOA_ITEM')", name="ck_internal_audit_engagement_scope_type"),
+        Index("ix_internal_audit_engagement_scope_entity", "project_id", "entity_type", "entity_id"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    engagement_id = Column(String(36), ForeignKey("internal_audit_engagements.id", ondelete="CASCADE"), nullable=False)
+    entity_type = Column(String(32), nullable=False)
+    entity_id = Column(String(36), nullable=False)
+    rationale = Column(Text, nullable=False, default="")
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+
+class ManagementReviewDecisionLink(Base):
+    """Normalized traceability from a management decision to its source record."""
+    __tablename__ = "isms_management_review_decision_links"
+    __table_args__ = (
+        UniqueConstraint("project_id", "decision_id", "entity_type", "entity_id", name="uq_isms_management_review_decision_link"),
+        CheckConstraint("entity_type IN ('OBJECTIVE','RISK','AUDIT_ENGAGEMENT','NONCONFORMITY','CORRECTIVE_ACTION')", name="ck_isms_management_review_decision_link_type"),
+        CheckConstraint("relationship IN ('ADDRESSES','TRACKS','REQUIRES')", name="ck_isms_management_review_decision_link_relationship"),
+        Index("ix_isms_management_review_decision_link_entity", "project_id", "entity_type", "entity_id"),
+    )
+    id = Column(String(36), primary_key=True, default=generate_uuid)
+    project_id = Column(String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False)
+    decision_id = Column(String(36), ForeignKey("isms_management_review_decisions.id", ondelete="CASCADE"), nullable=False)
+    entity_type = Column(String(32), nullable=False)
+    entity_id = Column(String(36), nullable=False)
+    relationship = Column(String(24), nullable=False, default="ADDRESSES")
+    rationale = Column(Text, nullable=False, default="")
+    created_by = Column(String(128), nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(UTC), nullable=False)
+
+@event.listens_for(InternalAuditEngagement, "before_update")
+def _internal_audit_report_snapshot_immutable(mapper, connection, target):
+    state = sa_inspect(target)
+    history = state.attrs.report_snapshot_json.history
+    if history.has_changes():
+        previous_versions = state.attrs.report_version.history.deleted
+        if (previous_versions and int(previous_versions[0] or 0) >= 1) or (not previous_versions and int(target.report_version or 0) >= 1):
+            raise RuntimeError("Completed internal-audit report snapshots are immutable; create a new engagement version.")
+
+
+@event.listens_for(ManagementReviewSnapshot, "before_update")
+def _management_review_snapshot_immutable(mapper, connection, target):
+    raise RuntimeError("Management-review snapshots are immutable; capture a new snapshot version.")
+
+
+@event.listens_for(ManagementReviewSnapshot, "before_delete")
+def _management_review_snapshot_delete_protected(mapper, connection, target):
+    raise RuntimeError("Management-review snapshots cannot be deleted through the ORM.")

@@ -1,0 +1,27 @@
+﻿TASK 7.8.1-R1 baseline evidence (F-AUD-4)
+generated: 2026-12-01
+
+git log --oneline:
+6616788 chore: exclude task reports from project checkpoint
+b2438fe chore: checkpoint source code and project documentation
+8277c1c feat: complete phase 1 document ingestion
+e777c47 feat: initial commit - AI ISO 27001 Compliance Assistant foundation
+
+git status of TASK 7.8.1 files:
+?? src/iso_assistant/db/migrations.py
+?? src/iso_assistant/services/project_service.py
+?? tests/integration/services/test_project_integrity.py
+
+dependency availability (importlib.util.find_spec):
+httpx installed: False
+streamlit installed: False
+ruff installed: False
+
+declared dependencies:
+requirements.txt: streamlit>=1.39.0
+requirements.txt: httpx>=0.27.0
+requirements-dev.txt: ruff>=0.4.0
+
+conclusion: no pre-TASK-7.8.1 commit exists (7.8.1 files are untracked);
+the eight failures / twenty-seven errors are caused by missing optional
+dependencies, but their pre-existing status is UNVERIFIED.

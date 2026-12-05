@@ -49,6 +49,8 @@ ENV/
 data/app.db*
 data/uploads/*
 !data/uploads/.gitkeep
+data/exports/*
+!data/exports/.gitkeep
 !data/standards/
 !data/standards/.gitkeep
 

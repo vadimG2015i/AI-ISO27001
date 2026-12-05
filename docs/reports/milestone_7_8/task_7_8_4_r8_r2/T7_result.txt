@@ -1,0 +1,12 @@
+STATUS=PASS
+bundle_sha256=CF5AC18F79A335B98CAFFF536B1AF4A2C4B33EBD9889B66FEBCEF7EFE1B17E93
+checked_at_utc=2026-12-02T18:26:23Z
+checked_components=bundle,embedded_files,manifest,sidecar
+command=python T7_verify_package_r8.py docs/reports/milestone_7_8/task_7_8_4_r8_r2 --manifest TASK_7_8_4_R8_R2_MANIFEST.txt --bundle TASK_7_8_4_R8_R2_COMPLETE_BUNDLE.md --result T7_result.txt --manifest-format r8 --generate-result
+exit_code=0
+format=TASK_7_8_4_R8_T7_RESULT_V1
+manifest_sha256=99B80930E063C5B9300CC0418DBEEB0BA2A8BE09D3D6C92953E30E27FCFC73D9
+problems=0
+task=TASK_7.8.4-R8
+verifier=T7_verify_package_r8.py
+verifier_version=r8-provenance-1

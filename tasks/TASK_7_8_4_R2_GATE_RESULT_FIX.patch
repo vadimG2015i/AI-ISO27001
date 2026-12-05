@@ -1,0 +1,102 @@
+--- a/src/iso_assistant/verification/result.py
++++ b/src/iso_assistant/verification/result.py
+@@ -150,6 +150,21 @@
+             and self.counts != self.regression.counts
+         ):
+             raise ValueError("GateResult counts contradict RegressionSummary")
++        if (
++            self.status
++            in {
++                EvidenceStatus.VERIFIED,
++                EvidenceStatus.VERIFIED_WITH_LIMITATIONS,
++            }
++            and self.regression is not None
++        ):
++            diagnostics = self.regression.validate()
++            if diagnostics:
++                details = "; ".join(diagnostics)
++                raise ValueError(
++                    "Satisfying GateResult status requires a valid RegressionSummary: "
++                    f"{details}"
++                )
+         if self.status is EvidenceStatus.BLOCKED_BY_ENVIRONMENT and self.root_cause is RootCause.NONE:
+             raise ValueError("BLOCKED BY ENVIRONMENT requires a root cause")
+         if self.status is EvidenceStatus.NOT_APPLICABLE:
+--- a/tests/unit/verification/test_result.py
++++ b/tests/unit/verification/test_result.py
+@@ -13,7 +13,7 @@
+ )
+ from iso_assistant.verification.catalog import CapabilityKind, CapabilityRequirement
+ from iso_assistant.verification.commands import CommandSpec
+-from iso_assistant.verification.regression import RegressionSummary
++from iso_assistant.verification.regression import ErrorCategory, ErrorRecord, RegressionSummary
+ from iso_assistant.verification.result import (
+     OUTCOME_EXECUTED,
+     OUTCOME_NOT_EXECUTED,
+@@ -222,6 +222,66 @@
+         _result(counts=counts, regression=summary)
+ 
+ 
++@pytest.mark.parametrize(
++    "status, limitations",
++    [
++        (EvidenceStatus.VERIFIED, ()),
++        (EvidenceStatus.VERIFIED_WITH_LIMITATIONS, ("accepted limitation",)),
++    ],
++)
++def test_satisfying_status_rejects_invalid_regression_summary_even_when_counts_match(
++    status: EvidenceStatus, limitations: tuple[str, ...]
++) -> None:
++    counts = TestCounts(passed=3, collected=3)
++    summary = RegressionSummary(
++        counts=counts,
++        errors=(
++            ErrorRecord(
++                node_id="tests/test_example.py::test_example",
++                category=ErrorCategory.SETUP_ERROR,
++                cause="synthetic setup error",
++            ),
++        ),
++    )
++
++    assert summary.validate()
++    with pytest.raises(ValueError, match="valid RegressionSummary"):
++        _result(status=status, limitations=limitations, counts=counts, regression=summary)
++
++
++def test_satisfying_status_accepts_valid_regression_summary() -> None:
++    counts = TestCounts(passed=3, collected=3)
++    summary = RegressionSummary(counts=counts)
++
++    result = _result(counts=counts, regression=summary)
++
++    assert result.status is EvidenceStatus.VERIFIED
++
++
++def test_not_verified_can_retain_invalid_regression_summary_for_diagnostics() -> None:
++    counts = TestCounts(passed=3, collected=3)
++    summary = RegressionSummary(
++        counts=counts,
++        errors=(
++            ErrorRecord(
++                node_id="tests/test_example.py::test_example",
++                category=ErrorCategory.SETUP_ERROR,
++                cause="synthetic setup error",
++            ),
++        ),
++    )
++
++    result = _result(
++        status=EvidenceStatus.NOT_VERIFIED,
++        root_cause=RootCause.TEST_FAILURE,
++        counts=counts,
++        regression=summary,
++    )
++
++    assert result.regression is summary
++    assert summary.validate()
++
++
+ def _capability(detail: str) -> CapabilityReport:
+     requirement = CapabilityRequirement(CapabilityKind.EXECUTABLE, "synthetic-tool")
+     return CapabilityReport(

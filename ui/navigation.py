@@ -52,6 +52,11 @@ PROJECT_SCOPED_STATE_KEYS: tuple[str, ...] = (
     "open_review_task",
     # Create-project form toggle (UI state, not auth).
     "show_create_project",
+    "isms_objective_selected_id",
+    "gov_approve_program",
+    "gov_engagement_select",
+    "gov_nc_select",
+    "gov_review_select",
 )
 
 # Sidebar entry -> existing page renderer (module, function). Navigation only; no
@@ -61,6 +66,7 @@ NAV_PAGE_TARGETS: dict[str, tuple[str, str]] = {
     "Gap Analysis": ("ui.document_workspace", "render_document_workspace"),
     "Risk Register": ("ui.risk_register", "render_risk_register"),
     "Reports": ("ui.assessment_reports", "render_assessment_reports"),
+    "ISMS Governance": ("ui.isms_governance", "render_isms_governance"),
 }
 
 # Every main page renderer, including pages that are not in NAV_PAGE_TARGETS. The

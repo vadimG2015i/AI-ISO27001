@@ -1,0 +1,27 @@
+﻿git : warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git touches it
+At line:4 char:375
++ ... s.txt"); "targeted_exit=$LASTEXITCODE"; git diff --check 2>&1 | Out-F ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'README.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'src/iso_assistant/constants.py', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'src/iso_assistant/db/__init__.py', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'src/iso_assistant/db/connection.py', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'src/iso_assistant/db/models.py', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'src/iso_assistant/db/repository.py', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'src/iso_assistant/domain_config.py', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'src/iso_assistant/services/document_service.py', CRLF will be replaced by LF the next 
+time Git touches it
+warning: in the working copy of 'src/iso_assistant/services/gap_analysis.py', CRLF will be replaced by LF the next 
+time Git touches it
+warning: in the working copy of 'tests/unit/test_risk_service.py', CRLF will be replaced by LF the next time Git 
+touches it
+warning: in the working copy of 'ui/auth.py', CRLF will be replaced by LF the next time Git touches it

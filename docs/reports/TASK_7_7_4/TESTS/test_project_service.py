@@ -1,0 +1,102 @@
+"""ProjectService tests (TASK 7.7.2).
+
+Covers creation, RBAC, validation, duplicate handling, membership grant, audit and
+the caller-owned transaction contract (no commit).
+"""
+
+from __future__ import annotations
+
+import pytest
+
+from iso_assistant.constants import AuditAction, MembershipStatus, UserRole
+from iso_assistant.db.models import AuditLog, Project, ProjectMembership
+from iso_assistant.domain_config import DomainValidationError, UnauthorizedActionError
+from iso_assistant.services.project_service import ProjectService
+from tests.conftest import make_user_context
+
+
+def _ctx(db, project_id, user_id="u-admin", role=UserRole.ADMINISTRATOR):
+    return make_user_context(db, user_id, role, project_id)
+
+
+def test_create_project_grants_membership_and_audits(in_memory_db, sample_project):
+    db = in_memory_db
+    admin = _ctx(db, sample_project.id)
+    view = ProjectService.create_project(
+        db, admin, name="Acme", organization_name="Acme Inc", scope_description="Scope"
+    )
+    assert view.name == "Acme"
+    membership = (
+        db.query(ProjectMembership)
+        .filter(
+            ProjectMembership.project_id == view.id,
+            ProjectMembership.user_id == "u-admin",
+        )
+        .one()
+    )
+    assert membership.status == MembershipStatus.ACTIVE.value
+    actions = {
+        row.action
+        for row in db.query(AuditLog)
+        .filter(AuditLog.entity_id == view.id)
+        .all()
+    }
+    assert AuditAction.PROJECT_CREATED.value in actions
+    assert db.query(Project).filter(Project.id == view.id).one().name == "Acme"
+
+
+def test_create_project_requires_admin(in_memory_db, sample_project):
+    db = in_memory_db
+    analyst = _ctx(db, sample_project.id, user_id="u-analyst", role=UserRole.ANALYST)
+    with pytest.raises(UnauthorizedActionError):
+        ProjectService.create_project(
+            db, analyst, name="X", organization_name="Y"
+        )
+
+
+@pytest.mark.parametrize(
+    "name,org",
+    [
+        ("", "Org"),
+        ("Name", ""),
+        ("   ", "Org"),
+        ("N" * 129, "Org"),
+        ("Name", "O" * 129),
+    ],
+)
+def test_create_project_validation(in_memory_db, sample_project, name, org):
+    db = in_memory_db
+    admin = _ctx(db, sample_project.id)
+    with pytest.raises(DomainValidationError):
+        ProjectService.create_project(db, admin, name=name, organization_name=org)
+
+
+def test_create_project_rejects_duplicate(in_memory_db, sample_project):
+    db = in_memory_db
+    admin = _ctx(db, sample_project.id)
+    ProjectService.create_project(db, admin, name="Dup", organization_name="Org")
+    with pytest.raises(DomainValidationError):
+        ProjectService.create_project(db, admin, name="Dup", organization_name="Org")
+
+
+def test_create_project_rejects_when_duplicates_already_exist(in_memory_db, sample_project):
+    """A pre-existing duplicate must yield a safe validation error, not a crash."""
+    db = in_memory_db
+    admin = _ctx(db, sample_project.id)
+    db.add(Project(name="Dup", organization_name="Org"))
+    db.add(Project(name="Dup", organization_name="Org"))
+    db.flush()
+    with pytest.raises(DomainValidationError):
+        ProjectService.create_project(db, admin, name="Dup", organization_name="Org")
+
+
+def test_create_project_does_not_commit(in_memory_db, sample_project, monkeypatch):
+    db = in_memory_db
+    admin = _ctx(db, sample_project.id)
+
+    def _boom(*_a, **_k):
+        raise AssertionError("ProjectService must not commit")
+
+    monkeypatch.setattr(db, "commit", _boom)
+    view = ProjectService.create_project(db, admin, name="NoCommit", organization_name="Org")
+    assert db.query(Project).filter(Project.id == view.id).one().id == view.id
