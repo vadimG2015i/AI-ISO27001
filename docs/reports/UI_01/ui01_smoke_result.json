@@ -1,0 +1,76 @@
+{
+  "steps": [
+    {
+      "step": "login_form_rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "dashboard_after_login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:Evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:Automation Center",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:Risk Register",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:Reports",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:Document Workspace",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:Asset Inventory",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:Statement of Applicability",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "nav:ISMS Governance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "no_traceback_overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "no_application_error_overall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "no_page_errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "step": "no_console_errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "page_errors": [],
+  "console_errors": []
+}

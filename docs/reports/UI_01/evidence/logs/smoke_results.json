@@ -1,0 +1,25 @@
+{
+  "smoke_tests": {
+    "app_title": {
+      "status": "FAIL"
+    },
+    "signed_in": {
+      "status": "PASS"
+    },
+    "role_admin": {
+      "status": "PASS"
+    },
+    "project_active": {
+      "status": "PASS"
+    },
+    "sidebar_nav": {
+      "status": "PASS"
+    },
+    "dashboard_metrics": {
+      "status": "PASS"
+    },
+    "logout_button": {
+      "status": "PASS"
+    }
+  }
+}

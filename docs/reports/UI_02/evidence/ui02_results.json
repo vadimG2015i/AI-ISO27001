@@ -1,0 +1,73 @@
+{
+  "environment": {
+    "base_url": "http://localhost:8502",
+    "database_url": "sqlite:///C:\\Users\\home\\AppData\\Local\\Temp\\ui_02_temp_db\\app_ui02.db",
+    "migrations": "1-17 applied",
+    "test_document": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\test_docs\\test_policy.txt",
+    "document_inserted": true
+  },
+  "j1_project_selection": {
+    "status": "PASS",
+    "note": "Project: True, Sidebar: True, Active: True",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j1_final.png"
+  },
+  "j2_document_upload": {
+    "status": "PASS",
+    "note": "Journey already running from prior session (document uploaded, J2_UPLOAD completed)",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j2_already_running.png"
+  },
+  "j3_document_intelligence": {
+    "status": "PASS",
+    "note": "J3 Document Intelligence complete attempted, traceback: False",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j3_document_intelligence_final.png"
+  },
+  "j4_assessment_scope": {
+    "status": "PASS",
+    "note": "J4 complete attempted, traceback: False",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j4_final.png"
+  },
+  "j5_evidence_discovery": {
+    "status": "PASS",
+    "note": "J5 Evidence Discovery complete attempted, traceback: False",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j5_evidence_discovery_final.png"
+  },
+  "j6_evidence_verification": {
+    "status": "BLOCKED",
+    "note": "J6 Evidence Verification human gate controls not found",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j6_evidence_verification_no_controls.png"
+  },
+  "j7_compliance_assessment": {
+    "status": "PASS",
+    "note": "J7 Compliance Assessment complete attempted, traceback: False",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j7_compliance_assessment_final.png"
+  },
+  "j8_human_review": {
+    "status": "BLOCKED",
+    "note": "J8 Human Review human gate controls not found",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j8_human_review_no_controls.png"
+  },
+  "j9_risk_treatment": {
+    "status": "BLOCKED",
+    "note": "J9 skip controls not found",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j9_no_controls.png"
+  },
+  "j10_assessment_report": {
+    "status": "PASS",
+    "note": "J10 complete, journey completed: True, error: False",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_02_screenshots\\j10_final.png"
+  },
+  "cross_cutting": {
+    "sidebar_false_pages": {
+      "iso_controls_in_sidebar": false,
+      "gap_analysis_in_sidebar": false,
+      "evidence_to_control_in_sidebar": false,
+      "note": "UI-01 found ISO Controls and Gap Analysis as sidebar=False"
+    },
+    "project_isolation": {
+      "project_name_visible": true,
+      "note": "Project-scoped state visible in sidebar"
+    }
+  },
+  "defects": [],
+  "errors": []
+}

@@ -1,0 +1,123 @@
+{
+  "bootstrap": {
+    "status": "SKIP",
+    "note": "Bootstrap not needed"
+  },
+  "login": {
+    "status": "PASS",
+    "note": "Login successful, redirected to password change",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\login_to_password_change.png"
+  },
+  "password_change": {
+    "status": "PASS",
+    "note": "Password updated",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\password_updated.png"
+  },
+  "project_selector": {
+    "status": "PASS",
+    "note": "Project keyword found",
+    "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\project_selector.png"
+  },
+  "pages": {
+    "Dashboard": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_dashboard.png"
+    },
+    "Compliance Workspace": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_compliance_workspace.png"
+    },
+    "Evidence": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_evidence.png"
+    },
+    "Document Workspace": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_document_workspace.png"
+    },
+    "Control Monitoring": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_control_monitoring.png"
+    },
+    "Asset Inventory": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_asset_inventory.png"
+    },
+    "Automation Center": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_automation_center.png"
+    },
+    "ISMS Governance": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_isms_governance.png"
+    },
+    "ISO Controls": {
+      "status": "SKIP",
+      "note": "Navigation link 'ISO Controls' not found"
+    },
+    "Gap Analysis": {
+      "status": "SKIP",
+      "note": "Navigation link 'Gap Analysis' not found"
+    },
+    "Risk Register": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_risk_register.png"
+    },
+    "Reports": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_reports.png"
+    },
+    "Backup & Restore": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_backup_&_restore.png"
+    },
+    "Data Integrity": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_data_integrity.png"
+    },
+    "Settings": {
+      "status": "PASS",
+      "navigated": true,
+      "has_error": false,
+      "has_crash": false,
+      "screenshot": "C:\\Users\\home\\AppData\\Local\\Temp\\kilo\\ui_01_screenshots\\page_settings.png"
+    }
+  },
+  "errors": []
+}
