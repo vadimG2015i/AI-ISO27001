@@ -22,20 +22,22 @@ _TERMINAL = (JourneyStatus.COMPLETED, JourneyStatus.CANCELLED)
 # Human-gated stages the Stepper must never auto-complete.
 _HUMAN_GATED = frozenset({StageId.J6_EVIDENCE_VERIFICATION, StageId.J8_HUMAN_REVIEW})
 
-# Optional stage that is skip-only (TASK 7.6.2.2-B, Option B).
-_SKIP_ONLY = StageId.J9_RISK_TREATMENT
+# Skip-only stages the Stepper must never auto-complete (only ``skip_stage`` may
+# advance them). J9 has no auto-verifiable domain criterion and must be explicitly
+# skipped with a reason rather than completed.
+_SKIP_ONLY = frozenset({StageId.J9_RISK_TREATMENT})
 
 # Stage -> existing page to open for the actual domain work.
 STAGE_PAGE = {
-    StageId.J2_UPLOAD: "Document Workspace",
+    StageId.J2_UPLOAD: "Evidence",
     StageId.J3_INTELLIGENCE: "Document Workspace",
-    StageId.J4_SCOPE: "Control Monitoring",
-    StageId.J5_EVIDENCE_DISCOVERY: "Evidence",
-    StageId.J6_EVIDENCE_VERIFICATION: "Evidence",
-    StageId.J7_ASSESSMENT: "Control Monitoring",
-    StageId.J8_HUMAN_REVIEW: "Automation Center",
-    StageId.J9_RISK_TREATMENT: "Automation Center",
-    StageId.J10_REPORT: "Automation Center",
+    StageId.J4_SCOPE: "Document Workspace",
+    StageId.J5_EVIDENCE_DISCOVERY: "Document Workspace",
+    StageId.J6_EVIDENCE_VERIFICATION: "Document Workspace",
+    StageId.J7_ASSESSMENT: "Document Workspace",
+    StageId.J8_HUMAN_REVIEW: "Document Workspace",
+    StageId.J9_RISK_TREATMENT: "Risk Register",
+    StageId.J10_REPORT: "Reports",
 }
 
 STAGE_DESCRIPTIONS = {
@@ -101,7 +103,21 @@ def can_begin(state: JourneyState, stage: StageId) -> bool:
 def can_complete(state: JourneyState, stage: StageId) -> bool:
     if is_terminal(state) or stage != state.current_stage:
         return False
-    if stage in _HUMAN_GATED or stage == _SKIP_ONLY:
+    if stage in _HUMAN_GATED or stage in _SKIP_ONLY:
+        return False
+    st = _stage_map(state).get(stage)
+    return st is not None and st.status in (
+        StageStatus.RUNNING,
+        StageStatus.WAITING_FOR_USER,
+    )
+
+
+def can_confirm_human_gate(state: JourneyState, stage: StageId) -> bool:
+    """Offer explicit verification after the human action on the linked page."""
+
+    if is_terminal(state) or stage not in _HUMAN_GATED:
+        return False
+    if stage != state.current_stage:
         return False
     st = _stage_map(state).get(stage)
     return st is not None and st.status in (
@@ -111,7 +127,7 @@ def can_complete(state: JourneyState, stage: StageId) -> bool:
 
 
 def can_skip(state: JourneyState, stage: StageId) -> bool:
-    if is_terminal(state) or stage != state.current_stage or stage != _SKIP_ONLY:
+    if is_terminal(state) or stage != state.current_stage or stage not in _SKIP_ONLY:
         return False
     st = _stage_map(state).get(stage)
     return st is not None and st.status in (StageStatus.PENDING, StageStatus.RUNNING)
@@ -170,7 +186,12 @@ def nav_updates(page: str | None, document_id: str | None) -> dict:
     document context. The target service re-validates project ownership.
     """
 
-    if page in ("Document Workspace", "Evidence") and document_id:
+    if page == "Evidence" and document_id:
+        return {
+            "workspace_document_id": document_id,
+            "evidence_selected_id": document_id,
+        }
+    if page == "Document Workspace" and document_id:
         return {"workspace_document_id": document_id}
     return {}
 
@@ -181,6 +202,7 @@ __all__ = [
     "can_begin",
     "can_cancel",
     "can_complete",
+    "can_confirm_human_gate",
     "can_pause",
     "can_recover",
     "can_resume",

@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
+import pytest
+
 from iso_assistant.journey.contracts import (
     STAGE_ORDER,
     JourneyState,
@@ -106,9 +108,63 @@ def test_overall_progress_and_rows():
 
 def test_nav_updates_only_for_document_pages():
     assert H.nav_updates("Document Workspace", "d1") == {"workspace_document_id": "d1"}
-    assert H.nav_updates("Evidence", "d1") == {"workspace_document_id": "d1"}
+    assert H.nav_updates("Evidence", "d1") == {
+        "workspace_document_id": "d1",
+        "evidence_selected_id": "d1",
+    }
     assert H.nav_updates("Control Monitoring", "d1") == {}
     assert H.nav_updates("Document Workspace", None) == {}
+
+
+def test_nav_updates_preserves_evidence_selected_id():
+    """D2 regression: Evidence navigation must carry evidence_selected_id so the
+    Evidence page can bind the selected document context."""
+    updates = H.nav_updates("Evidence", "doc-42")
+    assert updates["workspace_document_id"] == "doc-42"
+    assert updates["evidence_selected_id"] == "doc-42"
+
+    # Non-document pages must not inject document-scoped state.
+    assert H.nav_updates("Risk Register", "doc-42") == {}
+    assert H.nav_updates("Reports", "doc-42") == {}
+
+
+def test_journey_stage_routes_resolve_to_registered_domain_renderers():
+    pytest.importorskip(
+        "streamlit", reason="streamlit not installed; renderer import requires UI runtime"
+    )
+    from ui.navigation import PAGE_REGISTRY, resolve_renderer
+
+    expected = {
+        StageId.J8_HUMAN_REVIEW: (
+            "Document Workspace",
+            "ui.document_workspace",
+            "render_document_workspace",
+        ),
+        StageId.J9_RISK_TREATMENT: (
+            "Risk Register",
+            "ui.risk_register",
+            "render_risk_register",
+        ),
+        StageId.J10_REPORT: (
+            "Reports",
+            "ui.assessment_reports",
+            "render_assessment_reports",
+        ),
+    }
+
+    for stage, (label, module, renderer_name) in expected.items():
+        assert H.STAGE_PAGE[stage] == label
+        definition = PAGE_REGISTRY[label]
+        assert definition.target == (module, renderer_name)
+        renderer = resolve_renderer(label)
+        assert renderer.__module__ == module
+        assert renderer.__name__ == renderer_name
+        expected_updates = (
+            {"workspace_document_id": "doc-1"}
+            if stage == StageId.J8_HUMAN_REVIEW
+            else {}
+        )
+        assert H.nav_updates(label, "doc-1") == expected_updates
 
 
 def test_default_document_index():
