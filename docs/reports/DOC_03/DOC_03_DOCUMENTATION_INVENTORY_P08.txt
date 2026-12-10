@@ -1,0 +1,152 @@
+# DOC-03 inventory part 8 of 16 (rows 1051..1200 of 2266)
+# format: SHA256<TAB>SIZE<TAB>CATEGORY<TAB>DUP_GROUP_MEMBER<TAB>PATH<TAB>TITLE
+852cf7c4978c9eb75f9f7dab11f257e390ab7fecf68efa33ce50dd00a76a8fc3	2841	REPORT	-	docs/reports/UI_03/UI_03_NAVIGATION_ACCESSIBILITY_REPORT.md	UI-03 Navigation Accessibility Report
+97cd70cfe8ae9d44e4a9244c1364811739f90e05f77d39260a92d1db9ab4c40f	4084	REPORT	-	docs/reports/UI_03/UI_03_REGRESSION_TEST_RESULTS.md	UI-03 Regression Test Results
+00a425fbb732e90a375cf971ded3de397de12813617ad8ad32378e42030a39ea	1761	REPORT	-	docs/reports/UI_03/UI_03_STARTUP_REPRODUCIBILITY_REPORT.md	UI-03 Startup / Dependency Reproducibility Report
+d071f5159f20afaca0b580950ff5b05903e808382b45be6477ea3a0821efc403	6290	REPORT	-	docs/reports/UI_03/UI_03_TRACEABILITY_MATRIX.md	UI-03 Traceability Matrix (J1–J10)
+2ca99232b827854ae68bc561217f1ed5b23c9fd81bbde21cf18614e66a2ce7fc	121253	EVIDENCE	Y	docs/reports/UI_03/evidence/ui03_20261206_094840/J1/01_landing.png
+2ca99232b827854ae68bc561217f1ed5b23c9fd81bbde21cf18614e66a2ce7fc	121253	EVIDENCE	Y	docs/reports/UI_03/evidence/ui03_20261206_094840/J1/01b_password_changed.png
+bc04daf32468fab974fb91618cae51983639058ce31fd621f467adcabc3e3b15	120247	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J1/02_alpha_selected.png
+46397d5b58b18d355a1a8266a11c88947df3091f42e182a2c0a984d095238ec5	75879	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J10/01_reports_state.png
+fa47ac981b98d45088023fc83613dfd92d6bad3a21fe052926c5eef921555543	101213	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J2/01_beta_isolation.png
+1a3d296226f3c98d4c3407bac652015020ff5166683fac54b411c03b06dbc4bd	110436	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J2/02_alpha_restored.png
+cd834949c960d2402b98e00298c617a32775ae1ab748646f1e3e72b09cdecced	69448	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J2/03_beta_soa_empty.png
+fb7ca6bab1bbd2f84f39b32d709d9c80aaa05aff70fa428e2cfd8f525409bcc0	98930	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J2/04_alpha_soa_present.png
+a31f613620d0b9701375101e4de14822a0d72b8bb937c2ad23b7d5b2c3041d8f	107405	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J3/01_uploaded.png
+fe89d1b1b8b69fe801aa9f5741fbfd6cf035390cb29bb22baae971cb8215fc52	36753	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J3/policy.docx
+aa9969890d6d642929d7762ae72940ac8998be1e97dcc38438194939f42d333b	137620	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J4/01_failed_closed.png
+c4b6bee1090d715ed1d160639f9f52595597af80d56655ecca09da153b70744c	90504	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J5/01_findings_view.png
+7604124d0adb76c359db9570a333628dd921d3949800fe507563a021acea2122	89954	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J6/01_risk_assessed.png
+f70bc6ab378235c5f82b87da8faca93ed4a705ccca179c4ee68c2084ffeda038	80798	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J7/01_asset.png
+830c13fb632831e91bf717b4f77904138fc9f809eea946bd886b2f19bebcfe16	71561	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J8/01_soa_draft.png
+b6a6d220701a22ce4328aa8352e5857b66c79f87a9718a3271da657967863796	107597	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J8/02_evidence.png
+1bab4ac93fa8b131cbea27928b8e1c124f45c7636497e38f413d64f3b3669792	69552	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/J9/01_objective.png
+1ee9cc8b7572fedf8f09ccb39e47e29e703452ea0708346648b30243ac5961d7	91293	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/NEG/01_missing_title.png
+9082aeb8a40a57486fc993e6f18d3ac2145af33c053181ecb9b4795fb9f634de	88215	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/NEG/02_duplicate_asset.png
+22465eb9dffed8bce4bf61f26b043f2c98169df79da12aa917cc8f5a2c8f510d	103865	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/NEG/03_invalid_upload.png
+797e6be22072b40950ac076ac041abf1ee7a2d21363dcd1a295b5f40f8cec763	20	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/NEG/bad.txt	not a valid document
+3dce9a0202765ca34fe58187c2860d32f0f923fc9ec9ad75cab185db25b58114	126359	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/RESTART/01_alpha_persisted.png
+7c472b0f675fcbc9d947471ef2265b7ae89e82b64613504bff6a3dc0918ada6b	89544	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/RESTART/02_beta_isolation.png
+abf5bcb80fee7adc70c6b28f2943f30570e748f864bd3b9c438e1e75bb3bc357	2855	EVIDENCE	-	docs/reports/UI_03/evidence/ui03_20261206_094840/ui03_results.json
+2d050f09a8117dd21225916687a84c346609c9c3f1cffb0416c5728f22288f0e	975	EVIDENCE	-	docs/reports/UI_04/SHA256SUMS.txt	0f43a5322863e685ebab501384048f8857c1331e77e02b9a22e602fe8815108a  UI_04_BOUNDARY_TRACEABILITY.md
+0f43a5322863e685ebab501384048f8857c1331e77e02b9a22e602fe8815108a	6634	REPORT	-	docs/reports/UI_04/UI_04_BOUNDARY_TRACEABILITY.md	TASK 7.10.UI-04 Boundary Traceability
+f392c0360667cafc4d183054d6bd933463ac135cbdee9c818d0784784d9d6413	7178	REPORT	-	docs/reports/UI_04/UI_04_COMPLETION_REPORT.md	TASK 7.10.UI-04 Completion Report
+715fb1f3bcacc4a79f4f2bafa866991e1b8b59efce145c730232f6d7e1dff269	7008	REPORT	-	docs/reports/UI_04/UI_04_DEFECT_REGISTER.md	TASK 7.10.UI-04 Defect Register
+49fc10dd9917fd14fb89f36d6ed3054362da7291df075b4930a2d814f0a6703c	2634	REPORT	-	docs/reports/UI_04/UI_04_ENVIRONMENT_AND_DATABASE.md	TASK 7.10.UI-04 Environment and Database
+40c67d44e21e62ee8ded6b5e56aea9d2d0ee7e1e435e6a5328f49752937c8ba9	3503	REPORT	-	docs/reports/UI_04/UI_04_EVIDENCE_INDEX.md	TASK 7.10.UI-04 Evidence Index
+0636f84d69e5effc7bc86596792826ec59dc722770ba76b73097000324558b0f	4820	REPORT	-	docs/reports/UI_04/UI_04_TEST_RESULTS.md	TASK 7.10.UI-04 Test Results
+1e6bd5dca0e02de91d4da79c66b363fb3e0e4bd725be84b7e49f7850196c9dda	8026	REPORT	-	docs/reports/UI_04/UI_04_WORKFLOW_ACCEPTANCE_MATRIX.md	TASK 7.10.UI-04 Workflow Acceptance Matrix
+8843d2cd577e67042675d002c358f8ac41b389c9058e0d10b30a3d9d526be95e	15159	EVIDENCE	-	docs/reports/UI_04/evidence/logs/ui_04_level4.py
+09185d81dcdd2b6712185ff866908d472be07c868465be1fb40dfeb35e96f3e6	5832	EVIDENCE	-	docs/reports/UI_04/evidence/logs/ui_04_level4_results.json
+049647e6a4e9b0237a99ea240ed2ce1c92717d5284d3ea150a506f501229eca6	4475	EVIDENCE	-	docs/reports/UI_04/evidence/logs/ui_04_level4_retry.py
+d04c7023caa68c9d2cf9afc06a030ac075da6fbab5009d6d927c837d28c34009	221907	DEPRECATION_CANDIDATE	-	docs/reports/evidence_05_6b_e2e_stabilization/__pycache__/harness.cpython-313.pyc
+487a27d6a45ebd78c6486cd683f3a9276b170ea89b450d6e01f4866a97e6aeaf	235909	DEPRECATION_CANDIDATE	-	docs/reports/evidence_05_6b_e2e_stabilization/__pycache__/harness.cpython-314.pyc
+886ee6a02c5beedd5bcfc172fae6447d8e45587a6f8850e11fd2e3f1fd45b581	16253	DEPRECATION_CANDIDATE	-	docs/reports/evidence_05_6b_e2e_stabilization/__pycache__/run_e2e08_invalid_files.cpython-313.pyc
+f938669040bbb08395f6b54801423e77ce16078d34e47874b14ab86eaeee604d	18991	DEPRECATION_CANDIDATE	-	docs/reports/evidence_05_6b_e2e_stabilization/__pycache__/run_e2e08_invalid_files.cpython-314.pyc
+0e2bbdd250b70bdcfcaa8e9d52bc129aa12a806068a7e05476beeecd14b33d2e	3108	DEPRECATION_CANDIDATE	-	docs/reports/evidence_05_6b_e2e_stabilization/__pycache__/sqlite_evidence.cpython-313.pyc
+026eefefa6eee3241097ad9702dabcad50d0eac6686bfd329cfeebaab8115ec9	3506	DEPRECATION_CANDIDATE	-	docs/reports/evidence_05_6b_e2e_stabilization/__pycache__/sqlite_evidence.cpython-314.pyc
+2389250e3ddcaeb1db8432513af80b4b61224bc58796dcd53a24fb0027ae7ca6	1371	EVIDENCE	-	docs/reports/evidence_05_6b_e2e_stabilization/fixtures/e2e08_valid.pdf
+0d26a5876b22b0d4c8defd0fabe098c20183199ac9e9ba5418696cd4fb21cf7f	166394	EVIDENCE	-	docs/reports/evidence_05_6b_e2e_stabilization/harness.py
+1e6858481db22ec1346c1548470fd02e64e78b8a0bfea0b5f8803e99256292b6	9433	EVIDENCE	-	docs/reports/evidence_05_6b_e2e_stabilization/run_e2e08_invalid_files.py
+43ead451b456477cccc11290c20f9fbd43899179ee3e59b2d4a8ec7e3748ccfa	1926	EVIDENCE	-	docs/reports/evidence_05_6b_e2e_stabilization/sqlite_evidence.py
+343999c8a2c6a3726ad68f97e80b4857c9eed0eb2b9e13e5aac8d5de4dd286e0	867	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0/PHASE_A/PHASE_A_COMPLETION_REPORT.md	Phase A Completion Report
+2939c322cb896f2ea359026fd309ecd074331713d9cdd0243ddaa671f9a273c3	88	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0/PHASE_A/PHASE_A_EVIDENCE_INDEX.md	Phase A Evidence Index
+4ac980e9641a7e2111088b0b732490b13e8bfb05205c49f0e6ac6318741d2ab2	2432	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/ARTIFACT_INDEX.md	TASK 7.12.0-A — Evidence Handoff Artifact Index
+57e9ed60a3ee993b566658f8ba8b8fb34f45e29a825d2d26837c14e7f3afb64b	12820	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/EVIDENCE_HANDOFF_REPORT.md	TASK 7.12.0-A — Execution Freeze & Evidence Handoff
+ee1e6babb9d31cacf7957c4300db9aa2d99b59ca67226678c16de0e567ed8ade	1315	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/SHA256SUMS.txt	57E9ED60A3EE993B566658F8BA8B8FB34F45E29A825D2D26837C14E7F3AFB64B  EVIDENCE_HANDOFF_REPORT.md
+c6917161e97a546ccead310bea63ebda0fad6eb9372c55a4712e0551ed3cac45	4934	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/a2_migration_drill.log
+5306b26d1f40a827a517de813031e5ce715de57583c5b30e9d0e9dbe4f1e32cc	1587	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/a4_backup_restore_drill.log
+e6f650487affd49a1121c8ed17a3fc849df354a4f168838c8dc28ff3a6c30fe0	12063	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/broad_suite_pytest.log
+b29987b1de88a5acc0ba93c11b1664bb80c63a7038a9caf8f47f4b61d98c38e5	195275	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/failed_attempts_tracebacks.txt	=== EXECUTED COMMAND INVOCATIONS RECOVERED FROM TRANSCRIPT_FULL ===
+2664ce34c1095fc2408312f3d6ea6bac3e1999a77818a31606ef973c471ef938	14937	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/final_git_status.txt	M CHANGELOG.md
+4b2167592e27e7052e0ac8dfc12e7b9b28a836f22cd4d13176add64fe5be6067	1214	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/git_diff_check.txt	exit_code=2
+8331cc5fe4971ac51d68d66354044ec8e0e0ab1c3b7bd48a19a5b9e8a901d0f6	6752	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/git_diff_stat.txt	CHANGELOG.md                                       |   25 +
+a013717045c85e37c44c9e59f75240caeeb6e97a86b5cfb6cbdb981d453338cf	16437	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/initial_baseline_step500.txt	Command exited with code 0.
+66f06d2c12fab67263209bd93e52105d07607f70c705cd178f988392d9c39a6e	48340	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/phase_a_changed_and_untracked_sources.txt	=== UNTRACKED FILE FULL CONTENT: src/iso_assistant/llm/provider_identity.py ===
+06bf4fa69d0658052b36a36f5773355603cac4676c9d93ddc6768fd8d6cc78cd	37065	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/targeted_regression_pytest.log
+66f3bba14f414980263e462ad49a865d3e56a5cc6eb719d5886a9cf5a4bbe3bc	441725	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/tracked_full_diff.patch
+630393bbc59a734c032ceb1c188f33a8031f828ba52899649dae3dd9f8d07700	2080	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/A3_PROVIDER_CONSISTENCY.md	A3 — Provider Consistency (OpenAI)
+475203a3ba6276fe3c23a4d753abd14eb9235844d63f33d1a2ef16d398d0b0e6	2069	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/A5_PERSISTENCE_REGRESSION.md	A5 — Persistence Observer Regression
+6144c10ad3e712562263442db12101b07b164f4b372732ca01b9b672d9f964d0	2735	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/A6_DATABASE_FORENSICS.md	A6 — Production Database Forensics (READ-ONLY)
+8d6e46d406317fadd30946fd32c0f764a5ada489aad1183936cfdb93015b64b6	4001	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/TASK_7_12_0_A_KILO_04_ARTIFACT_INDEX.md	TASK 7.12.0-A-KILO-04 — Artifact Index
+e4ee870cfcbcc771e94833b780dca3f6556cfbfcf48735b9ad56c5c97c58b6da	7817	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/TASK_7_12_0_A_KILO_04_COMPLETION_REPORT.md	TASK 7.12.0-A-KILO-04 — Phase A Remediation & Integrity Closure
+cebb59ef1be9fd3d5fbd9107deb590ed757ea326cec09679e62034396cf1b1ff	377503	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/TASK_7_12_0_A_KILO_04_FULL_DIFF.patch
+ab6e71778f01de5dd2976feda6933e2c55da2e68510938367ab44519269612d7	543	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/logs/focused_pytest.log
+2f290d45734db1fbb4db0e7878f16c0f83fcbc60c6bbafc14dbcbd763e46cedb	7415	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/logs/full_suite_pytest.log
+da255d76ea073e61aabc47538cc93c79f869e2e9a2f651860dc89b252f0dd326	3707	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/TASK_7_12_0_A_KILO_05_ARTIFACT_INDEX.md	TASK 7.12.0-A-KILO-05 — Artifact Index
+5109f6df163f9cf678f94dfdc6d1c3318addbb6de95138d1f879683d9e75ae53	2685	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/TASK_7_12_0_A_KILO_05_COMPLETION_REPORT.md	TASK 7.12.0-A-KILO-05 — Independent Review Package
+080dc7140c7b23e1032f420955c9505dfa5ecf166e7896cf67ff991e780241c2	141292	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/TASK_7_12_0_A_KILO_05_REVIEW_PACKAGE.zip
+630393bbc59a734c032ceb1c188f33a8031f828ba52899649dae3dd9f8d07700	2080	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/A3_PROVIDER_CONSISTENCY.md	A3 — Provider Consistency (OpenAI)
+475203a3ba6276fe3c23a4d753abd14eb9235844d63f33d1a2ef16d398d0b0e6	2069	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/A5_PERSISTENCE_REGRESSION.md	A5 — Persistence Observer Regression
+6144c10ad3e712562263442db12101b07b164f4b372732ca01b9b672d9f964d0	2735	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/A6_DATABASE_FORENSICS.md	A6 — Production Database Forensics (READ-ONLY)
+8d6e46d406317fadd30946fd32c0f764a5ada489aad1183936cfdb93015b64b6	4001	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/TASK_7_12_0_A_KILO_04_ARTIFACT_INDEX.md	TASK 7.12.0-A-KILO-04 — Artifact Index
+e4ee870cfcbcc771e94833b780dca3f6556cfbfcf48735b9ad56c5c97c58b6da	7817	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/TASK_7_12_0_A_KILO_04_COMPLETION_REPORT.md	TASK 7.12.0-A-KILO-04 — Phase A Remediation & Integrity Closure
+cebb59ef1be9fd3d5fbd9107deb590ed757ea326cec09679e62034396cf1b1ff	377503	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/TASK_7_12_0_A_KILO_04_FULL_DIFF.patch
+a00e4a654efb11632295f313380445bf59173d36a27214b73a4308b38b26288c	4510	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/analyzer_registry.py
+f7b6ee79ade4f6f495a3cad255b23b0355b388e8b6d82106d1496a13dd007d00	21385	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/automation_service.py
+bcdd142a8edd9a14e94614ccc9bd3783c16fd563d828fc25d67089e3dfdfed05	13697	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/composition.py
+3d2f33ce3fe51de02281d7bc87f6bc071ce51fceecb34dbcf5b15d2f00458b4d	16116	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/diagnostics_service.py
+5ca4c1c1e4f129c1634e7d6d60ebec3f23dd27c7f82512986548591e4ca91a6d	16297	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/document_analysis.py
+ab6e71778f01de5dd2976feda6933e2c55da2e68510938367ab44519269612d7	543	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/focused_pytest.log
+2f290d45734db1fbb4db0e7878f16c0f83fcbc60c6bbafc14dbcbd763e46cedb	7415	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/full_suite_pytest.log
+55bc20604b28f826ce4899b7dad683bc5b7d5f2f8ad9bb3fafc87f4aeab0923e	3064	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/provider_identity.py
+fde1f1ad623b1376adb4b94facc14513b6b95ff5f367a9db54ae0a616821827e	2428	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/test_default_analyzer.py
+3f428008003e0aaedb17de40e39f7395f9b0860a9c43617d80973704e167235a	10222	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/test_findings_persistence.py
+785798426668936ed24a736180becbccea9c7f1217f7c3d0bcd2b2ceb3975715	3070	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/test_provider_identity.py
+2ebcf12a5fe9aa531184b20f7ce32b9bda30c0086c790b3724d6fb9737054bf1	20050	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/test_runtime_execution_binding.py
+eeead3cf713baedb894e3a0a1884956e109a24dedb2c230fa99f5cd1bfae069a	2220	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/A6_ACCEPTANCE_DECISION.md	A6 — Acceptance Decision (Workstream D)
+ea43e1511f36ef4a137b6b800f22500cd3f11f00d94264e1215ce60c9fc7398f	2378	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/A6_BASELINE_RECOVERY_INVESTIGATION.md	A6 — Baseline Recovery Investigation (Workstream A)
+825c1b6fbe5e0370de03edcc9fcd74ea51eea253f9975d3b21e49dc510775685	1716	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/A6_CURRENT_DATABASE_INTEGRITY.md	A6 — Current Database Integrity (Workstream B, read-only)
+b5345b9901e19fcbcbec46fcb72364704dfae3c6b720f19977e148039cf1b33b	1749	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/A6_RECOVERABILITY_AND_CONSISTENCY.md	A6 — Recoverability & Consistency (Workstream C, isolated copy)
+6a4e5fcf7574e013b10dc780eae6154d634875e204177c5baa647416fabf6a8a	2756	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/TASK_7_12_0_A_KILO_06_ARTIFACT_INDEX.md	TASK 7.12.0-A-KILO-06 — Artifact Index
+d6363583063a23001b8ef401d539a3ac86f1043438113152368b9d8d00f52f72	3358	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/TASK_7_12_0_A_KILO_06_COMPLETION_REPORT.md	TASK 7.12.0-A-KILO-06 — A6 Database Integrity & Lineage Closure
+f15dd09a974b1f984614a802b14ea652fe4a729417859bd53f71eac8e29df5e0	10825	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/TASK_7_12_0_A_KILO_06_REVIEW_PACKAGE.zip
+70def16cd56c91d0642431f03aa1d997c75e580db77fd45356a35892e6f68d66	2198	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/TASK_7_12_0_A_PHASE_A_CLOSURE_RECOMMENDATION.md	TASK 7.12.0 — Phase A Closure Recommendation
+fe21f5cd355a97710c5976421f3fbd282749c08a5df7791af9a7b6a7d7166c08	962	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/attachments/current_integrity.txt	��S O U R C E   d a t a / a p p . d b   2 1 1 7 6 3 2   d 4 e 4 a 8 5 a 5 1 a 8 1 6 f c e d c 8 e 9 
+4ea6ff30ffed6025ecfd6ddc89ddc5628c48deaacf5681f8f2b93d4f0cc84f12	1114	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_06/attachments/recoverability.txt	��s r c _ s h a   d 4 e 4 a 8 5 a 5 1 a 8 1 6 f c e d c 8 e 9 d f 4 b f 4 b c d 9 9 f 3 0 e 4 4 7 2 
+e58cf36c185dc2beaf90b13b7aff183b8715cf28351890a72682a29dd5ebf489	2979	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/A6_BASELINE_EVIDENCE_REASSESSMENT.md	A6 — Baseline Evidence Reassessment (KILO-07)
+15869242b23c06f58f1b56414735dec1aa36b54c4a8cd8817df8af2888cf5d08	2602	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/A6_FINAL_ACCEPTANCE_DECISION.md	A6 — Final Acceptance Decision (KILO-07)
+6809361ba472527ec34ac462e2b14bbce3f779ff78bc94bfa497765a4c20742b	1982	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/A6_LINEAGE_VERIFICATION.md	A6 — Lineage Verification (KILO-07)
+73bbda875ed0ec5a5192557ede70059482a4c12358a1c9ade9c2b395f5203484	3342	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/TASK_7_12_0_A_KILO_07_ARTIFACT_INDEX.md	TASK 7.12.0-A-KILO-07 — Artifact Index
+e8eee9b0ee11b9ea770547c5a37ab9ecd1811bda7d5c2e4bb424ddce6846d39c	3183	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/TASK_7_12_0_A_KILO_07_COMPLETION_REPORT.md	TASK 7.12.0-A-KILO-07 — A6 Baseline Evidence Reassessment & Lineage Verification
+66f31ab0b63c072d8889bd4f2bde13fb04483255c4155a4bca9467ffc03a8c42	15224	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/TASK_7_12_0_A_KILO_07_REVIEW_PACKAGE.zip
+027802d3b948b9c44d6271e25faf07d6ada3a2b1fc4c7d703065e2193e5275d6	1994	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/TASK_7_12_0_A_PHASE_A_FINAL_ACCEPTANCE_RECOMMENDATION.md	TASK 7.12.0 — Phase A Final Acceptance Recommendation
+97dd036e7e22cc5d253dd93c4aff2f61e1e762aafb0932ee6f3fc2b3f4fbc189	638	REPORT	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/GIT_DB_INTEGRITY.md	﻿# Git & Database Integrity (final) — Milestone 7.11
+045ca62a4fc99ac78b8bcd39af6f7f2a092e2ae9833b82a21c07737d834b554d	483	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/GIT_DB_INTEGRITY.txt	﻿TASK 7.11.1 - GIT & DATABASE INTEGRITY (final)
+3b0d2e4f50a0867b46845f2f433cf6da5453ad495327b333dc5aa19798981fbd	1149	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/SHA256SUMS.txt	﻿B53102463786A5A4DCCD840A8936BB4F56D72F92960B054982007C580921BCB4  docs\reports\MILESTONE_7_11\evide
+b53102463786a5a4dccd840a8936bb4f56d72f92960b054982007c580921bcb4	483	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/baseline.txt	﻿branch=feature/milestone-7-10
+74aa9a8fac7c35e555d38ea7bd1149c5c00f7d3466b62df38ac9c7e17da7f101	13463	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/baseline_before.txt	﻿TASK 7.11.2 BASELINE (before work)
+5e9ab14467fa91a5f20fcf45cbad9c97de6bb992ddf475adbfb8f234d3a8620d	658	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/manifest_verification.txt	﻿SHA256SUMS.txt manifest verification (actual vs listed)
+1570781b6f858ae08b3adb0b9c66f856d51e7560777e362f6f825ca74346d8f3	489	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/restore_drill_result.json
+583eafe646698bd8b4f6f2c50b09aae9804e674863a68302d900fae31d32b319	412	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/zip_vs_tree.txt	﻿requirements.zip internal copies vs working tree (SHA-256)
+91e9e5931de8d9ae3eced25ec87449e0bea5b3a5cccc3fceb8e24e5f7e034955	7704	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_08/TASK_7_12_0_A_KILO_08_REVIEW_SUMMARY.md	TASK 7.12.0-A-KILO-08 — Compact Independent Review Summary
+ec8bde0f0d73fb2c53072234fa56cfaeddc4e18c7ca64591a44706d436f7f31a	4561	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_ARTIFACT_INDEX.md	TASK 7.12.0-A-KILO — Artifact Index
+2801182c5fbb2985c770a4af9fc1c54db826463dfc497e34b3283401bed0b69d	14178	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_EVIDENCE_RECOVERY_REPORT.md	TASK 7.12.0-A-KILO — Phase A Evidence Recovery & Audit Handoff
+118176fdebb35121397a94e3ac00da1a3bade9957c7c268b2e3c1098cc1ad640	374522	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_FULL_DIFF.patch
+0ffc285fa9c309e1ef7a235259a262fb4eb91998189892e135d9627d3ae4d6ca	720	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION/SHA256SUMS.txt	6c255ca2cc762fa5345633289d3510f71d76db851b12516d3c3b68423fc76bb9  docs/reports/milestone_7_12/TASK_7
+c6917161e97a546ccead310bea63ebda0fad6eb9372c55a4712e0551ed3cac45	4934	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION/a2_migration_drill.log
+5306b26d1f40a827a517de813031e5ce715de57583c5b30e9d0e9dbe4f1e32cc	1587	EVIDENCE	Y	docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION/a4_backup_restore_drill.log
+65ab72b42aef6f146c8a8b7452ed5b49f33d314ba54972db01bfffc76e4ce068	23848	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION/broad_suite_pytest.log
+7031589e0ebdc68a69a001b539e8bec79a8a6e8a244bdb64664ba7361b62b1d6	73464	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION/targeted_regression_pytest.log
+6c255ca2cc762fa5345633289d3510f71d76db851b12516d3c3b68423fc76bb9	17818	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION_REPORT.md	TASK 7.12.0-A-REMEDIATION — Missing Phase A Evidence & Integrity Incident Report
+0c96e64441546adc9ede57243c51e70a1f391db14a8d6c8aa77def32c18786ad	3562	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_B_KILO_01/TASK_7_12_0_B_KILO_01_ARTIFACT_INDEX.md	TASK 7.12.0-B-KILO-01 — Artifact Index
+3de99042bc2631cae89579cd45bf696cd5d22146a7c406986a9f7e834addf9e7	9873	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_B_KILO_01/TASK_7_12_0_B_KILO_01_COMPLETION_REPORT.md	TASK 7.12.0-B-KILO-01 — Completion Report
+c57191338c0a46c4a8831f5b66791a619b1c9c0eaca4502537a5c55fc8828132	38506	EVIDENCE	-	docs/reports/milestone_7_12/TASK_7_12_0_B_KILO_01/TASK_7_12_0_B_KILO_01_REVIEW_PACKAGE.zip
+9756a614f6f4c0da7795dd7e83aca5e38a6ea2157e735c1352c256fbe7558341	12019	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_B_KILO_02/TASK_7_12_0_B_KILO_02_REVIEW_EVIDENCE.md	TASK 7.12.0-B-KILO-02 — Review Evidence Summary
+2701879b6c656b7d677a5f68ce05a622573d181c960406d49e18c6bb56809536	2153	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1/TASK_7_12_0_P0_1_ARTIFACT_INDEX.md	TASK 7.12.0-P0.1 — Artifact Index
+54996d114efbde8392ec9dd9f5b1e6aea5747742fa5ac108d76a75225fa05502	11881	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1/TASK_7_12_0_P0_1_COMPLETION_REPORT.md	TASK 7.12.0-P0.1 — Completion Report
+99cc67c69777cbbb91cf2f95394fb67dab1947ed5ceee8a525bb4d9e0d33d417	1969	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_1/TASK_7_12_0_P0_1_1_ARTIFACT_INDEX.md	TASK 7.12.0-P0.1.1 — Artifact Index
+a5bb1a04f15bc9a4249464c331028eaaa231e9658e638ff74f2df60654b91f4f	10888	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_1/TASK_7_12_0_P0_1_1_COMPLETION_REPORT.md	TASK 7.12.0-P0.1.1 — Completion Report
+b911fc0fb3c46e4a37c0ab94a9976af6547ae39c69dd6bc7f2441d897e57b040	2025	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_2/TASK_7_12_0_P0_1_2_ARTIFACT_INDEX.md	TASK 7.12.0-P0.1.2 — Artifact Index
+3e5fb7718cac0fd480106cd9de5bf4509cf6eab9c8d90189189eeb90caff089a	11071	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_2/TASK_7_12_0_P0_1_2_COMPLETION_REPORT.md	TASK 7.12.0-P0.1.2 — Completion Report
+f0af707e9da6433dbaf791cd5d4ef2389374c669c01802c27aa1b4fa8d4bf929	2108	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_3/TASK_7_12_0_P0_1_3_ARTIFACT_INDEX.md	TASK 7.12.0-P0.1.3 — Artifact Index
+fa86d454406b67ff305973474061fdb7bbb55da1b636c1a5631e9dc9596392a4	10857	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_3/TASK_7_12_0_P0_1_3_COMPLETION_REPORT.md	TASK 7.12.0-P0.1.3 — Completion Report
+2b62ecf8ec4599f4327dec8398b367707b2b8b90aa31389902742aa9e50b6b1c	2054	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_4/TASK_7_12_0_P0_1_4_ARTIFACT_INDEX.md	TASK 7.12.0-P0.1.4 — Artifact Index
+46e305692b9eda46dd2e8228d8a479e14ce894e607cdc5b834d1f2fba7df12c7	10613	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_4/TASK_7_12_0_P0_1_4_COMPLETION_REPORT.md	TASK 7.12.0-P0.1.4 — Completion Report
+d911393a9e08dffb0ee59d61cd3c09d437ebb6b6d0fe71e532f9dfca6470d661	2138	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_5/TASK_7_12_0_P0_1_5_ARTIFACT_INDEX.md	TASK 7.12.0-P0.1.5 — Artifact Index
+03837852048d77593bdfbf9ad14e455ca71fd911f176c09ab00239d4dc9408f9	8989	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_5/TASK_7_12_0_P0_1_5_COMPLETION_REPORT.md	TASK 7.12.0-P0.1.5 — Completion Report
+3e8289ea3c58a94570bda7f9776d150902106e6f50371e78f599166257fdbf52	1931	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_6/TASK_7_12_0_P0_1_6_ARTIFACT_INDEX.md	TASK 7.12.0-P0.1.6 — Artifact Index
+dae85ecdb55c81763a44d42b7d900523bc3588427eb244bb56dec9d4daac2e16	7305	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P0_1_6/TASK_7_12_0_P0_1_6_COMPLETION_REPORT.md	TASK 7.12.0-P0.1.6 — Completion Report
+065e1da44366936185a7ab0bca108bfe178b4b8f8fec173e35d73444c91aa24f	2028	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P1_1/TASK_7_12_0_P1_1_ARTIFACT_INDEX.md	TASK 7.12.0-P1.1 — Artifact Index
+1cf229fe5d5adf9bef200086ede1fff4a43b4a691fe4ed148f41d723247fe64f	21887	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P1_1/TASK_7_12_0_P1_1_COMPLETION_REPORT.md	TASK 7.12.0-P1.1 — Completion Report
+6698d5d62bc4d8080ac88b7982c0799d459f1062890c400ceab1c847a856be51	2204	REPORT	-	docs/reports/milestone_7_12/TASK_7_12_0_P1_2/TASK_7_12_0_P1_2_ARTIFACT_MANIFEST.md	﻿# TASK 7.12.0-P1.2 — Artifact Manifest

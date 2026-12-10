@@ -1,4 +1,26 @@
-# Acceptance Matrix — Milestone 6.4.7
+# Acceptance Matrix — general model (DOC-03) + historical Milestone 6.4.7 matrix
+
+> **DOC-03 update (2026-12-10):** this file is now the general acceptance model for the project. The original Milestone 6.4.7 matrix (2026-11-28, overall PASS WITH LIMITATIONS) is preserved verbatim below the model. Per-phase/milestone acceptance evidence stays in `docs/reports/`; status words follow `IMPLEMENTATION_STATUS.md`.
+
+## General acceptance model
+
+| Phase | Acceptance authority / evidence | Gate |
+|---|---|---|
+| 1 | Ingestion test suites + SEC-01 reports | Residual risks (F05/F06) owner-accepted |
+| 2 | ARCH-01 reconciliation + §9.3 closure decision | Spec-vs-as-built gaps closed or formally accepted |
+| 3 | M7.3–7.5 reports + assessment suites | Methodological decisions recorded by owner |
+| 4 | M7.10/M7.16 matrices + real Streamlit/browser runs | Skipped/BLOCKED checks re-run to PASS; POST-01/02 decided |
+| 5 | M7.11/7.13/7.14 + staging evidence (G4–G6) | Signed owner GO (G7) — **not granted** |
+| 6 | Phase 6 suites + AUTO-02 closure verification | Operational acceptance G4–G7 signed by owner |
+| 7 | Per-milestone matrices (7.7 sign-off, 7.8/7.9 matrices, …) | Limitations/owner actions per milestone closed |
+| 8 | M7.12 closure audit + Phase 8 spec §7 items | P0–P4 reconciled items individually verified |
+| 9 | Cross-domain test evidence (future) | Second domain on unchanged Core + ISO regression |
+
+Universal rules: completion report ≠ production acceptance; skipped tests ≠ PASS; engineering closure (AUTO-02) ≠ operational acceptance; production GO only by signed owner decision.
+
+---
+
+## Historical matrix — Milestone 6.4.7 (preserved verbatim below)
 
 **Project:** AI-ISO27001
 **Milestone:** 6.4.7 — Operational runbooks and end-to-end acceptance
@@ -50,3 +72,26 @@ databases and directories; no production or user data was touched.
 | `ruff check` changed files | **All checks passed** |
 | `mypy` changed source file | **No new errors** (pre-existing repo errors remain) |
 | CLI help / import smoke | **OK** |
+
+---
+
+## Current continuation acceptance addendum — 2026-12-05
+
+The preceding Milestone 6.4.7 matrix is historical and remains unchanged.
+
+| ID | Acceptance criterion | Status | Evidence / notes |
+|---|---|---|---|
+| CONT-01 | Phase 2/3 architecture ownership reconciled | PASS WITH LIMITATIONS | `reports/ARCH_01/ARCH_01_RECONCILIATION_REPORT.md`; live checkout review remains pending |
+| CONT-02 | First-level docs reflect current source snapshot | PASS WITH LIMITATIONS | `reports/DOC_02/DOC_02_COMPLETION_REPORT.md`; root README separately supplied; live relative-link check pending |
+| CONT-03 | DOCX/XLSX ZIP entry-count, expanded-size and ratio bounds | PASS IN PREPARATION ENVIRONMENT | `FileValidator`; `tests/unit/test_security.py`; part of 90 passed focused tests; Kilo must repeat in Windows `.venv` |
+| CONT-04 | DB duplicate-race outcome maps to duplicate error | PASS IN PREPARATION ENVIRONMENT | Existing `uq_document_project_hash`; service translation and test in `tests/unit/test_document_pipeline.py`; part of 90 passed focused tests |
+| CONT-05 | Orphan files are reconciled without automatic destruction | PASS (existing capability) | `DataIntegrityService` + `DataLifecycleService`; report-only/quarantine with admin confirmation |
+| CONT-06 | Worker runtime decision documented | PROPOSED | ADR-0010 recommends retaining synchronous runtime pending workload evidence and owner approval |
+
+### Limitations
+
+1. SEC-01 focused tests passed in the isolated preparation environment (90 passed); a full unit-suite attempt timed out without summary. Kilo must re-run in the user's Windows `.venv`.
+2. No external antivirus integration is included; built-in malware hook remains heuristic.
+3. Storage ACL, encryption-at-rest, retention/legal-hold and physical deletion policy remain deployment/owner decisions.
+4. AUTO-01 is a proposal, not an approved decision; no worker/queue/scheduler code was added.
+5. UI-03.A browser evidence is one smoke test, not full browser E2E.

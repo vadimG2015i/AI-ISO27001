@@ -1,0 +1,152 @@
+# DOC-03 inventory part 12 of 16 (rows 1651..1800 of 2266)
+# format: SHA256<TAB>SIZE<TAB>CATEGORY<TAB>DUP_GROUP_MEMBER<TAB>PATH<TAB>TITLE
+9f7736306ee5eb9b0bb74c200089da36a689df18b82403e7a4d8bfab043cc166	765486	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r1/G6_ruff_full_before.log
+6c2d381117946c701f98788443e48615023dbd825e849d71895553289ea907c2	120358	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r1/G6_ruff_full_before_concise.log
+ab33ea4691bb5c9cbd2e7bd0cf51ae2a0b4a1ebb0b21ee49c4db0e2abed5b9e1	204	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r1/G7_ui.log
+ff7a3e2d85c90795d8256f8f9aef0a06c2f0e2732a908afa959958ebba1d232d	226	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r1/G8_browser.log
+afa1040ba5fb146d01820499436fd74ee4ad39119104e1f11507e4b5eca34e5b	530	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r1/G9_http.log
+116614be8ae5d76c4b264f954f765603bb65e55b4548e7f1086a00c4580ce63d	3938	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r1/TASK_7_8_4_CLOSURE_R1_REPORT.md	TASK 7.8.4-CLOSURE-R1 Report
+a50408061278171f363f6cf0e94ebcf0acfe5a637754ac99c0470bb136a7859c	2063	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/ARTIFACT_MANIFEST.sha256
+a65fde05c119ad123afe0f8ef9dee0f525f7da1a2c94ccaac8911faf894a74d2	2060	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/ARTIFACT_MANIFEST_FINAL.sha256
+9779629121cd50a4f80577f13185339b5475df7124d2607165111d663154d9a5	2589	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/DIFFS.md	Closure R2 Diffs
+487314040fa9a55ae3b79f7a383baff6e7f75ea2533c7f078512e9716814de5c	3757	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/FULL_REGRESSION.log
+4dbcf60072df429e9a1e40d58aa058b8a6fa0027899a06267c33c9f1f267be72	2490	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G1_unit.log
+193897248f4448a96f9c33564050de86cee026ec36ce3911b408b6893a559393	1473	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G2_integration.log
+f4207c4b79d84dd698de036980f740f4c51a241b69af21eb8e844c04623b6cd9	217	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G3_migration.log
+0e27aec29251450b8f381d877550b38f1eb03d241116048548c0c641914364e0	239	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G4_integrity.log
+405087af2a57c221a708e7b939aef363ac2619e17980c7a42770bdcce913ecc2	2123	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G5_diff_check.log
+a8d0eb51cc959ef3c189d2ea7afa868f6853fe9c9c7b4297ca9c2bde63acf4f3	5327	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_DIAGNOSTICS_REGISTER.md	﻿# G6 Diagnostics Register
+ebb7a77a7d120f87e0a2ceb83b7ea2db0da09463c209f575441fe0a3df72520b	31079	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_HISTORICAL_EXCLUSIONS.json
+50056c08ce479cc2f54c4d6595a4264bdf32bf84f2995d59ff3bd513897ab414	7	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_AFTER.json
+e0af5e08a7ef46da5421b01a4ef0562a8b8873ea00d36522b4c928b565eef4dd	23	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_AFTER.log
+66788205ee73cf4dcb636f25dda5741d7e599e7d38e366bc77b06e317b9b37f7	209222	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_AFTER_PRE_EXCLUSION.json
+5a9af312aa51a8bd558f44919ce98a927c77e2b2a6a61e8b892b4cdb507b8127	436990	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_BEFORE.json
+1b79fa39712745c2f57faf4264d80c477bb13d916b72c746c7b42ad0c5fc16ab	44875	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_SETTINGS.log
+5d5b8505825b00523fc6da9c83cffedd2822e2b4febd425da4024a7723e44271	15914	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_SCOPE_CLARIFICATION.md	﻿# G6 Scope Clarification
+f277889730803be6de1476578cdcf2a9dc0699dc08eaa738015a98f4abfd904b	108	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_ruff.log
+09978fc5623dbc5a0dbc682c0d2d68a9b28ed42f9d48f3df42166ec5e27fc4bb	207	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G7_ui.log
+d1d674f7a3578cb6d1d939d6c4d9997ca90e358f00499c94652bb75987a0954d	235	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G8_browser.log
+5af0563d2225872da4fd22d26ac087e9e95709ae8cac3bd3dfdd05a0336cb58e	401	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/G9_http.log
+7e892e22203e6b1490fa3086553cfdb0f53b6055f0a0da6e6f6506bee09d1690	993	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/GATES_G1_G9.log
+1abbc408b84c00476f240e3244a80c001c21885c580dc8686dafd574bd86577a	2630	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_closure_r2/GIT_DIFF_BEFORE.txt	﻿ .env.example                                       |   74 +-
+6ea7c0bd5cccfb9a5c823bba75c0c48dec45cdd90713935fc6c0482adcd05624	2986	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/GIT_STATE.md	﻿# Git State R2
+2207defcc974990bd4e312686559dfc9056115f057e72bca23a485d4ed059085	98824	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/GIT_STATE_BEFORE.txt	﻿ M .env.example
+ff971a43cfed9667d91d1505cde79d65599eac27fd4f47c3f406e4197e4eff8f	9226	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/GIT_STATUS_SHORT.txt	﻿ M .env.example
+161921f918a07329ca0cbb6ac5b9574bdaa08a179e9663a7f16a3a31cf5366c0	1707	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/INTEGRITY_RECONCILIATION.md	Integrity Reconciliation — TASK 7.8.4-R2
+567840a00633588f73e994032bcc793ee8d0ba37e9e83923ae842b4a4c6a0c90	22	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/PYTHON311_PARSE.log
+04fcf88cc7655e20f8e7831e491fcf9cbd2bff3bf8dd729605a79a884e99a6a1	510	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/TARGETED_TESTS.log
+0120ec42dc76cc6b10d12cb5776759744d585ad5cd7b7503780f89557b558ba5	5314	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/TASK_7_8_4_CLOSURE_R2_REPORT.md	TASK 7.8.4-CLOSURE-R2 Report
+60e56620a895140489454e490914a14b9223b1bc885a6fa8779689a44f8d4919	5608	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_closure_r2/TASK_7_8_4_MANIFEST_FINALIZATION_REPORT.md	TASK 7.8.4 — Отчёт о финализации SHA-256 манифеста (R2)
+361efae7a699778403de7c7a725cd0ef5ae3f1bbd14e667f0c7a2a8ca6e5d70b	17567	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_final_acceptance/GIT_STATE_RECONCILIATION.md	TASK 7.8.4 Git State Reconciliation
+6620c966c558db05826830872d666d04b75a8be1ea6e615fe6d94140c2aa650a	13486	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_final_audit/TASK_7_8_4_ACCEPTANCE_GAP_ANALYSIS.md	TASK 7.8.4 Acceptance Gap Analysis - GAP-R1 Reconciliation (Read-Only)
+0c40419434c4845172dcb4e548bca0f66dffa27f202c5f4c9584a6b2ce90689e	6846	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_final_audit/TASK_7_8_4_FINAL_AUDIT_EVIDENCE_REPORT.md	TASK 7.8.4 Final Verification Evidence Report
+b742fd771f4a7f6d3255a51cde2410d518902e0e3124efa852b53c4a9ba225b4	368937	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_git_checkpoint/GIT_CHECKPOINT_COMPLETION_INVENTORY.txt	TASK 7.8.4 Git checkpoint completion inventory
+abb4f51e8310b056cba7976ce2086abac8a249687e7224e7fd17c80afb546502	7743	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_git_checkpoint/GIT_CHECKPOINT_COMPLETION_REPORT.md	TASK 7.8.4 Git Checkpoint Completion Report
+7b0c407f3d70d7a407479c56a11c92f9f3455d4721e0cfc76cf00835842adc3d	101	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_git_checkpoint/GIT_CHECKPOINT_COMPLETION_REPORT.sha256
+be8ba3d8602ee12a9dc7de3634dbfb068ceaad718248d604c930b5fe270d18d2	23067	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_git_checkpoint/GIT_CHECKPOINT_PREPARATION_REPORT.md	Git Checkpoint Preparation Report
+c3aaed22c489b8197f4b1bae252400d1f8234cea0cfdc8e86eef60d4f7989ba5	151817	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_git_checkpoint/GIT_CHECKPOINT_REPAIRED_SOURCE_CONTENTS.txt	TASK 7.8.4 FINAL - Complete contents of the ten files receiving authorized whitespace-only repairs
+07038aba44a70375796539925eae62f1acc1fe8383d8691db300c82ef3bbe6af	2790	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/SHA256_MANIFEST.txt	TASK 7.8.4-R1 SHA-256 MANIFEST
+5ab961e5b9a68143cc854c440b3c1461e77a3ff997125361bdf254575917c851	8685	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r1/TASK_7_8_4_R1_ARCHITECTURE.md	TASK 7.8.4-R1 — Verification Architecture (Remediated)
+322693a4e5c10b50049f3b9920b81a6d32bb457951eebb863d6a521380e192c2	171328	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r1/TASK_7_8_4_R1_AUDIT_SUPPLEMENT.md	TASK 7.8.4-R1 — Audit Supplement
+4218c9d7caaab5ca0fe70347bdb6c6aee5fcd07a4523ff3734278c6751037798	214438	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r1/TASK_7_8_4_R1_COMPLETE_AUDIT_BUNDLE.md	TASK 7.8.4-R1 — Complete Audit Bundle
+00e334d2c73ed9c7dd3ef2f1438dd03542fb2de3483b9795693a0506e1c80ffa	6501	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r1/TASK_7_8_4_R1_COMPLETION_REPORT.md	TASK 7.8.4-R1 — Completion Report
+b8406da1e2cd4efd7e2038d64174ae8a29b4917d0418e030ccc5e1f82bbd27d4	49879	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r1/TASK_7_8_4_R1_COMPONENT_REVIEW.md	TASK 7.8.4-R1 - Component Review (single file)
+1d39c18cde9e2cd7b352e3dfa338df2c98351ca7e9dc5fa884322dde86174ec3	9130	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B1_git_status_before.txt	﻿ M .env.example
+1d39c18cde9e2cd7b352e3dfa338df2c98351ca7e9dc5fa884322dde86174ec3	9130	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B2_git_status_after.txt	﻿ M .env.example
+1abbc408b84c00476f240e3244a80c001c21885c580dc8686dafd574bd86577a	2630	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B3_git_diffstat_after.txt	﻿ .env.example                                       |   74 +-
+d263ead9b4f8ebe87ef14e0b07fd6b23574dddf7616507b9d1d222872b9cf86e	1333	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B4_git_name_status_after.txt	﻿M .env.example
+54e878e20c4d06f407ef307e5b9c1f222db1413df95a6066011b59454f698e29	74010	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B5_untracked_after.txt	﻿.kilo/kilo.jsonc
+084072f18185c66a35692fa2f1d66cc79de52e9130039597d7faf284afb41b7d	185	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/C1_targeted_tests.txt	﻿........................................................................ [ 92%]
+2a76b3875214ef2d1b52eafd1e8ac6b6028601f5986ef298e2f542eccb72269d	1830	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/C2_git_diff_check.txt	﻿git : warning: in the working copy of '.env.example', LF will be replaced by CRLF the next time Git
+40c724437ad774d2caebca781a87feb06158defedfa4abbd0830ac6539b4e062	431	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/C3_ruff_attempt.txt	﻿python : C:\Users\home\AppData\Local\Programs\Python\Python314\python.exe: No module named ruff
+9f4ce94bd4c05301ae049d355e338b010f23208af763bd4c1ca3928068249ccc	803	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/C4_actual_evaluation.txt	﻿{
+2d481af400e20790a253c9d2cb9522867f97036ab96b2cf4ee9460da5f4c1420	2437	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S1_verification___init__.py
+2c3077ec734a7ff929613b1cee575090ebd03ff34241bbbfa6cf696ca1ff603b	2239	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S2_verification_status.py
+c3b3ca62ddc798054d9e9ce4eb3717b526cf768608322227332df37f663547e6	1831	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S3_verification_commands.py
+c4cfaf58bba0dd1674375adf08c9c91d70822c79c23edc0a40615386bbd137c4	15081	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S4_verification_catalog.py
+8bf2c738e220a2b74a1bb85c8375aeae9d5b58a466d9569faccdb6dc977f458c	7886	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S5_verification_capabilities.py
+8cb3631bcba4d43d2d2319d40b45258c680d0163c9a7e2f9e3203694eaeafb5a	7267	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S6_verification_result.py
+e6b6395c5012ef0c1da4095303bd0d481e1dbbb4b11fbc713cebcb1cf19e1b94	3458	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S7_verification_classifier.py
+23498703e9ced28981b3ce3c99a9bf31d1134b3b277334a63d9771a434e3b6dc	5545	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S8_verification_evaluator.py
+446078a135def0238af9200d65c9e297744d33b43642dc177323388d5a69d7e8	8845	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S9_verification_regression.py
+b14fbe60cb484f8997cfe680a392299cc257e04b078a9436837ff06296182fe4	3267	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/T1_test_catalog.py
+7b28a79ce8f31f362f3cda85ff3ccab7f595b662db1373128e85f8694d8c5c79	3789	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/T2_test_capabilities.py
+e2d4c44f6c72922d875c82c7a72d15e2a350aa0764f6b46c0cf8a89f0f89f1bd	4763	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/T3_test_result.py
+daefa700047fe9187dea0fbcc6f7a04efb46d71305734b42a1089a9b7d491248	3175	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/T4_test_classifier.py
+271dd7c88a12eadea9c96f7536f51c53dedab835d6164ee425dcecf00fe87809	4882	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/T5_test_evaluator.py
+ee606d675d1dc5d0959441abcb641bc74c701c5ee38494e17fb4fec5086c4d4f	9851	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r1/appendices/T6_test_regression.py
+c77b7b5762d438bcf9645ca40062bade57c14b6903414df23941e312ce4aadb3	768	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r2/SHA256_MANIFEST.txt	BF8F10F260257624A702335C3E0A313A406A475C5CD5A1B6000DB00CC78AC6D0  TASK_7_8_4_R2_COMPLETION_REPORT.md
+44bc1da4b0174b36b1b2e12c3fc3597035cac815c4f20bac57872d4d85594e3a	36659	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/SOURCE_APPENDIX_01.md	TASK 7.8.4-R2 - Source Appendix 01
+3002f57c2ebdc1b0ddba87b972f048c479e6ff13fe490fcb3104ee3479885324	42090	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/SOURCE_CODE_FOR_INDEPENDENT_AUDIT.md	Source Code for Independent Audit - TASK 7.8.4-R2
+26e974bed62dbe2592cff2a6d37a72392036a8616ea5fb8995a27748870c9efe	3232	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/SOURCE_COLLECTION_COMPLETION_REPORT.md	Source Collection Completion Report - TASK 7.8.4-R2
+d16c7a31ef245203e58a1faf45a94e402cdedb7b2595a606a25f3ac17809b830	2334	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TASK_7_8_4_R2_ARCHITECTURE_DELTA.md	TASK 7.8.4-R2 - Verification Architecture Delta
+ed87d0315c0cf0d55776ee1a86ac909c604a9e6e99cf20476a482ca6041dbc80	112347	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TASK_7_8_4_R2_COMPLETE_AUDIT_BUNDLE.md	TASK 7.8.4-R2 - Complete Audit Bundle
+bf8f10f260257624a702335c3e0a313a406a475c5cd5a1b6000db00cc78ac6d0	13134	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TASK_7_8_4_R2_COMPLETION_REPORT.md	TASK 7.8.4-R2 - Completion Report
+b2fd5b4c805aee7b0cb2f764c98128bc5a16f0e9119a2e418d44444a6929595f	3911	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TASK_7_8_4_R2_FINDINGS_REGISTER.md	TASK 7.8.4-R2 - Findings Register
+f49804df5a57181246fa11f74f7a0485fbc5ab7e7e4ae74af8a8c1c87239bb8d	2977	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TASK_7_8_4_R2_GIT_STATE.md	TASK 7.8.4-R2 - Git State
+6d7c440d02b9e359209947511e9e9ecc472401a7011c824195bdb11f158f5a0e	2156	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TASK_7_8_4_R2_SOURCE_INVENTORY.md	TASK 7.8.4-R2 - Source Inventory
+c213b850fc75fcf24a4aa409a44aa4abb17d431e67f3eb7646d5de54ddee6e31	6813	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TASK_7_8_4_R2_TEST_EVIDENCE.md	TASK 7.8.4-R2 - Test Evidence
+adbf208835b0510c4dd9588d4ded43f919171729c8bf2b2528b837865135b05e	42048	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r2/TEST_APPENDIX_01.md	TASK 7.8.4-R2 - Test Appendix 01
+f41ff3bd439edd433dd6d76c73a016f4d7e96a1aa6e7563bad6b765da563d64d	1170	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r3/SHA256_MANIFEST.txt	7D5B519DBC8C96B4152F26C507586A39E3974D9B67C1865DA32EEE5846AC9B8B  TASK_7_8_4_R3_COMPLETION_REPORT.md
+650665244c06a33917c05ed3530b0121f9ec26420792be91c2925791e35225a9	22363	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/SOURCE_APPENDIX_01.md	TASK 7.8.4-R3 - Source Appendix 01
+bd10fa8f542f3c8b8418d34eff56630eadf09710bff87229d6532a635f04878a	15338	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r3/T2_unit.log
+1a9246a5a246ab476f96cd473b82954e998ad324ec84f0bedf572eb6130d145f	14334	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r3/T3_integration.log
+ac2e3ef88cd09a8fa9be95623bcf4a056e6fec90f523201292522317987dd59c	54796	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r3/T4_full.log
+addbc1f9aaa57a9811546df7e2bc3fe070f16db7e5eccb59444ca039c034e9be	3638	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r3/T5_diffcheck.log
+9a6ed2af7b174b6b08ef099286cabb7dfed8ab7f3f01f5e736b8dee6457ff82d	874	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r3/T6_ruff.log
+490b43d2483139c03fc13301d484d13ea436365d622da60f5a7b1c00dd4c874d	1997	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TASK_7_8_4_R3_ARCHITECTURE_DELTA.md	TASK 7.8.4-R3 - Architecture Delta
+d720a93dcfee070da71213d67b38868a0c631b5b275d28be974c2ba1c0e463f0	117355	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TASK_7_8_4_R3_COMPLETE_AUDIT_BUNDLE.md	TASK 7.8.4-R3 - Complete Audit Bundle
+7d5b519dbc8c96b4152f26c507586a39e3974d9b67c1865da32eee5846ac9b8b	6471	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TASK_7_8_4_R3_COMPLETION_REPORT.md	TASK 7.8.4-R3 - Completion Report
+5e3f296f7bf6074dc1fc0c8414ebd66bc97e61c9e1b1cbbdf1418296101629e8	2789	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TASK_7_8_4_R3_FINDINGS_REGISTER.md	TASK 7.8.4-R3 - Findings Register
+492fe72f8803a8f2249235708a11fcc324c37a9d43ea73548b9fadc9a65ca911	2664	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TASK_7_8_4_R3_GIT_STATE.md	TASK 7.8.4-R3 - Git State
+5fac579a4ea7cf56b60a518ad80cc8ec02eda502cdbce037334895a28a785bda	2571	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TASK_7_8_4_R3_SOURCE_INVENTORY.md	TASK 7.8.4-R3 - Source Inventory
+b6c93d1efed5e9f68e7b23ac1d3328cc9750651736e915c7b576d716c7480711	3989	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TASK_7_8_4_R3_TEST_EVIDENCE.md	TASK 7.8.4-R3 - Test Evidence
+dd9e37342c9ee934662bb038ab1380fd97417c2f05b225203cf69bc38f9f1cdf	26794	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r3/TEST_APPENDIX_01.md	TASK 7.8.4-R3 - Test Appendix 01
+49bb43d8cb8c983490e8039ecaa6e28e65c517ed0bf4fc36e6b361d12f0312dd	9034	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4/E2_evaluator.json
+3483da73a4fb6f78e660e50af8a731456a3b8cf0fde257c9398270e5dc499b3c	552	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4/F1_targeted.log
+013f74b5a8cba09a0fe55d5be3a2c1806e5fd59449542a5d4d611709938c9fc9	54796	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4/F2_full.log
+7939676bf4a28416feaedf4a2f1614199d91ce115c29cc4cca2d6695bc2dec16	14334	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4/F2_integration.log
+3a76d1556bc702607f60336a45b4d99d024110b1a7e5d46401a4dadecbe9ca33	15338	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4/F2_unit.log
+addbc1f9aaa57a9811546df7e2bc3fe070f16db7e5eccb59444ca039c034e9be	3638	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r4/F3_diffcheck.log
+9a6ed2af7b174b6b08ef099286cabb7dfed8ab7f3f01f5e736b8dee6457ff82d	874	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r4/F3_ruff.log
+61b77ec9e51908fdfca92956dcdd11b29ace1a33e0b562084f8a518532843500	1474	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4/SHA256_MANIFEST.txt	48E5434C2A4E052A115FFC02C1000D1C96A80E3B444E2EB14852CA1F03A85F43  TASK_7_8_4_R4_COMPLETION_REPORT.md
+1efbc28c0af2407f1208e126be9b1254d9c28d174bcc5dd14e2b7fd989344e07	1503	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_COMMAND_LOG.md	TASK 7.8.4-R4 - Command Log
+063008160623f751fad212a7fdcd4912d8df1fba07f48b15e87d86a264861d14	129737	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_COMPLETE_AUDIT_BUNDLE.md	TASK 7.8.4-R4 - Complete Audit Bundle
+48e5434c2a4e052a115ffc02c1000d1c96a80e3b444e2eb14852ca1f03a85f43	6951	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_COMPLETION_REPORT.md	TASK 7.8.4-R4 - Completion Report
+a88c78ffe3d3ba736e7f0f8c0cc6e33ef05f2cba8a61eded8ba3aca00c4e3988	1256	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_ENVIRONMENT_LIMITATIONS.md	TASK 7.8.4-R4 - Environment Limitations
+044397d342e814cb256d5b070e61d3a57094e4ac85e23d04371def9486d082ef	12033	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_FINDINGS_REGISTER.md	TASK 7.8.4-R4 - Findings Register
+697ae5a60d4efacc14f61e75d22bc04c424979d0df6bf10ad586410ac5a27320	3785	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_GATE_ASSESSMENT.md	TASK 7.8.4-R4 - G1-G9 Gate Assessment
+88f3bf20277b137e65424fd860e2f53448c3dfcd9c5f8d0509e2adcd2d727d91	2393	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_GIT_STATE.md	TASK 7.8.4-R4 - Git State
+b90b1c9d67226f54a55f51ce265589e32f4c588dc4600ada0e7ab907d2ca506a	6517	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_REGRESSION_RECONCILIATION.md	TASK 7.8.4-R4 - Regression Evidence Reconciliation
+8ff081bf2dbbf12fcc1a430514f87662d6dbe5ea44e406773479254ed1622522	37092	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_SOURCE_CODE_APPENDIX.md	TASK 7.8.4-R4 - Source Code Appendix
+5e16944fa2d17373627b0dfa78f2cfbdb4999f3a4ed24a0bbc7b8bdef19a8ebc	4505	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_SOURCE_MANIFEST.md	TASK 7.8.4-R4 - Source Manifest
+653c1cd908b1f7917bdcd09ad42f2a18cd10cb911db23de7e69eda436d17d76c	1781	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4/TASK_7_8_4_R4_TEST_EVIDENCE.md	TASK 7.8.4-R4 - Test Evidence
+30ce8e44de919a40c89345a5edb091f0cff601dc28f54b0ee29816123beecc53	552	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T1_targeted.log
+af74d8639f6fd166f497efb8fbca06fa649dc28e0f88ff015a0c81c65925b8c1	54796	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T2_full.log
+ecf9185dd3ec7483e4ce7a8ff713259ecf800c0a765d9242b23822eb9a642836	14334	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T2_integration.log
+ed816f3715d8c3c7de9695ba7898184c73fde64c2d5be0f42ba1a65785e23f84	15338	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T2_unit.log
+addbc1f9aaa57a9811546df7e2bc3fe070f16db7e5eccb59444ca039c034e9be	3638	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T3_diffcheck.log
+db29778875213eee2c078acccf8ded389469540c1985d4bbeb75e843d15dac0a	874	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T3_ruff.log
+957a420c31c64225ea6f46f07e46278d0c0ac9061e8b5c61ad8e1442c87cb987	83885	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/TASK_7_8_4_R4_REMEDIATION_COMPLETE_BUNDLE.md	TASK 7.8.4-R4 Remediation Complete Bundle
+16b6c1ca0028ed6ee1d84fce65be8c710b4dca42b74ef714af1b707a26fda0e4	6850	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/TASK_7_8_4_R4_REMEDIATION_DIFFS.md	TASK 7.8.4-R4 Remediation Diffs
+afe375fb5f356a89f89f45a499d6d429c439ba268552a0054b84377020d6dea5	2345	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/TASK_7_8_4_R4_REMEDIATION_GIT_STATE.md	TASK 7.8.4-R4 Remediation Git State
+bf5a9ba5256d2afa879905de782b62ebb7ba95958cccc3f25b716f62a22fd8f6	1845	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/TASK_7_8_4_R4_REMEDIATION_MANIFEST.txt	75995AD18DDA89C8F73224432DCF9500BED2621D47D2C0DF2CF6E31305B3CC69  docs/reports/milestone_7_8/task_7_
+75995ad18dda89c8f73224432dcf9500bed2621d47d2c0df2cf6e31305b3cc69	2590	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/TASK_7_8_4_R4_REMEDIATION_REPORT.md	TASK 7.8.4-R4 Remediation Report
+86a287ab86f86a9a79f1ecea1b8c963af1679eed85e1b8f4c8ef3fbd52076270	1790	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r4_remediation/TASK_7_8_4_R4_REMEDIATION_TESTS.md	TASK 7.8.4-R4 Remediation Tests
+4e55edf3050716a20947d39f85eb7ce432127d4171b21598ab5c1ef4dd406e77	136	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r5/BUNDLE_SHA256.txt	bundle=TASK_7_8_4_R5_REMEDIATION_COMPLETE_BUNDLE.md
+0239a8d4dd267d1a3a0e42254406983e0a5858ec0c06ae40e664ec8da2698f93	552	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T1_targeted.log
+ffcd5f768fa53ae3d5c1f0d8c1ff4ecea775bed7a3fc8996b675fba614cd8568	15338	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T2_unit.log
+5e1d967a0607d83404fdd12b510df2e3cd95c85c5dcf27dba39bbe25a4959fd5	14334	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T3_integration.log
+aa3a46e594bff1eb7e733f87480bdc970231c4659a1e1984d27afa3f4e064c08	54796	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T4_full.log
+09661868309302a3092276ddd7c84d37074ca6b8e354001d9728ad7b8561b34f	3656	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T5_diffcheck.log
+e78d7d99e03806eff28898a081251969d0b5866b79dfda29da9246626cbf8fe1	874	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T6_ruff.log
+590e6f61cf43f0c5394c7d131f135152eef78ea1cf8f3ec5f87328fd77dd4ee7	424	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T7_manifest_check.txt	{
+7b718cf34a5b7b06d6841b14a845a11b23f41cd03f24f7e4535277e0a9407ea7	72	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r5/T7_result.txt	��e m b e d d e d = 1 1   e x t e r n a l = 2   p r o b l e m s = 0 
+9611b368f345f0c8a2252d0d6fd15875594673872a9db6b7967e78054b47d8bf	3334	EVIDENCE	-	docs/reports/milestone_7_8/task_7_8_4_r5/T7_verify_package.py
+e9bed4f5a5ca97de18b338d4f70b49a459746e666ab9fff27bcf3fb052f7346c	74684	REPORT	Y	docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_COMPLETE_BUNDLE.md	TASK 7.8.4-R5 Remediation Complete Bundle
+6de3a9bfd6212fd57cae518d52f808d012dab716cc9dde4ade2f876f65f79653	13899	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_DIFFS.md	TASK 7.8.4-R5 Remediation Diffs
+57f06c179888611a853b621c9bd456d0ba1afe75d780bb8fb03e3802f3e694df	2851	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_GIT_STATE.md	TASK 7.8.4-R5 Remediation Git State
+9d779b067cd9f9ad239eb41e40b37342133815686c5f9f56f45e9162a821e094	1244	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_MANIFEST.txt	B80C4323E4E41DF3056821B66431821352B3ED6CA9957A7D74A667BF2FCFAD7B  2537  EMBEDDED  TASK_7_8_4_R5_REME
+b80c4323e4e41df3056821b66431821352b3ed6ca9957a7d74a667bf2fcfad7b	2537	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_REPORT.md	TASK 7.8.4-R5 Remediation Report
+dc9c1b717eacadd3e351c050620761d9db644d8c4f88d86f5918a5852a152cc3	3609	REPORT	-	docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_TESTS.md	TASK 7.8.4-R5 Remediation Tests
+8f4ff754617552f34ed54d95ae716fc7290085cdf1b4afcdecf56e4a17409a8a	124	EVIDENCE	Y	docs/reports/milestone_7_8/task_7_8_4_r6/BUNDLE_SHA256.txt	bundle=TASK_7_8_4_R6_COMPLETE_BUNDLE.md

@@ -1,0 +1,152 @@
+# DOC-03 inventory part 6 of 16 (rows 751..900 of 2266)
+# format: SHA256<TAB>SIZE<TAB>CATEGORY<TAB>DUP_GROUP_MEMBER<TAB>PATH<TAB>TITLE
+6689b8d1ad854d8f8587b8d820a9a28ba86529f10f0e7031787f71f999af1e4e	7203	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_goto_waited_Gap_Analysis.png
+a6eabc909bf9ae8a314ae8b61ab0c9441d0c174398fe43517de6c2c9e56aeb6d	7355	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_goto_waited_Settings.png
+32549af8bfee61ddb1477847ab8b920e6c120daa15a4cb7e6e17093217eea5e1	45148	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c3_goto_waited_Statement_of_Applicability.png
+d793552d4b44358600c18f9e1f2b005b4122077de271225483107574c32c30d9	7174	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Document_Upload.png
+6454ddc38fea324e833929cfbb199ff7610ad629651a99199611d762a4008c87	44877	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Gap_Analysis.png
+4226f7809a6f6e9fac5af1e2d7c71bb872916a1e7b210bef51b91fdbe96f19c5	7334	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Reports_Export.png
+4226f7809a6f6e9fac5af1e2d7c71bb872916a1e7b210bef51b91fdbe96f19c5	7334	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Risk_Register.png
+6c8cc903ea541e438203f3c093acfb94d9778084d774c2728fe96502cb9fca16	44846	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Settings.png
+32549af8bfee61ddb1477847ab8b920e6c120daa15a4cb7e6e17093217eea5e1	45148	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Statement_of_Applicability.png
+de3a42a1f8e5e4c556f055aea42427336da5f1775fd0e5741ad52a88cf423bf8	105955	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_settings_standard.png
+ab68cc91ae0712cc6a0f2d25eb867257c2ee14e230180ba8afdbbba1552d0848	22529	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c5_click_Document_Upload.png
+3eb86e87365540b78483fff3ba8ce0f780f48fb357d7972bd9e963eb54ef6493	67231	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c5_click_Reports_Export.png
+f80b1423902b0298424221b4e97d5c59d8cd62dddab409f04da35a8c3ba0c472	69798	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c5_click_Risk_Register.png
+49105709ae20516df27a0604ea469ca2f82af5bd4a79da5cb1946eda95b2e63e	30623	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c5_click_SoA.png
+756bfd6057da4763e57ea7b958d4cf3a6adbd7fa2c93e09fa57cbc0b14970775	122920	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c5_double_nav_sidebar.png
+d793552d4b44358600c18f9e1f2b005b4122077de271225483107574c32c30d9	7174	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c5_soa_authenticated.png
+ac843cdac0e1270c10cc92df24e9a47bf442986b87a6fc4b753063a52acb70cc	988	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/c1_project_state_audit.json
+8ec3a982781c0357384b36f362c7d51ed5415009a46fa23a69264fae2b1da886	3917	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/c3_c5_followup.json
+21b9826116040842fa24694319c9a0b76032e5d0e859a6cdfc8cc0c6382ab72f	341	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/c3_c5_followup_server.log
+c5e772de4fb384103ffd5798347ec33d93f5a1814fbeca985ef94514b97f54d1	16693	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/c_browser_diagnostics.json
+c8db3e343a85259126b7b7437bae9c08a5ad71c1d6b5aeacb95b8d6825e6ab98	3377	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/c_streamlit_server.log
+b194ad9e1ef047b7dd9f872fe9864c0cf91a50726be71226d78c36340fcd2cba	7216	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_01_workflow_contracts.log
+8b6d39a509d76d1917a408f11ac6f1356d4b08fc3a6b78b17a3240a5b9cf6abe	1872	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_02_navigation_targets.log
+c2bfe439e198d8c5d921535f4547583603ea8d230b33019336bfa41b25c79b20	671	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_03_ui_compliance_workspace.log
+8e66124417540377f35e7978a5679cfbf10d307fe92c4d5ad540757ce2d5d6e2	552	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_04_ui_create_project.log
+7b882285833a07c867e85187a3258a61f5506d26a35886f9655fc8b5c104eee0	561	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_05_ui_navigation_ui.log
+e9bada9dbd72862a3f65d7887c19a122f209cdfc2835c03c9937449bd0717a15	606	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_06_ui_project_switch_isolation.log
+6dd6bb5f8d21119480cb344fb8bd5fda9216fdc7370319122f4e5c8c1f59c197	1060	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_07_streamlit_shell_05_6a.log
+e6e1c76993d243138bf4a5fd48ceb7dcab621dc32972770c73256fe96bde2182	566	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_08_browser_smoke.log
+c550b5be679559a03839569b1ab93beae4b9f3a7d9e81da99636d488ff3a4140	1947	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/logs/pytest_summary.txt	﻿01_workflow_contracts | rc=0 | sec=4.03 | tests/integration/workflow_contracts/test_workflow_contra
+cfc671b9de4994e00d1d8882b8f0a683df343357117ed77865ff91164907f73c	8145	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/ACCEPTANCE_MATRIX.md	TASK 7.10.UI-01.C-R — Acceptance Matrix
+60908744b3aad8f0e6c2d3978c629852cc86641c1f89bcd10dd786d510cb8512	10884	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/ARTIFACT_INDEX.md	TASK 7.10.UI-01.C-R — Artifact Index
+c8d5b0d6ca60259a126701e69da173a86e3709f18aca5bcd51bf8369a55cfdbc	8169	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/BROWSER_DIAGNOSTICS_ANALYSIS.md	TASK 7.10.UI-01.C-R — Stage C2–C5 Browser Diagnostics & HTTP 404 Analysis
+c5a4016d2fce218ff9b88c7be9eb9d17c8834155f23ee349f6710f8ff8b0489b	4898	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/C1_STATE_CLEANUP_ANALYSIS.md	TASK 7.10.UI-01.C-R — Stage C1 Project-Switch State Cleanup Analysis
+195fd8db184d183f8eb7a861c800fab1892008649e5a7cb09bda48498c5b3018	9563	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/COMPLETION_REPORT.md	TASK 7.10.UI-01.C-R — Evidence Recovery & Report Finalization Completion Report
+50c486b51c79d8ca095396e148f4332b90de64073c116219dbefbca80a0cf34a	4130	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/EVIDENCE_AND_LIMITATIONS.md	TASK 7.10.UI-01.C-R — Evidence Boundaries & Limitations
+4d774bf8882ca01eff06ee605b705c2c5b60fb9b29013e8c99756dfc056a803e	5773	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C_R/SHA256SUMS.txt	3f5649c2c96fbabe5b4de7465d44c46e2e0f06daf751f16113855c293687eb93  docs/reports/TASK_7_10_UI_01_C/evi
+cd7a3331796c985b0117c9e364a9eb005b9711ad29ca7c6e8694e9815304965f	4672	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/TEST_RESULTS.md	TASK 7.10.UI-01.C-R — Stage C6 Safe Test Suite Results
+8c04c7c6eef41c08a966cffd7d80748533bbd234f6b018406c9e13d3ad8bb9c6	6117	REPORT	-	docs/reports/TASK_7_10_UI_01_C_R/UNRESOLVED_ITEMS.md	TASK 7.10.UI-01.C-R — Unresolved Items & Confirmed UI Defects Backlog (`UI-03` Input)
+931268dab3e4259015e5c7a7de5c5a770b7ce642a0bb621dc22c74bdd2da33bc	4160	REPORT	-	docs/reports/TASK_7_10_UI_01_R/TASK_7_10_UI_01_R_ARTIFACT_INDEX.md	TASK 7.10.UI-01.R — Artifact Index
+5f84eb1f92627085c7810598c7452943f0658f1a6dfdb9484224606d661d3ea3	8897	REPORT	-	docs/reports/TASK_7_10_UI_01_R/TASK_7_10_UI_01_R_COMPLETION_REPORT.md	TASK 7.10.UI-01.R — Completion Report (Recovery & Evidence Collection)
+787abd687473796df0c924674e3b0e06966f91c713756439c6568608872fb501	5501	REPORT	-	docs/reports/TASK_7_10_UI_01_R/TASK_7_10_UI_01_R_DATA_SAFETY.md	TASK 7.10.UI-01.R — Data Safety, Git State & Process Verification
+261bd54c207036a42e5a2c7178e0e32d52622ee0369fbe2d71ad2f8877905df5	14901	REPORT	-	docs/reports/TASK_7_10_UI_01_R/TASK_7_10_UI_01_R_FAILURE_ANALYSIS.md	TASK 7.10.UI-01.R — Failure Analysis (Migrations, Streamlit & Playwright)
+c623bdd766883b167ff61164d374766e9d025ef171e64b4a401d7e4afac3f79c	6753	REPORT	-	docs/reports/TASK_7_10_UI_01_R/TASK_7_10_UI_01_R_NEXT_STEPS.md	TASK 7.10.UI-01.R — Next Steps & Continuation Plan
+546edd8159cdd50c64511d698d6db8034a1fa6d10273574d5e608e4188331ea6	1013	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_R/TASK_7_10_UI_01_R_SHA256SUMS.txt	5f84eb1f92627085c7810598c7452943f0658f1a6dfdb9484224606d661d3ea3  docs/reports/TASK_7_10_UI_01_R/TAS
+d5474efc9f89ed3225a7cf7026423964bbb0a8d23d92ba9f1cf86ef32ab982f6	14565	REPORT	-	docs/reports/TASK_7_10_UI_03/ARCHITECTURE_DECISION_RECORD.md	Architecture Decision Record (ADR-UI-03): Unified Single-Entrypoint Navigation & Registry Architectu
+666fcc140454ce34715971ac4be7b23485e39553ee95f810d561d2fc1c71671e	17938	REPORT	-	docs/reports/TASK_7_10_UI_03/ARTIFACT_INDEX.md	TASK 7.10.UI-03 — Artifact Index
+a8d6a8097081c8c818cfe64980439525b2c7a52e96328647e68c00d287a2cafd	11958	REPORT	-	docs/reports/TASK_7_10_UI_03/AUTH_RBAC_PROJECT_CONTEXT.md	TASK 7.10.UI-03 — Authentication, RBAC & Project Context Architecture (Workstream F)
+74a72150df91212f5ea1db78f82d588f960ab63ce3639d3c40dbacddc4a15049	16341	REPORT	-	docs/reports/TASK_7_10_UI_03/COMPLETE_PAGE_INVENTORY.md	TASK 7.10.UI-03 — Complete Page Inventory (Workstream B)
+ab489bee542f8fcbd75f94c69df04492265e07c56ed2bd12dd502903271f60d8	17501	REPORT	-	docs/reports/TASK_7_10_UI_03/COMPLETION_REPORT.md	TASK 7.10.UI-03 — Completion Report
+35d9bbbab3e8aa517545f9a3a645923c5056dcac7e28985b5ddc52a7cb6463d6	15453	REPORT	-	docs/reports/TASK_7_10_UI_03/CURRENT_NAVIGATION_ARCHITECTURE.md	TASK 7.10.UI-03 — Current Navigation Architecture (Workstream A)
+7c34dec94d60d9700440cc083241c896d169eca23a5f7589d6d12cea1eb2f9bb	17994	REPORT	-	docs/reports/TASK_7_10_UI_03/IMPLEMENTATION_ROADMAP.md	TASK 7.10.UI-03 — Implementation Roadmap (Workstream J)
+4171d8378ff1d5ed84eee4edd941e327389a614946331f541df91a6233365688	11459	REPORT	-	docs/reports/TASK_7_10_UI_03/LEGACY_PAGE_REMEDIATION.md	TASK 7.10.UI-03 — Legacy Page Remediation Plan (Workstream D)
+fad1b2c814039e16c9759a12ac633d089f305af920acf5343c4087a4b9355018	11725	REPORT	-	docs/reports/TASK_7_10_UI_03/MPA_RUNTIME_RELIABILITY.md	TASK 7.10.UI-03 — MPA Hydration & Runtime Reliability Analysis (Workstream H)
+20a763f61d83b860b3481a236c5496860a88e34eaec37b456b335d876355796d	9881	REPORT	-	docs/reports/TASK_7_10_UI_03/RISKS_AND_OPEN_QUESTIONS.md	TASK 7.10.UI-03 — Risks & Open Questions
+064ca426fdf00c829ec39b44f1da6defa3a604ddc9a6c06591f65133f504b0b9	11820	REPORT	-	docs/reports/TASK_7_10_UI_03/ROUTE_AND_PAGE_MAPPING.md	TASK 7.10.UI-03 — Route and Page Mapping (Workstreams A & B)
+c9692e6bc959333662458e0b6cfbf8dddf87ce7c550cd86354120f4c4d79ba4f	21506	REPORT	-	docs/reports/TASK_7_10_UI_03/SESSION_STATE_CLASSIFICATION.md	TASK 7.10.UI-03 — Session & Widget State Classification Architecture
+c87eb10d04f12ab4be4aeb8649e1fa82e6c3365af668d5f69e30af89d6975399	1848	EVIDENCE	-	docs/reports/TASK_7_10_UI_03/SHA256SUMS.txt	ac2465df2b1c44162a219466b14ee80174d4ad4e7f2b8c4ab2d45bf14c6bf3c2  docs/reports/TASK_7_10_UI_03/ARCHI
+cda8970649a0d27e0e7c5cb93740b1a6e11ecb96de871091a854a0f6877d4407	11421	REPORT	-	docs/reports/TASK_7_10_UI_03/SOA_CANONICAL_ENTRY_POINT.md	TASK 7.10.UI-03 — SoA Canonical Entry Point Architecture (Workstream E)
+ec880f3f311bd4ee6ddb4cff78c9d71cc3bc6d107e05bbbe353680c6bffd630e	14751	REPORT	-	docs/reports/TASK_7_10_UI_03/TARGET_NAVIGATION_ARCHITECTURE.md	TASK 7.10.UI-03 — Target Navigation Architecture & Registry Design (Workstream C)
+bd64c97a1bb8a109d56e2ffe799d8c5fc19e63f07dc15e25e58b14e88d906f21	11673	REPORT	-	docs/reports/TASK_7_10_UI_03/TEST_COVERAGE_AND_ACCEPTANCE.md	TASK 7.10.UI-03 — Testing & Acceptance Architecture (Workstream I)
+16ef5f617a0d802799c6f6d0822a173c61f53b0fd376aae7d4b92004ecc9375b	1235	REPORT	-	docs/reports/TASK_7_10_UI_03_A/ARTIFACT_INDEX.md	Artifact Index — TASK 7.10.UI-03.A
+e81c63969e3ced2d6b14a78402c364fcff45d73b92ce894f6e3250c74231cc4e	2204	REPORT	-	docs/reports/TASK_7_10_UI_03_A/COMPLETION_REPORT.md	TASK 7.10.UI-03.A — Completion Report
+f320e8701133aa932aa11d8b1730c9515b28a5fabccb8e671dffdac91955dd78	1457	REPORT	-	docs/reports/TASK_7_10_UI_03_A/DEFECTS_AND_DECISIONS.md	Defects and Decisions
+11e070a0a057d4a5228cc0866799d7efd5e0d5b94e765222e4d308aaf3cd5218	2692	REPORT	-	docs/reports/TASK_7_10_UI_03_A/FAILURE_1_SOA_NO_PROJECT_INVESTIGATION.md	Failure 1 — SoA without Accessible Projects
+4755f5d2156907cf6f6465916c03a185dd1d4ed328428aa6d0be9716248ecbcc	2246	REPORT	-	docs/reports/TASK_7_10_UI_03_A/FAILURE_2_DOCUMENT_ISOLATION_INVESTIGATION.md	Failure 2 — Document A → B → A Isolation
+6b78945257b398d0f0a4b63aba7e98c6127d7695d4b2f8a21e460eb4a421fc9a	1017	REPORT	-	docs/reports/TASK_7_10_UI_03_A/REGRESSION_RESULTS.md	Regression Results
+6242aadd30c2b2d5444aca04323c9d8699edadb96d7e893910a11f0deb1d040e	1905	REPORT	-	docs/reports/TASK_7_10_UI_03_A/RUNTIME_BROWSER_ACCEPTANCE.md	Runtime & Browser Acceptance
+f686307e809b5a1f4f7901e06e93f9e7e61c760f4198bc857cafc17072fc23aa	1385	EVIDENCE	-	docs/reports/TASK_7_10_UI_03_A/SHA256SUMS.txt	TASK 7.10.UI-03.A — SHA-256 Sums
+34e4260a24600312261c63d7a46583448cd4c0d169a258e21eb66da246ed436d	1264	REPORT	-	docs/reports/TASK_7_10_UI_03_A/UI_ARCHITECTURE_ACCEPTANCE.md	UI Architecture Acceptance
+3d0ef0f20d19490efa489bc1bd58c088bcb7353f30bce56776a6a95b67e72eae	739	REPORT	-	docs/reports/TASK_7_10_UI_03_IMPLEMENTATION/ARTIFACT_INDEX.md	Artifact index
+ce9e77c5607c2afe99ca0afc39f11439ddd11d2c0d94a2e1df03bdcaad74f5ba	9710	REPORT	-	docs/reports/TASK_7_10_UI_03_IMPLEMENTATION/IMPLEMENTATION_REPORT.md	TASK 7.10.UI-03 — Navigation Unification & Legacy Page Remediation
+7dea711821c301527dffea0b0c1b6178d60ecebe0f47f69b0740ffa77b0f50fb	1649	REPORT	-	docs/reports/TASK_7_10_UI_03_IMPLEMENTATION/PATCH_CONTENTS.md	Patch contents and application notes
+690df47b05f34bc58cfbdcad5838f6f06fe3454d6f86497f6146249878d1abe3	3710	REPORT	-	docs/reports/TASK_7_10_UI_03_V_KILO_RECOVERY_COMPLETION_REPORT.md	TASK 7.10.UI-03.V-KILO — Recovery, Verification & Completion Report
+f8996425e3d318dda2c3257467d948b4a5c4faa1eb5b8525e09fd45ce80041ea	217	EVIDENCE	-	docs/reports/TASK_7_10_UI_03_V_KILO_SHA256_MANIFEST.txt	TASK 7.10.UI-03.V-KILO — SHA-256 Manifest
+bad2de8c998326272dac9464e1e59fa29561e7605f3110b7b49a552a6c6b8ee3	17937	REPORT	-	docs/reports/TASK_7_10_V_APPENDIX_A_test_isms_governance_service.md	TASK 7.10.V — Appendix A
+915563e3a132eac7e42973c85e7482ce2b275ce3048d5c832837a498fcba5fd8	9488	REPORT	-	docs/reports/TASK_7_10_V_DEPENDENCY_INTEGRITY_REPORT.md	TASK 7.10.V — Dependency Integrity & Full Unit Test Validation
+88ae422e5a61f9fe6ea4ef5ddedbb9f41e02b4da57b243c83a723d895fee1eed	588	EVIDENCE	-	docs/reports/TASK_7_10_V_SHA256_MANIFEST.txt	TASK 7.10.V / 7.10.V-F — SHA-256 Manifest
+432f04e96ee4075caaa1673dd9c082590ebeade772473de59fbef2f719e0116e	4757	REPORT	-	docs/reports/TASK_7_1_2_DOCUMENT_CLASSIFICATION_RETRIEVAL.md	Task 7.1.2 — Document Classification and Passage Retrieval
+cfbaebfc3a0353160402362870bbdae214f47b50c74e6b24b9441e43de40895a	11130	REPORT	-	docs/reports/TASK_7_2_1_7_2_2_PASSAGE_EVIDENCE_SNAPSHOT_PROVENANCE.md	Task 7.2.1 + 7.2.2 — Passage Evidence and Immutable Snapshot Provenance
+be9121f35bca2aa8b58157bd29c705d01b27da8337826a7d7ec7e6655ed5e0f9	10513	REPORT	-	docs/reports/TASK_7_2_1_EVIDENCE_TO_CONTROL_TRACEABILITY.md	Task 7.2.1 — Evidence-to-Control Traceability
+d95d03861758766dd099217690bfac85b829701451fd164f92106ba6625b3974	10408	REPORT	-	docs/reports/TASK_7_2_2_D_DISCOVERY_REPORT.md	Task 7.2.2-D Discovery Report
+b45918c326d5119382283446e7737107be04d2eea4c5171437f9e68f1f5594f1	11756	REPORT	-	docs/reports/TASK_7_3_1_COMPLIANCE_ASSESSMENT_ENGINE.md	TASK 7.3.1 — Evidence-Based ISO 27001 Compliance Assessment Engine
+fb05aef66c1065a92756f0af98dc41939bbce0a90afc90043a811475e901a977	8146	REPORT	-	docs/reports/TASK_7_3_2_ASSESSMENT_DECISION_LOGIC.md	TASK 7.3.2 — Assessment Decision Logic and Criterion-Level Review
+f8339698a68e7c7f5a321e20d58ba34ec0446f8bc5d6021bcb3f1308b1c2176b	8587	REPORT	-	docs/reports/TASK_7_3_3_CRITERION_PROVENANCE_AND_COVERAGE.md	TASK 7.3.3 — Criterion Provenance, Coverage Completeness and Conflict Resolution
+3acc0738a32972ed5a5950fe66c8e75ba627f2509d6d796fee8e91defc89e552	6753	REPORT	-	docs/reports/TASK_7_4_1_SOA_LIFECYCLE.md	TASK 7.4.1 — Statement of Applicability Lifecycle and Control Applicability Management
+13f6ee80f60e4f33fb9e1d1372e8b40261cc0fae5c5242ebc2cd403dadade9b6	4701	REPORT	-	docs/reports/TASK_7_6_1_1_PRE_IMPLEMENTATION_ANALYSIS.md	TASK 7.6.1.1 — Pre-Implementation Analysis
+b12bab589b467c3fffd2e317201bcb1868173511d6d75a871a2d8185699112c8	50303	EVIDENCE	Y	docs/reports/TASK_7_6_1_2_APPENDICES/A1_src_iso_assistant_services_asset_inventory_service.py
+9938575bad8e85758dee76b622117df75b1f780017e8772e4db472a96a275331	105018	EVIDENCE	Y	docs/reports/TASK_7_6_1_2_APPENDICES/A2_src_iso_assistant_db_models.py
+26e973c26cbd9559d9d008a6a4a9aeb3b2299097fa8bafd9201f1b2f37fa6b76	16450	EVIDENCE	Y	docs/reports/TASK_7_6_1_2_APPENDICES/A3_ui_asset_inventory.py
+fed2aa9bcfaec304713d59350dce85f6f3a37f99b04de94bdb21bf3a4ba712a4	8468	EVIDENCE	-	docs/reports/TASK_7_6_1_2_APPENDICES/T1_tests_integration_services_test_asset_transaction_integrity.py
+910df2e21ad0dacce3e33173ceb40c267ef46e981e322a07e44fa0711d145c9f	5464	EVIDENCE	Y	docs/reports/TASK_7_6_1_2_APPENDICES/T2_tests_unit_reports_test_report_snapshot_7_6_1.py
+50eff7b9fad36ef8da743242efeba6bbee386ef50d7176ec7ca95e61f861e3f9	6758	REPORT	-	docs/reports/TASK_7_6_1_2_COMPLETION_REPORT.md	TASK 7.6.1.2 — Asset Inventory Final Integrity & Export Verification — Completion Report
+6a3445413723ef91642594e5dcb3fbc2d31f025c7a8c12bd8d7ebe6bd57b6c95	3674	REPORT	-	docs/reports/TASK_7_6_1_2_PRE_IMPLEMENTATION_ANALYSIS.md	TASK 7.6.1.2 — Pre-Implementation Analysis
+f4b70810ce94a135f9293bf2abb9379676aaf992ecf0d12db2272add77ad6736	1927	REPORT	-	docs/reports/TASK_7_6_2_1_COMPLETION_REPORT.md	TASK 7.6.2.1 — Completion Report
+2d50a8d5a6adbaabf589b77186aee01f5aafa73a3ec356a7dbf292a2fb28b1de	4129	REPORT	-	docs/reports/TASK_7_6_2_1_IMPLEMENTATION_PLAN.md	D4. Implementation Plan — End-to-End Compliance Workspace
+c00622381294bc60a446f2b6870b1783f87df7e7098c69aa553b5d25140d0689	10550	REPORT	-	docs/reports/TASK_7_6_2_1_WORKSPACE_DISCOVERY_REPORT.md	TASK 7.6.2.1 — D1. Workspace Discovery Report
+a876055b8a9049156b08c6b2e86574b868901343bfbed667cbf311b7d1e91879	8523	REPORT	-	docs/reports/TASK_7_6_2_2_A_COMPLETION_REPORT.md	TASK 7.6.2.2-A — Completion Report
+5ec5ec61196300775466a20c80925d6d329009f3e930854668e2e55e64c899da	5581	REPORT	-	docs/reports/TASK_7_6_2_2_A_PRE_IMPLEMENTATION_AUDIT.md	TASK 7.6.2.2-A — Pre-Implementation Audit
+5687f0ea34bb25b842c200341504b6553f2ee3d6ce6cca4f9f34ab99fbe65e2f	3851	REPORT	-	docs/reports/TASK_7_6_2_2_B_COMPLETION_REPORT.md	TASK 7.6.2.2-B — Completion Report
+f45c3664188a30ddee68dc7d93d3762525ba5d242de500e5b3c1d0f99d6df0c8	2661	REPORT	-	docs/reports/TASK_7_6_2_2_B_PRE_IMPLEMENTATION_AUDIT.md	TASK 7.6.2.2-B — Pre-Implementation Audit
+caf30b59a07c4de838088657751131c3be792cfdebc259856059f51e6272935c	9139	REPORT	-	docs/reports/TASK_7_6_2_2_COMPLETION_REPORT.md	TASK 7.6.2.2 — Completion Report
+ae2398d359b2d6f1e9c56a272a224c1cee6608d8728b57c1325ce783b054a0bf	5826	REPORT	-	docs/reports/TASK_7_6_2_2_PRE_IMPLEMENTATION_AUDIT.md	TASK 7.6.2.2 — Pre-Implementation Audit
+be6d6eb7ed844266191f5ab771bc04671d1df3293e42b7b6efd25fcb0315d7d7	4503	REPORT	-	docs/reports/TASK_7_6_2_3_COMPLETION_REPORT.md	TASK 7.6.2.3 — Completion Report
+d6d568e0df02d37c15c0bb7a2fd53377b0e77da508340022bbf68f511f16857d	3218	REPORT	-	docs/reports/TASK_7_6_2_3_PRE_IMPLEMENTATION_AUDIT.md	TASK 7.6.2.3 — Pre-Implementation Audit
+4c9bcceab54ac12f44e0222b87b63d8f85f8c1a4bf86bca434dc50d72fe5a374	3955	REPORT	-	docs/reports/TASK_7_6_2_4_COMPLETION_REPORT.md	TASK 7.6.2.4 — Completion Report
+53adbd3bc59551e8020e1969e5e6910a8628b2c783641ded342bf5646ef8d39b	2576	REPORT	-	docs/reports/TASK_7_6_2_4_PRE_IMPLEMENTATION_AUDIT.md	TASK 7.6.2.4 — Pre-Implementation Audit
+7738afec25f48e34b61455a15c0c1dd077c8b796b944e5eea9e25771b6d385e7	3454	REPORT	-	docs/reports/TASK_7_6_2_5_COMPLETION_REPORT.md	TASK 7.6.2.5 — Completion Report
+31fa651bb414c52cbfd18d6eeb060782df6f988b3663a9194f1b21c3c47329b2	4222	REPORT	-	docs/reports/TASK_7_6_2_5_PRE_IMPLEMENTATION_AUDIT.md	TASK 7.6.2.5 — Pre-Implementation Audit
+3a4f4a6aeac8caffcbc9d773f6b1b6c6bd91ab292175165d4908fe7d930bee84	91042	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES.zip
+f074939eef46165e971a09fe4be195e04bc478e0da4c62f33bd32839e567aeca	30478	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A10_ui_auth.py
+594a84701f83808646c89b06808319b2a532345732b5659c0b736894f7c88fe7	756	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A1_src_iso_assistant_asset___init__.py
+39087748dc1353104af5b15261c06d4d7ecaddbe256e6d77a8f9916e14068e9a	5302	EVIDENCE	Y	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A2_src_iso_assistant_asset_contracts.py
+b12bab589b467c3fffd2e317201bcb1868173511d6d75a871a2d8185699112c8	50303	EVIDENCE	Y	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A3_src_iso_assistant_services_asset_inventory_service.py
+26e973c26cbd9559d9d008a6a4a9aeb3b2299097fa8bafd9201f1b2f37fa6b76	16450	EVIDENCE	Y	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A4_ui_asset_inventory.py
+8d7644d74da9bfe035bcfeb6c58f6fc5979cc28888bf9bac31d2e5b744e26125	14610	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A5_src_iso_assistant_constants.py
+9938575bad8e85758dee76b622117df75b1f780017e8772e4db472a96a275331	105018	EVIDENCE	Y	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A6_src_iso_assistant_db_models.py
+896025b7a28514f75ec94347b62dd952c3571dd0dccabbbe3b2a5bf27b6f96c8	15934	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A7_src_iso_assistant_reports_contracts.py
+f81f3038d37a64afe6b9dcea026c8229258452fa462ee6291357b7bc5bcdbd43	52205	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A8_src_iso_assistant_reports_export_renderers.py
+bb60495d49aac50e3944f27b42a827e43d8523577be6d6c8e87b7d5d65bb934b	68309	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A9_src_iso_assistant_services_assessment_report_service.py
+4a08bce6c2ad823430523742a8fddd0f937077215e6501c6d7c7b0b01195937f	60026	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/M1_src_iso_assistant_db_migrations.py
+c4ccb16f8afd234fbb66d7ae0acd97f9c508fc0ef99fd146b01e8882f8587900	19894	EVIDENCE	Y	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T1_tests_integration_services_test_asset_inventory_service.py
+8abf0cf77acf4223ce57c8b6d2aba5bf8e2fafb1dd7365e0398b21ad28956070	15708	EVIDENCE	Y	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T2_tests_integration_services_test_asset_remediation_service.py
+910df2e21ad0dacce3e33173ceb40c267ef46e981e322a07e44fa0711d145c9f	5464	EVIDENCE	Y	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T3_tests_unit_reports_test_report_snapshot_7_6_1.py
+bee0d7c4c563a546b7188e431542f285126355635d2395c24376fb0572afa65e	3305	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T4_tests_unit_test_migrations.py
+25af9b57b42f3d28b7dfdd7c36059c849bae3a7a439a4b4cd94dc4b518a7ee2c	26878	EVIDENCE	-	docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T5_tests_unit_test_migration_and_safety.py
+62aa6e52558e03d6484ef0c48bd9caee379230e7166338558f551735a7d54ed0	4106	REPORT	-	docs/reports/TASK_7_6_CONSOLIDATED_AUDIT_REPORT.md	TASK 7.6.1.2 — Consolidated Audit Package
+7fc0be9e15498bb4bbfcfb9bc336b9fe27564632af58463365daeb3d59163c0e	6729	REPORT	-	docs/reports/TASK_7_7_1_COMPLETION_REPORT.md	TASK 7.7.1 — Completion Report
+3a7bfd3f854af932a1cc5bd25308ca9e15beae7878d782e407b46c52bf27414b	25159	REPORT	-	docs/reports/TASK_7_7_1_PRE_IMPLEMENTATION_AUDIT.md	TASK 7.7.1 — Product Acceptance & Quality: Pre-Implementation Audit
+2fa11dcdf4d6bca8a4b799627e949e9c83876159b51a386fb47ecaa8e38f57ae	7354	REPORT	Y	docs/reports/TASK_7_7_2_COMPLETION_REPORT.md	TASK 7.7.2 — Completion Report (Part A + Part B)
+bde638a7a845b33a9ead5c815fe409782546ed2d9029deb1baefd5530b4d8217	9853	REPORT	Y	docs/reports/TASK_7_7_3_AUDIT_REPORT.md	TASK 7.7.3 — Deep Technical Audit & Verification of Navigation and Project Isolation
+1adccd7aaa795b063fa4a85996787d4588410f65556049c010014cfe024d1127	975	REPORT	-	docs/reports/TASK_7_7_4/APPENDICES/git_verification.md	TASK 7.7.4 — Git Verification
+a729162cbd390c327e06e4abef030750bb37fe5f8392f2c105bb2831bfbffaa7	1478	REPORT	-	docs/reports/TASK_7_7_4/APPENDICES/session_state_inventory.md	TASK 7.7.4 — Session-State Inventory & Classification
+2fa11dcdf4d6bca8a4b799627e949e9c83876159b51a386fb47ecaa8e38f57ae	7354	REPORT	Y	docs/reports/TASK_7_7_4/AUDIT/TASK_7_7_2_COMPLETION_REPORT.md	TASK 7.7.2 — Completion Report (Part A + Part B)
+bde638a7a845b33a9ead5c815fe409782546ed2d9029deb1baefd5530b4d8217	9853	REPORT	Y	docs/reports/TASK_7_7_4/AUDIT/TASK_7_7_3_AUDIT_REPORT.md	TASK 7.7.3 — Deep Technical Audit & Verification of Navigation and Project Isolation
+34f0e57cc21c0b060a006b98802d3bab91ba21f430356bb85656251d58a90ff4	3561	EVIDENCE	-	docs/reports/TASK_7_7_4/SOURCE_CODE/project_service.py
+d0c0bffeb1c91c3a4fc00ae43e8feb5073ca225464627bce3feb5fc0e847a94a	32916	EVIDENCE	-	docs/reports/TASK_7_7_4/SOURCE_CODE/ui_auth.py
+bef052317de13a44b8cedc57bf1bcf7a95af58968f74daf3a0446c7966c953c0	3030	EVIDENCE	-	docs/reports/TASK_7_7_4/SOURCE_CODE/ui_navigation.py
+97109fa26aba2629f4c38fac76b70b14da60c9231e345f690fca2618a1c62a6c	4976	REPORT	-	docs/reports/TASK_7_7_4/TASK_7_7_4_COMPLETION_REPORT.md	TASK 7.7.4 — Completion Report & Source/Report Archive
+cad0622af9b16df417a1f6b8c203ca13c2e71911da8d69c89a71ad43660ba776	2422	EVIDENCE	-	docs/reports/TASK_7_7_4/TESTS/test_navigation_targets.py
+8a8c513234fd8383c6e8b40a8c7dce272072647b8697729678df5be64d55f8fd	3672	EVIDENCE	-	docs/reports/TASK_7_7_4/TESTS/test_project_service.py
+6c9aaa13dfdb79bd63cc5677d22fe4d40c0997dbb65abb465324c3b88af8bd96	1881	REPORT	-	docs/reports/TASK_7_7_4/TEST_RESULTS/test_run.md	TASK 7.7.4 — Test Results
+bbddcc63a6f97ff12c9a389075a45399183e98c741586ef5ee268b6ba1eee6e2	5002	REPORT	-	docs/reports/TASK_7_7_4_COMPLETION_REPORT.md	TASK 7.7.4 — Completion Report (Navigation & Project Isolation Remediation)
+1b8015cdb0fbefa0bf276c9907d0c15d1c9fb86b31bce2e2aa81ef51af50e230	77115	REPORT	-	docs/reports/TASK_7_7_4_SOURCE_CODE_AND_AUDIT_PACKAGE.md	﻿# TASK 7.7.4 — Complete Source Code & Audit Package
+d89dea5244a73be389e5d8e321204cc677a34596cf8a7cef79f51550f78edb21	8287	REPORT	-	docs/reports/TASK_7_7_5_FINAL_ACCEPTANCE_AUDIT.md	TASK 7.7.4-B + TASK 7.7.5 — Evidence Completion & Final Product Acceptance Audit
+9f07042c8494e1b5c54b55c6df5f962aeb3e204bf61d1444a988896a79151f17	1120	REPORT	-	docs/reports/TASK_7_7_6_FINAL_EVIDENCE_CLOSURE/APPENDICES/DOCUMENT_SOURCE_INDEX.md	Document Source Index
+f0a2bb72e530b43df9ef34097a2056a00e7be6bc69c193f51fc9a145cdb6dbee	819	REPORT	-	docs/reports/TASK_7_7_6_FINAL_EVIDENCE_CLOSURE/APPENDICES/GIT_WORKING_TREE_VERIFICATION.md	Git Working-Tree Verification
+e17d8fe21b1b1a6e46aa063db92e304ad0e51953bcef6b2bfa9307597e50a610	1492	REPORT	-	docs/reports/TASK_7_7_6_FINAL_EVIDENCE_CLOSURE/APPENDICES/SOURCE_AND_TEST_INVENTORY.md	Source & Test Inventory
+63bb735de2378d5610adbb432e19e84991b1bff632fd028fcc4cc5555a4ccf57	2075	REPORT	-	docs/reports/TASK_7_7_6_FINAL_EVIDENCE_CLOSURE/EVIDENCE/AUDIT_PACKAGE_COMPLETENESS.md	Audit Package Completeness
+71347b41a2afc74295eb443fc5b67fb0cc3a0923a899c5972ac67ad2be9e8b23	13099	REPORT	-	docs/reports/TASK_7_7_6_FINAL_EVIDENCE_CLOSURE/EVIDENCE/D1_D4_FINAL_RECONCILIATION.md	D1–D4 Final Reconciliation

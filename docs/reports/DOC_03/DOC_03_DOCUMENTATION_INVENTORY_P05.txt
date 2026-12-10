@@ -1,0 +1,152 @@
+# DOC-03 inventory part 5 of 16 (rows 601..750 of 2266)
+# format: SHA256<TAB>SIZE<TAB>CATEGORY<TAB>DUP_GROUP_MEMBER<TAB>PATH<TAB>TITLE
+6be73c4ab36d1bcace17fdc5e6f73f56fdf68c47e5af05ea94068edefede8749	315	EVIDENCE	Y	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/sqlite_runtime.stdout.txt	{"python_executable": "C:\\Users\\home\\AppData\\Local\\AI-ISO27001\\venvs\\auto02-phase-d\\Scripts\
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	0	EVIDENCE	Y	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/staging_preflight.stderr.txt
+dabbf21daa1dcc1537ee50643cc6470528676c0ecbe17866ad756ba69d8e7bfc	3812	EVIDENCE	Y	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/staging_preflight.stdout.txt	{
+170d434cc285d623aeb2d09f1326858902cf711f67ebc9abc17515bc8a1af2ac	2489	REPORT	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/APPENDICES_INDEX.md	﻿# AUTO-02 Phase G.6.1 - Evidence / Appendices Index
+e535cce84e98e80c0c5b4ef1bfba1e81dc56b94a673dc11d80c42139d76f1d0a	19437	EVIDENCE	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/appendices/tools/worker/phase_g_monitor.py
+ccc84905da8d0664fe9e12ab3cbd48a366a83e24fd6fc2132bf3266883180b0c	16853	EVIDENCE	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/command_results/final_git_status.txt	﻿ M CHANGELOG.md
+592d3475bcb71c3d059371ac36a23dd1c7745de42c54ce38eb9eaad48b7fd67a	1426	EVIDENCE	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/command_results/git_diff_check.txt	﻿git : warning: in the working copy of 'src/iso_assistant/services/assessment_report_service.py', CR
+705ee1b6668270aef52757086ed9c99c6522575494fddae1873f2c58195df0a3	7010	EVIDENCE	Y	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/command_results/git_diff_stat.txt	﻿ CHANGELOG.md                                       |   25 +
+a837d69f37ca4506b3a622bb185aef6e1fd9d22bc3460433f9e63c1bb00fd3c8	457	EVIDENCE	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/command_results/summary.txt	﻿original G456 patch unchanged sha 6BB2303D bytes 122347
+11ff6e5bf13ab87ba8c03badf61272f656c0b7f76feb04c51d0bf2cda0af77f5	11538	EVIDENCE	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/delivery/AUTO_02_PHASE_G61_DELIVERY.zip
+3af5fa65d85c06f2ef5b39bc65bd49bc1913a38576a4d323148a72098d243ffc	819	EVIDENCE	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/delivery/AUTO_02_PHASE_G61_RUFF_FIX.patch
+d5052e202762dc050db1ced1d2f028bff42d0698727bce35bf0528c324a6f556	760	EVIDENCE	-	docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/delivery/SHA256SUMS.txt	﻿ec4ddff2a4a629bb90c5d439c9bf8c5a8514009950d94ac48c7f272004bc1923 430 appendices/APPENDICES_INDEX.md
+153a1ea8b6f132ae308116f650e8fc5c2c0c2f22395283a3b0e5b967fe0e4cbb	4324	REPORT	-	docs/reports/DELIVERY_ARCH_DOC_SEC_AUTO/CHANGESET_INDEX.md	ARCH-01 / DOC-02 / SEC-01 / AUTO-01 — Change Set Index
+bcde4076ae8852916e2e1e432581fd831012fff88d54508831f648effd1a71e4	13420	REPORT	-	docs/reports/DOC_01/DOC_01_COMPLETION_REPORT.md	DOC-01 — Completion Report
+c70792d79d118fe60a13900315d5e6e2b68cb0f8a7a630177aa2ea5561ae4c87	12586	REPORT	-	docs/reports/DOC_01/DOC_01_DOCUMENTATION_AUDIT_MATRIX.md	DOC-01 — Documentation Audit Matrix
+c8bfe54b7778968370685be267a1a22e9c9d4f892af1c05bf136b3ff0d3efa7d	6925	REPORT	-	docs/reports/DOC_01/DOC_01_EVIDENCE_AND_LIMITATIONS.md	DOC-01 — Evidence and Limitations
+d915cf0f95358d31305def8a675297eaaf8bcfd9812c1033df67693223c3a6ba	1095	EVIDENCE	-	docs/reports/DOC_01/DOC_01_SHA256SUMS.txt	64ff127313cf3f1857f931db39c7609a2a6555788e53fb7c0ffb9eeaa0673282  docs/PROJECT_CONTINUATION_ROADMAP.
+add36a1482e306fda979b64289896b8c59f8dd3dd5635040f08762b3e6f277b8	6720	REPORT	-	docs/reports/DOC_01/DOC_01_TASK_BREAKDOWN.md	DOC-01 — Task Breakdown & Candidate Evaluation
+007b9cfd5ec421a4587e01981d43b0e6178553364bda621aa74037b61df7278a	6326	REPORT	-	docs/reports/DOC_02/DOC_02_ARCHITECTURE_DECISION_REGISTER.md	DOC-02 Architecture Decision Register
+931a814fefd7a7c6e6826740e728ba100e55a6c58ba1fa7eb65af93e83537d41	9801	REPORT	-	docs/reports/DOC_02/DOC_02_ARCHITECTURE_GAPS.md	DOC-02 Architecture Gaps
+138f191a58408593cfac451146df1a63bdabe48df1ec4d5d088b3f1e2300373d	4982	REPORT	-	docs/reports/DOC_02/DOC_02_AUTOMATION_ENGINE_STATUS.md	DOC-02 Automation Engine Status
+704def168111e29eaa70a66f3bd02595f77f46387ca1aeb1c24a551c42504de6	6331	REPORT	-	docs/reports/DOC_02/DOC_02_COMPLETION_REPORT.md	DOC-02 — Documentation Reconciliation Completion Report
+fa671690061de1dc36e073aaebd0ab08bdd55ec42d087d3ca329cfb1c76a87e2	13322	REPORT	-	docs/reports/DOC_02/DOC_02_CURRENT_ARCHITECTURE.md	DOC-02 Current Architecture
+070aa159430daad076cd9fcd6a610500ccb3b2f522e42d902ed0f93c90a176fe	10896	REPORT	-	docs/reports/DOC_02/DOC_02_DOCUMENTATION_INVENTORY.md	DOC-02 Documentation Inventory
+52f89c7ea258b1327efde81194ac7b1aff1650f128d84143ef7c816c9a0b30cd	15145	REPORT	-	docs/reports/DOC_02/DOC_02_PRODUCT_CAPABILITY_STATUS.md	DOC-02 Product Capability Status
+73c5f260070ea6314f0ab43a241b642864f83ddc9e83375b9328919f5796f277	7191	REPORT	-	docs/reports/DOC_02/DOC_02_SECURITY_STATUS.md	DOC-02 Security Status
+9ab2f3dfa41c1e31f725b9289279d7b89154f0735391258abb817543bd570a05	1390	EVIDENCE	-	docs/reports/DOC_02/DOC_02_SHA256SUMS.txt	﻿070AA159430DAAD076CD9FCD6A610500CCB3B2F522E42D902ED0F93C90A176FE  10896  docs/reports/DOC_02/DOC_02
+9091d5ce054c4d908937f80ffd78365dd9c5216b3cf471dd612045d0b2c78c9e	12262	REPORT	-	docs/reports/DOC_02/DOC_02_SPECIFICATION_RECONCILIATION.md	DOC-02 Specification Reconciliation
+75581b47c74399c1bf08b11b076eb7a3b248ab47c6bdb373fbc49eaecf6d1ab0	7176	REPORT	-	docs/reports/DOC_02/DOC_02_UI_AND_WORKFLOW_STATUS.md	DOC-02 UI and Workflow Status
+4e674707ac850255ad3c69948e14c5eedab6f7e1979a83853851180de49f6009	62	EVIDENCE	-	docs/reports/DOC_02/evidence/DOC_02_LINK_CHECK.txt	Files checked: 21
+45499ba5c322a223ce5ad7d19fe365581b12460344af888de3c8bbc355dbdebc	2251	REPORT	-	docs/reports/MILESTONE_7_10_ACCEPTANCE_MATRIX.md	Milestone 7.10 — Acceptance Matrix
+46e2a305d8806ca67414ba13b9f89e84656af89c46e40436f824bc8b31aff1ef	4818	REPORT	-	docs/reports/MILESTONE_7_10_IMPLEMENTATION_REPORT.md	Milestone 7.10 — Implementation & Verification Report
+f3e3f835700dd5a0ae7a440ff5bc76761f6dc3ab9fe369d92f59a7658d8c3248	1605	REPORT	-	docs/reports/MILESTONE_7_10_SOURCE_INVENTORY.md	Milestone 7.10 Source/Test Inventory
+591f6dafbd9a0aacec7582b059754bfbdd57a87c1472de040d049c6102930d8d	159106	REPORT	-	docs/reports/MILESTONE_7_11/COMBINED_ARTIFACTS_REPORT.md	﻿# Combined Artifacts Report — Milestone 7.11
+a5fa60932bd48f0988e1d2eb686677e9f98f7de8e25b15fb750ce1283ae19463	4457	REPORT	-	docs/reports/MILESTONE_7_11/CONFIGURATION_REFERENCE.md	Configuration Reference (Milestone 7.11, Workstream F)
+802a0b1c486093a9c2b4c0a784de6b2fd423063dee67b649f4e9fe2d83977f60	3504	REPORT	-	docs/reports/MILESTONE_7_11/CONSOLIDATED_ACCEPTANCE_MATRIX.md	Consolidated Acceptance Matrix (Milestone 7.11)
+a2028466b4a030be326130cc090ed918229db2242345598c3fe5d60a62c18e3f	6689	REPORT	-	docs/reports/MILESTONE_7_11/EVIDENCE_INDEX.md	Evidence Index — Milestone 7.11
+97dd036e7e22cc5d253dd93c4aff2f61e1e762aafb0932ee6f3fc2b3f4fbc189	638	REPORT	Y	docs/reports/MILESTONE_7_11/GIT_DB_INTEGRITY.md	﻿# Git & Database Integrity (final) — Milestone 7.11
+fcddc614dc34fa0af15741132ffb5b9c4ef2ff39efab8b6b8c8d1128e097eb1d	4918	REPORT	-	docs/reports/MILESTONE_7_11/MILESTONE_7_11_REPORT.md	Milestone 7.11 — Product Hardening, Operational Readiness & Release Acceptance
+281eeed461dcabc10cf51b405e615b9fa278be9a59f0ea0ce8a1cea204950317	4583	REPORT	-	docs/reports/MILESTONE_7_11/OPERATOR_BACKUP_RESTORE_GUIDE.md	Operator Guide — Backup, Restore & Database Recovery (Milestone 7.11, Workstream D)
+38a601c95d59d42bfe0ae7b7d7a5d1dc2276c1f2e5514bbe9db95cdc46cdbd0c	3213	REPORT	-	docs/reports/MILESTONE_7_11/RELEASE_READINESS.md	Release Readiness Package (Milestone 7.11)
+6b365f4e1108f303bb03f8cdcc610512514bbfc2a09389b02d5af2980864033b	2241	EVIDENCE	-	docs/reports/MILESTONE_7_11/SHA256SUMS.txt	﻿591F6DAFBD9A0AACEC7582B059754BFBDD57A87C1472DE040D049C6102930D8D  docs\reports\MILESTONE_7_11\COMBI
+aefd416c34c32f6f312fa1d1078ef925fa5c15a7791fa28003cbe4822cd04595	1321	REPORT	-	docs/reports/MILESTONE_7_11/TASK_7_11_2_EVIDENCE/TASK_7_11_2_EVIDENCE_COMPLETION_REPORT.md	TASK 7.11.2 Evidence Completion Report
+7c0281d91496c4941e997898510d7e492598608e92fdf6b4287a822124192859	209	REPORT	-	docs/reports/MILESTONE_7_11/TASK_7_11_2_EVIDENCE/TASK_7_11_2_EVIDENCE_INDEX.md	TASK 7.11.2 Evidence Index
+c42accbf99a858e0fa3d98a9da99321bbbb7ae66c65b44d2bf2a0d07d77c622d	50	EVIDENCE	-	docs/reports/MILESTONE_7_11/TASK_7_11_2_EVIDENCE/branch.txt	��f e a t u r e / m i l e s t o n e - 7 - 1 0 
+44f0fe988d42977ae7e14199cad15e5344c2e74674a8219cdfac96ebbdd409e8	26122	EVIDENCE	-	docs/reports/MILESTONE_7_11/TASK_7_11_2_EVIDENCE/git_status.txt	��  M   C H A N G E L O G . m d 
+ab5efad9ab730f27cca6a13cd2ecda55edbc1ca71e5b5df94d578f87b9164a96	86	EVIDENCE	-	docs/reports/MILESTONE_7_11/TASK_7_11_2_EVIDENCE/head.txt	��a a f a 8 8 1 7 c 2 2 e 1 c 8 7 7 3 c b 6 1 3 6 a 7 0 7 f 8 4 1 6 f d 4 4 4 d c 
+045ca62a4fc99ac78b8bcd39af6f7f2a092e2ae9833b82a21c07737d834b554d	483	EVIDENCE	Y	docs/reports/MILESTONE_7_11/evidence/GIT_DB_INTEGRITY.txt	﻿TASK 7.11.1 - GIT & DATABASE INTEGRITY (final)
+3b0d2e4f50a0867b46845f2f433cf6da5453ad495327b333dc5aa19798981fbd	1149	EVIDENCE	Y	docs/reports/MILESTONE_7_11/evidence/SHA256SUMS.txt	﻿B53102463786A5A4DCCD840A8936BB4F56D72F92960B054982007C580921BCB4  docs\reports\MILESTONE_7_11\evide
+b53102463786a5a4dccd840a8936bb4f56d72f92960b054982007c580921bcb4	483	EVIDENCE	Y	docs/reports/MILESTONE_7_11/evidence/baseline.txt	﻿branch=feature/milestone-7-10
+5d65aacf565e3db7fd7bb52526661f6c3fc519915c92f419c7d38d673f8943a3	12556	EVIDENCE	-	docs/reports/MILESTONE_7_11/evidence/git_status_baseline.txt	﻿ M CHANGELOG.md
+8be85af8158f6b68a2004fb5ebada46129f1c4930db177b29e86292a73ec7a02	2060	EVIDENCE	-	docs/reports/MILESTONE_7_11/evidence/logs/log_abc.txt	��. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+fd694a5caf915f9b81587237fd8518fe46523b6fb7ad801d7704e17af1ea9581	412	EVIDENCE	-	docs/reports/MILESTONE_7_11/evidence/logs/log_backup_restore_failure_injection.txt	��. . . . . . . . . . . . . . . . . . . . . . . . s . . . . . . . . . . . . . . . . s s s . . . . . 
+a1d0e7b492340e452e13016c7bc124fec595742cc286f94dc503077afc41b141	206	EVIDENCE	-	docs/reports/MILESTONE_7_11/evidence/logs/log_diagnostics.txt	��. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                     
+9f3169f7fe567cb7f022078782d38569e373f5ef8be4e0bdeee7e3bbadfd9c52	1224	EVIDENCE	-	docs/reports/MILESTONE_7_11/evidence/logs/log_migration.txt	��. . . . . . . . . . . . . . . . . . . . . . .                                                     
+1570781b6f858ae08b3adb0b9c66f856d51e7560777e362f6f825ca74346d8f3	489	EVIDENCE	Y	docs/reports/MILESTONE_7_11/evidence/restore_drill_result.json
+e288a8b8dae03b36b98b6e83b09732f8a403ba4f2d7c663ed073264742906d31	151347	REPORT	-	docs/reports/MILESTONE_7_11/evidence/source_bundle.md	﻿# Source Bundle — TASK 7.11.1
+21ee62044675e73abd7f4e1d691db81f075761bc1cef8459257c2b8b4ab19566	810	EVIDENCE	-	docs/reports/MILESTONE_7_11/evidence/test_execution.txt	﻿MILESTONE 7.11 independent test execution (isolated temp DBs, fresh --basetemp)
+74aa9a8fac7c35e555d38ea7bd1149c5c00f7d3466b62df38ac9c7e17da7f101	13463	EVIDENCE	Y	docs/reports/MILESTONE_7_11_2/evidence/baseline_before.txt	﻿TASK 7.11.2 BASELINE (before work)
+c1dbcc7d9024c86575b9b8bcf770277096336a2467a4685834c76480b5605baa	4748	REPORT	-	docs/reports/MILESTONE_7_7_ACCEPTANCE_SIGN_OFF.md	Milestone 7.7 — Acceptance Sign-Off
+8db02d3977addd3ec460e6ec630f6e7013a4d07783be830c00fa81b15fc3070f	3653	REPORT	-	docs/reports/MILESTONE_7_9_FINAL_ACCEPTANCE_MATRIX.md	Milestone 7.9 — Final Acceptance Matrix
+fc8dfc3258902962c13895ac09a76638cc42d6073d7760f8e3aa5be049b53659	2668	REPORT	-	docs/reports/MILESTONE_7_9_RESIDUAL_ACTIONS.md	Milestone 7.9 — Residual Actions
+1161a1667a3ccd0abc1d547ff444c41e68f886c603619ae0c11199fd0db1d296	7712	REPORT	-	docs/reports/README_01_INDEPENDENT_VERIFICATION_REPORT.md	README-01 — Independent Verification of Owner-Replaced README
+50de398d8cfee833ac33afe79cd5aa7909b09ff960b9425bff346a7018b9972b	6823	REPORT	-	docs/reports/README_02_COMPLETION_REPORT.md	README-02 — Completion and Correction Report
+d819f8c372f9f7a8fbf446f38b7ad1b9a7d440d587e51768cacc4161ac786fea	11333	REPORT	-	docs/reports/README_03_FINAL_VERIFICATION_REPORT.md	README-03 — Final Independent Verification Report
+b31554761cd43d08666c708b781a3d318cf5dfe5c1db244fab2e7f309920d058	4890	REPORT	-	docs/reports/README_COMPLETE_RECONCILIATION_REPORT.md	README COMPLETE RECONCILIATION — REPORT
+c75d5e6a0fcea01f2b9691d4ab4c99d9d26249ce61743fc4a24ce5a9e987ce69	10215	REPORT	-	docs/reports/README_FINAL_REWRITE_REPORT.md	README FINAL REWRITE — REPORT
+f8d8250f6e248f4eb7139d087461c9fda1f0f09cbfd1196d431433e6a2adac09	163137	REPORT	-	docs/reports/README_FULL_VERSION_HISTORY_REPORT.md	README FULL VERSION HISTORY REPORT
+6f6e3de8993feff406f2250e40db0bc3dbcfbb92f2798043747229f7dbb70998	4523	REPORT	-	docs/reports/SEC_01/SEC_01_AUDITABILITY.md	SEC-01 Auditability
+a7351eff1dcc5c76ae6f5daf4228c72a4ed596ec10039420a5fd432b73f8271e	6025	REPORT	-	docs/reports/SEC_01/SEC_01_COMPLETION_REPORT.md	SEC-01 — Ingestion Security Hardening Completion Report
+fbd7d36de85ad5d32ae3b491bf990cf23297312cc3e21c75cfa173e2e3d08f79	4633	REPORT	-	docs/reports/SEC_01/SEC_01_DEPENDENCY_AND_MALWARE_ASSESSMENT.md	SEC-01 Dependency and Malware Assessment
+fd8cc8992579188a35e571670b2574f68d4a381a891b108d1bf2dffce3f09d39	3457	REPORT	-	docs/reports/SEC_01/SEC_01_ENCRYPTION_AT_REST_ASSESSMENT.md	SEC-01 Encryption at Rest Assessment
+5185a1d19a58642e273be198d7bbd54edae165cf98d48f12fbe5b7a2648500dc	5838	REPORT	-	docs/reports/SEC_01/SEC_01_EVIDENCE_INDEX.md	SEC-01 Evidence Index
+833c861255b1f6e8b963aab13259fd91d1596cb18a9ea34231a0a581eab89f0b	3971	REPORT	-	docs/reports/SEC_01/SEC_01_FILE_ACCESS_CONTROL.md	SEC-01 File Access Control
+43346de7a5c595bf5a5e125d98e4e414ba98aca22a706a2d0000502172a3f9eb	10595	REPORT	-	docs/reports/SEC_01/SEC_01_INITIAL_FINDINGS.md	SEC-01 Initial Findings
+c7a226277865e1368ec54d86000be4ffd10184f17737ae4c16d566c797b31ada	7609	REPORT	-	docs/reports/SEC_01/SEC_01_REMEDIATION_MATRIX.md	SEC-01 Remediation Matrix
+87caf938b86c13f45650dd217845bc1bbceb2f2ba00091970f5487fafd2c4165	6073	REPORT	-	docs/reports/SEC_01/SEC_01_REMEDIATION_PLAN.md	SEC-01 Remediation Plan
+c01b24a2decbd0405bfa3d97434d9547bbe64d6877a7f30617c911fbe26d3966	4300	REPORT	-	docs/reports/SEC_01/SEC_01_RETENTION_AND_DELETION.md	SEC-01 Retention and Deletion
+4f0cd96d07275a0fe4ccacf33c96bfbdb82710543f521fb355bbe15b16d69d5a	5735	REPORT	-	docs/reports/SEC_01/SEC_01_STORAGE_INTEGRITY_AND_RECONCILIATION.md	SEC-01 Storage Integrity and Reconciliation
+4f100bfbb8ca320b648884c1e3344118c72b4cc7b606b1d4ad713bceee3615f8	2300	REPORT	-	docs/reports/SEC_01/SEC_01_TEMPORARY_FILE_SECURITY.md	SEC-01 Temporary File Security
+6904c3207101a3e9c0faad25a1a0af272d3e1287d0a22dc4f3f82e15693a65dc	7122	REPORT	-	docs/reports/SEC_01/SEC_01_TEST_RESULTS.md	SEC-01 Test Results
+1366bad381e9b48dd1842c1da0124bee4968c881b9a0c8d82222f32b13fa752f	21633	REPORT	-	docs/reports/SEC_01/SEC_01_THREAT_MODEL.md	SEC-01 Threat Model
+fd60af9bdc1d729055d0f43f38c5a145824c48bbe784a741795d79d68988bc42	7894	REPORT	-	docs/reports/SEC_01/SEC_01_UPLOAD_AND_ARCHIVE_SECURITY.md	SEC-01 Upload and Archive Security
+9c50f095bf78c9806f4895377e12552c58ea7923267dca7b8b1302aff26ec7b0	2164	EVIDENCE	-	docs/reports/SEC_01/SHA256SUMS.txt	SHA256SUMS — SEC-01 Deliverables
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	0	EVIDENCE	Y	docs/reports/SEC_01/evidence/SEC_01_COMPILEALL.log
+7bd14bbb667b96982338875b8d812056b5f43cbd3283ad97da79ec3bcc3a9040	128	EVIDENCE	-	docs/reports/SEC_01/evidence/SEC_01_COMPILEALL_COMMAND.txt	command=PYTHONPYCACHEPREFIX=/tmp/ai_iso_pyc PYTHONPATH=/tmp/ai_iso_test_stubs:src python -m compilea
+ced2abd5dff7f3d534790de6205080db0cd4baac178963756beb3f2169cc2106	185	EVIDENCE	-	docs/reports/SEC_01/evidence/SEC_01_ENVIRONMENT.txt	python 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+4e0175542aaddf7f409c70d3dfa16bf1cc60e9dec9e921ce8a50fec63e6787eb	182	EVIDENCE	-	docs/reports/SEC_01/evidence/SEC_01_FOCUSED_TESTS.log
+6e632d0a00308f134d7ea759a78d7969ed7a9923b8d6914a4c981c6711097ce2	270	EVIDENCE	-	docs/reports/SEC_01/evidence/SEC_01_FOCUSED_TESTS_COMMAND.txt	command=PYTHONPATH=/tmp/ai_iso_test_stubs:src python -m pytest -q tests/unit/test_security.py tests/
+9150ae2e091190f61b72571e175f1767e95fac617ace4bc2ed0e5a6f4f81b2f2	1047	EVIDENCE	-	docs/reports/SEC_01/evidence/SEC_01_FULL_UNIT_ATTEMPT.txt	Command: PYTHONPATH=/tmp/ai_iso_test_stubs:src python -m pytest -q tests/unit
+95e1873251c880ef193e3bde141e2bd0928c4c4764eade3a468930d53e7e1cbb	10619	REPORT	-	docs/reports/TASK_6.2.1_SEMANTIC_ANALYSIS_ENGINE_REPORT.md	TASK 6.2.1 — Semantic Analysis Engine — Implementation Report
+52fae12af39ccb2f5632b6f75809756012c471889bb90e26ab92ef4327f8db81	8246	REPORT	-	docs/reports/TASK_6.2.2_FINDINGS_EVIDENCE_ENGINE_REPORT.md	TASK 6.2.2 — Findings & Evidence Engine — Implementation Report
+ce69cf8374254bd32ef6b16a7ffb1c2816419ad4b59592d08a16890ae80b022f	6744	REPORT	-	docs/reports/TASK_6.2.3_HUMAN_REVIEW_REPORT.md	TASK 6.2.3 — Human Review & Findings Review UI — Implementation Report
+d998c81c2049dc3bf0e1c8f6b9296c8ee75569da7c648f3b69f24172d6db180d	7397	REPORT	-	docs/reports/TASK_6.2.4_DOCUMENT_PROVENANCE_REPORT.md	TASK 6.2.4 — Document Provenance, Source Coordinates & Evidence Navigation — Implementation Report
+63a71f6f6017a00e82ae67679f39d5086cfb75589bafdbcc0c63b1480d61dfcf	9659	REPORT	-	docs/reports/TASK_6.2.5_ASSESSMENT_REPORT_ENGINE_REPORT.md	TASK 6.2.5 — Assessment Report Engine — Implementation Report
+622f7f007d5ee7746b1c0efc250d0fce5153337dc55207755ec2a243b30e23b2	9532	REPORT	-	docs/reports/TASK_6.2.6_ASSESSMENT_REPORT_EXPORT_ENGINE_REPORT.md	TASK 6.2.6 — Assessment Report Export Engine (PDF / DOCX / XLSX) — Implementation Report
+38e789c7ce19e9d5c7d9b2c2899977d5b3bd9dc6d624d5c74ad1c78a55d1a11c	9825	REPORT	-	docs/reports/TASK_6.2.7_END_TO_END_ASSESSMENT_PIPELINE_VALIDATION_REPORT.md	TASK 6.2.7 — End-to-End Assessment Pipeline Validation & Operational Readiness
+ceb6e9239dbff8fb76c7d00cec50f4d00af840658ad17608c016e7e53176d302	8690	REPORT	-	docs/reports/TASK_6.3.1_RISK_ASSESSMENT_TREATMENT_ENGINE_REPORT.md	TASK 6.3.1 — Risk Assessment & Treatment Engine
+acaaca834c2b64e31a944abd478c201b46716126010e099ded5475e970dea0e0	6503	REPORT	-	docs/reports/TASK_6.3.2_RISK_TREATMENT_MONITORING_REPORT.md	TASK 6.3.2 — Risk Treatment Monitoring, Continuous Review & Residual Risk Lifecycle
+e2aad8edc76fe9a0a83160fc6d9db50d073e37c2d43a737db63cf04400c2783a	14950	REPORT	-	docs/reports/TASK_6.3.3_TEST_INFRASTRUCTURE_STABILIZATION_REPORT.md	TASK 6.3.3 — Test Infrastructure Stabilization & Full Regression Gate
+1dd53d7b379b95828c6fb8c13c341e9e4954b2e6539740391db2db35d9553e7b	11013	REPORT	-	docs/reports/TASK_6.3.4_PRODUCT_UI_BROWSER_E2E_EXPORT_REPORT.md	TASK 6.3.4 — Product-Level UI, Browser E2E & Export Verification
+ba6f1fd1e11ebca3558e47b58b9c2acbc2b7e107d1133a85da400ee5a2d77876	9047	REPORT	-	docs/reports/TASK_6_3_8_STAGE_3_FINAL_E2E_VERIFICATION_AND_CLOSURE.md	TASK 6.3.8 — Stage 3 Final E2E Verification, Data Integrity & Closure
+819300091929d633066f21cf9478fcd49980543483c92e69550ecc1a85b1b67c	11033	REPORT	-	docs/reports/TASK_6_4_1_STAGE_1_CONFIGURATION_RECONCILIATION.md	TASK 6.4.1 — Stage 1 Configuration Reconciliation
+9dcd79d26cac38dc6b0f81fafbfec0ed9ed6df436a6a2797c6390018bdf1c0f1	7231	REPORT	-	docs/reports/TASK_6_4_1_STAGE_2_CONFIGURATION_SAFETY_VALIDATION.md	TASK 6.4.1 — Stage 2 Configuration Safety Validation
+0703b58d711398659ade559c2b278d99cdc241343e7cd962ab9c4a0baaeb19b8	11621	REPORT	-	docs/reports/TASK_6_4_1_STAGE_3_RUNTIME_CONFIGURATION_STARTUP_VERIFICATION.md	TASK 6.4.1 — Stage 3 Runtime Configuration & Startup Verification
+40b5b94f0e316bb8d5d8ffc0f831790df155dbe2aed80ba9f4abc0d457278686	9720	REPORT	-	docs/reports/TASK_6_4_1_STAGE_4_FINAL_CONFIGURATION_CLOSURE.md	TASK 6.4.1 — Stage 4 Final Configuration Contract & Closure
+f50a45b42e6cea89e8f65612da26375d1b8741cb37e95c220f0b965fcee0aeb3	19443	REPORT	-	docs/reports/TASK_6_4_2_STAGE_0_OPERATIONAL_DIAGNOSTICS_OBSERVABILITY_DISCOVERY.md	TASK 6.4.2 — Stage 0 Operational Diagnostics, Logging, Audit, and Observability Discovery
+15695612c0b4caf9e11c96ab88b88c5ce60775df70042d391aebc142846c48de	8783	REPORT	-	docs/reports/TASK_6_4_2_STAGE_1_OPERATIONAL_LOGGING_BASELINE.md	TASK 6.4.2 — Stage 1 Operational Logging Baseline
+f3e9794a53d698f8982e6a6cceb4dfbe22a1b714cf7ea75913f76cfc2fbd8954	3408	REPORT	-	docs/reports/TASK_6_4_2_STAGE_2_END_TO_END_CORRELATION.md	TASK 6.4.2 Stage 2 — End-to-End Correlation
+b9f8b97220b6c6496479bcd52eba1f57ab4838b28b7f827ddb2464ffa42dd90a	6190	REPORT	-	docs/reports/TASK_6_4_2_STAGE_3_OPERATIONAL_DIAGNOSTICS.md	TASK 6.4.2 Stage 3 — Operational Diagnostics Service & CLI
+7f33a88c2441cea6db38d61e0bd5838f50a61d8e01ce2ec97e6c092aad6db798	6103	REPORT	-	docs/reports/TASK_6_4_2_STAGE_4_FINAL_VERIFICATION_AND_CLOSURE.md	TASK 6.4.2 Stage 4 — Final Operational Diagnostics Verification & Closure
+6627d751745d911bd006ddfb07e33d82c483cb7f005dd1710c76d2a70b5c8407	23447	REPORT	-	docs/reports/TASK_6_4_3_STAGE_0_BACKUP_RESTORE_RECOVERY_DISCOVERY.md	TASK 6.4.3 Stage 0 — Backup, Restore & Recovery Discovery
+b9764d2eda3fbeaf4d75e2ed4a2da6b434c94931cacc394b03077dfaac58c701	5063	REPORT	-	docs/reports/TASK_6_4_3_STAGE_1_BACKUP_RESTORE_DESIGN.md	TASK 6.4.3 Stage 1 — Backup & Recovery Contracts and Architecture
+3c17f92c5b137806e19d7cae8b74951c6ffee382aea5f97e8927d15e9f6ea9b8	7494	REPORT	-	docs/reports/TASK_6_4_3_STAGE_2_1_ATOMIC_PUBLICATION_HARDENING.md	TASK 6.4.3 Stage 2.1 — Atomic Snapshot Publication and Verification Hardening
+23568fb4826fdd352f67c773a918e582907eb3a25d046b290818d45b39843959	10489	REPORT	-	docs/reports/TASK_6_4_3_STAGE_2_2_ATOMIC_PUBLICATION_HARDENING.md	TASK 6.4.3 Stage 2.2 — Atomic Publication Hardening
+1824fc155e6a6422bcd52ab1142bdd8f6c8912551f26e24d70740b6c39177726	8190	REPORT	-	docs/reports/TASK_6_4_3_STAGE_2_SQLITE_DATABASE_BACKUP.md	TASK 6.4.3 Stage 2 — Safe SQLite Database Backup
+481ca14513e56c167c1eae6a130e7bf321188b2612b3bc9d0dcbd39032557f57	9271	REPORT	-	docs/reports/TASK_6_4_3_STAGE_3_1_BACKUP_SET_HARDENING.md	TASK 6.4.3 Stage 3.1 — Backup Set Path Safety and Snapshot Consistency Hardening
+01e440f5159262887913c4ec2e2673b5122afa1e5044554c8174fe66c6963390	10718	REPORT	-	docs/reports/TASK_6_4_3_STAGE_3_COMPLETE_BACKUP_SET.md	TASK 6.4.3 Stage 3 — Complete Backup Set Implementation
+1bfe225378f8954c0d811e570cde120c1df630067bcada9346c60d41781aa484	9220	REPORT	-	docs/reports/TASK_6_4_3_STAGE_4_1_RESTORE_STAGING.md	TASK 6.4.3 Stage 4.1 — Restore Validation and Staging
+21e1b8c35b41640a0731af109e64d079ffcbaab7c56eb90a40075fbcbaca3682	12841	REPORT	-	docs/reports/TASK_6_4_3_STAGE_4_2_1_JOURNAL_ROLLBACK_RELIABILITY.md	TASK 6.4.3 Stage 4.2.1 — Restore Activation Journal & Rollback Reliability
+225cb7483ad4156adf6f7feac1b934cc8de3066909eb3dfeb38accffb17e9028	7391	REPORT	-	docs/reports/TASK_6_4_3_STAGE_4_2_2_FAIL_CLOSED_RENAME_INTENT.md	TASK 6.4.3 Stage 4.2.2 — Fail-Closed Activation Rename Intent
+07b7d01383f3005561b480504da08002b223dc0221e2f81011c917d43b30e28b	10421	REPORT	-	docs/reports/TASK_6_4_3_STAGE_4_2_CONTROLLED_ACTIVATION.md	TASK 6.4.3 Stage 4.2 — Controlled Restore Activation and Rollback
+0279ae72c4e2fa70d7febdd5e6bc932694e06672e19c93b1038144faba52d087	10877	REPORT	-	docs/reports/TASK_6_4_3_STAGE_4_2_HARDENING.md	TASK 6.4.3 Stage 4.2 Hardening — Restore Activation & Rollback
+f0dc88e3cef241b252ace438860d8d8f5cbf84ebef4ee115fce85faa6a6effa1	5483	REPORT	-	docs/reports/TASK_6_4_3_STAGE_5_1_ADMIN_BACKUP_RESTORE_CLI.md	TASK 6.4.3 Stage 5.1 — Administrative Backup & Restore CLI
+968e4cab6c3d63aaf49b44325c2068ab38a77f56fc4d93b3859ac454dda413cd	7244	REPORT	-	docs/reports/TASK_6_4_3_STAGE_5_2_BACKUP_RESTORE_WEB_WORKSPACE.md	TASK 6.4.3 Stage 5.2 — Backup & Restore Web Workspace
+58dce8cdb1248ac57c7c820ddc9ecfd4f66a9638b7fb967f38d0ef6922ed87ce	14457	REPORT	-	docs/reports/TASK_6_4_3_STAGE_5_3_BACKUP_RESTORE_OPERATIONAL_READINESS.md	TASK 6.4.3 — Stage 5.3: Backup & Restore Operational Readiness
+628dcabca3b57073f7a61392a6e44d1ffe22c5605820e60e4ac28753df0b9b34	14546	REPORT	-	docs/reports/TASK_6_4_4_DATA_INTEGRITY_LIFECYCLE.md	TASK 6.4.4 — Data Integrity & Lifecycle Management
+31876534e1fa0df99d6523f4ac960fd5e376c69dd1e5262bc7add1d9dbdc0dbd	11925	REPORT	-	docs/reports/TASK_6_4_5_SECURITY_HARDENING_ACCESS_REVIEW.md	TASK 6.4.5 — Security Hardening & Access Review
+cb7e3d74fa64eab49e9cd52862ff0fff929f57a3bf39e0044e40107748b5db53	9322	REPORT	-	docs/reports/TASK_6_4_6_DEPLOYMENT_UPGRADE_READINESS.md	TASK 6.4.6 — Deployment & Upgrade Readiness
+77b01caed686e778e1b7d617451b9e1fb493700cf8636220b230b9801e5717ef	8309	REPORT	-	docs/reports/TASK_6_4_7_OPERATIONAL_RUNBOOKS_ACCEPTANCE.md	TASK 6.4.7 — Operational Runbooks & End-to-End Acceptance
+3051fbefc6df4996e927af75841554d35623a0538f06946284ae952ee2c4840d	13297	REPORT	-	docs/reports/TASK_7_0_0_ARCHITECTURE_ROADMAP.md	TASK 7.0.0 — Core Product Architecture & Evolution Roadmap
+d5ac6e21056e9b4e71fb21506ebd4e5e94a28bce4437851aa284ab7513fc20c6	13990	REPORT	-	docs/reports/TASK_7_10_0_PRODUCT_ARCHITECTURE_ASSESSMENT.md	TASK 7.10.0 — Product Architecture Assessment
+d89ad9be49c21765b6f51c4e264f401bd363d08108e9b331d0e0fd29361ec3c9	2738	REPORT	-	docs/reports/TASK_7_10_1_GOVERNANCE_FACADE_REPORT.md	TASK 7.10.1 — Governance Facade Completion Report
+8a45a8b109a60ed46e7ae3de9c593c252474b3a391b879cb9fb10391d4dfc197	2610	REPORT	-	docs/reports/TASK_7_10_2_AI_PIPELINE_CONTRACT_REPORT.md	TASK 7.10.2 — Versioned AI Pipeline Contract Completion Report
+02df8c13d4bd0066bf80acc22d3d54ca97276b9e2e950ea677c4f641502b2a89	1823	REPORT	-	docs/reports/TASK_7_10_3_WORKFLOW_CONTRACTS_REPORT.md	TASK 7.10.3 — Workflow Contract Coverage Report
+0149240f7be1198b1da3ce8057791343a16a796ae389922abe4b9b399d004ec0	1094	REPORT	-	docs/reports/TASK_7_10_4_PYDANTIC_V2_CLEANUP_REPORT.md	TASK 7.10.4 — Pydantic v2 Cleanup Completion Report
+09f5519fc8822258bfa8ceb057f234dd49a894c0f0defc04f40fed791492ec26	64602	REPORT	-	docs/reports/TASK_7_10_G_APPENDIX_A_committed_files.md	TASK 7.10.G — Appendix A: Committed Files (1025)
+9f23ec0cf99deda5c47a7712a295662d978aa6363dd4287a560a8662c7b14c3e	40651	REPORT	-	docs/reports/TASK_7_10_G_APPENDIX_B_excluded_files.md	TASK 7.10.G — Appendix B: Excluded Files
+31d959e8ce151ffbcea1d95bc3d957c94a9a2b2b9db53847d79112d86250adc8	5507	REPORT	-	docs/reports/TASK_7_10_G_FULL_REPOSITORY_COMMIT_REPORT.md	TASK 7.10.G — Full Working Tree Cleanup Review and Git Commit
+30cb314f6b287e60c44acf96ceb647b418106b133a2f0d92314fc3307d64da89	455	EVIDENCE	-	docs/reports/TASK_7_10_G_SHA256_MANIFEST.txt	TASK 7.10.G — SHA-256 Manifest
+8bfe4a7c579bc185cc5df2767056fe478dffbcbff655eee71b65004af3705127	2537	REPORT	-	docs/reports/TASK_7_10_H_GITHUB_PUBLISH_REPORT.md	TASK 7.10.H — Publish Milestone 7.10 Commit to GitHub
+3686193eb979a3221143d2b3cf68f80c35a6fa4acc2dcd94ee1aafc635173e9f	190	EVIDENCE	-	docs/reports/TASK_7_10_H_SHA256_MANIFEST.txt	TASK 7.10.H — SHA-256 Manifest
+d0c43e60ad6f33554761067a150232d32a2395ba4b9a103ae4375cfa211cda24	4276	EVIDENCE	-	docs/reports/TASK_7_10_UI_01/logs/streamlit_server.log
+77d8945f750f2f12aa46eec4b26e3c3c6eb95edd5396a1e2282385b8906a1197	13363	EVIDENCE	-	docs/reports/TASK_7_10_UI_01/logs/ui01_browser_run.json
+3f5649c2c96fbabe5b4de7465d44c46e2e0f06daf751f16113855c293687eb93	40513	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c2_after_logout.png
+d7f49dcc44949dc3a30318b119ccba1c583ab7b031b4c011cdf2b7eb797c114a	122919	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c2_before_logout.png
+756bfd6057da4763e57ea7b958d4cf3a6adbd7fa2c93e09fa57cbc0b14970775	122920	EVIDENCE	Y	docs/reports/TASK_7_10_UI_01_C/evidence/c2_relogin.png
+bbe4f519748190c382f7aa9b010c8474e64e9dc8ac0f2763c52f6a3d914df510	69615	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_click_Gap_Analysis.png
+e9f70ce35a732812881dec83b94326f82372c690b75bbd9f13b13d850336f93f	96400	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_click_Settings.png
+531b0f84050f58ba05b0de6ae89af4b0148e0da05bc498ebc26bd3f6024a654b	85834	EVIDENCE	-	docs/reports/TASK_7_10_UI_01_C/evidence/c3_gap_analysis_standard.png

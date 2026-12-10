@@ -1,0 +1,751 @@
+# 156 identical-content groups, 438 files
+
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 x22
+  docs/reports/AUTO_02/phase_d/evidence/acceptance_logs/compileall.txt
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/evidence/runner_evidence/worker_no_replay.log
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_incomplete/database_read_only.stderr.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_incomplete/environment.stderr.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_incomplete/service_identity_read_only.stderr.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_require_identity/database_read_only.stderr.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_require_identity/environment.stderr.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_require_identity/service_identity_read_only.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/environment.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/operations_snapshot.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/pip_check.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/sqlite_runtime.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/staging_preflight.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/environment.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/operations_snapshot.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/pip_check.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/sqlite_runtime.stderr.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/staging_preflight.stderr.txt
+  docs/reports/SEC_01/evidence/SEC_01_COMPILEALL.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r1/T6_diffcheck.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r1/T9_ruff.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r2/T6_diffcheck.log
+
+78ebd2162c939d68a56087f6a12217d82309cbd3dbbe6ee7677b6bddfeb37edc x20
+  docs/reports/task_6_3_3/04_collect_exit.txt
+  docs/reports/task_6_3_3/12_iso_exit.txt
+  docs/reports/task_6_3_3/14_full_exit.txt
+  docs/reports/task_6_3_3/15_isolation_forward_exit.txt
+  docs/reports/task_6_3_3/16_isolation_reverse_exit.txt
+  docs/reports/task_6_3_3/17_isolation_individual_exit.txt
+  docs/reports/task_6_3_3/18_isolation_repeat_exit.txt
+  docs/reports/task_6_3_3/20_gate1_exit.txt
+  docs/reports/task_6_3_3/21_gate2_exit.txt
+  docs/reports/task_6_3_3/22_gate3_exit.txt
+  docs/reports/task_6_3_3/23_gate4_exit.txt
+  docs/reports/task_6_3_3/24_gate5_exit.txt
+  docs/reports/task_6_3_3/25_full_skip_exit.txt
+  docs/reports/task_6_3_3/27_coverage_exit.txt
+  docs/reports/task_6_3_3/29_ui_rbac_exit.txt
+  docs/reports/task_6_3_3/30_browser_exit.txt
+  docs/reports/task_6_3_3/32_risk_journey_exit.txt
+  docs/reports/task_6_3_3/33_full_exit.txt
+  docs/reports/task_6_3_3/34_gate5_exit.txt
+  docs/reports/task_6_3_3/36_browser_smoke_exit.txt
+
+3678346bb04c2afc9cd4ad875bdcfdd0f20d722a94a25d9dfb852f8cb4772b00 x11
+  docs/reports/UI_02/evidence/screenshots/j10_no_begin.png
+  docs/reports/UI_02/evidence/screenshots/j3_document_intelligence_completed.png
+  docs/reports/UI_02/evidence/screenshots/j3_document_intelligence_final.png
+  docs/reports/UI_02/evidence/screenshots/j4_completed.png
+  docs/reports/UI_02/evidence/screenshots/j4_final.png
+  docs/reports/UI_02/evidence/screenshots/j4_no_begin.png
+  docs/reports/UI_02/evidence/screenshots/j5_evidence_discovery_completed.png
+  docs/reports/UI_02/evidence/screenshots/j5_evidence_discovery_final.png
+  docs/reports/UI_02/evidence/screenshots/j6_evidence_verification_no_begin.png
+  docs/reports/UI_02/evidence/screenshots/j8_human_review_no_begin.png
+  docs/reports/UI_02/evidence/screenshots/j9_no_begin.png
+
+705ee1b6668270aef52757086ed9c99c6522575494fddae1873f2c58195df0a3 x10
+  docs/reports/AUTO_02/final_closure/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_d/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_e/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_f/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_g/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g1_1/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/command_results/git_diff_stat.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence_g61/command_results/git_diff_stat.txt
+
+d4e4413b824ef1385918b06d80935f6566d50517c7541c74ddf3664e9620a1cf x8
+  docs/reports/AUTO_02/phase_c/follow_up/evidence/command_results/git_diff_name_only.txt
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/command_results/git_diff_name_only.txt
+  docs/reports/AUTO_02/phase_d/evidence/command_results/git_diff_name_only.txt
+  docs/reports/AUTO_02/phase_e/evidence/command_results/git_diff_name_only.txt
+  docs/reports/AUTO_02/phase_f/evidence/command_results/git_diff_name_only.txt
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/evidence/command_results/git_diff_name_only.txt
+  docs/reports/AUTO_02/phase_g/evidence/command_results/git_diff_name_only.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/command_results/git_diff_name_only.txt
+
+415b5064debe256cb170a9400101766bd6ad8e6e42c4c44afd85c73352b92800 x8
+  docs/reports/UI_02/evidence/screenshots/j10_not_found.png
+  docs/reports/UI_02/evidence/screenshots/j3_document_intelligence_not_found.png
+  docs/reports/UI_02/evidence/screenshots/j4_not_found.png
+  docs/reports/UI_02/evidence/screenshots/j5_evidence_discovery_not_found.png
+  docs/reports/UI_02/evidence/screenshots/j6_evidence_verification_not_found.png
+  docs/reports/UI_02/evidence/screenshots/j7_compliance_assessment_not_found.png
+  docs/reports/UI_02/evidence/screenshots/j8_human_review_not_found.png
+  docs/reports/UI_02/evidence/screenshots/j9_not_found.png
+
+1abbc408b84c00476f240e3244a80c001c21885c580dc8686dafd574bd86577a x8
+  docs/reports/milestone_7_8/task_7_8_2_r1/final_git_diffstat.txt
+  docs/reports/milestone_7_8/task_7_8_3/final_git_diffstat.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/C2_git_diffstat.txt
+  docs/reports/milestone_7_8/task_7_8_3_r2/appendices/B2_git_diffstat_before.txt
+  docs/reports/milestone_7_8/task_7_8_3_r2/appendices/B6_git_diffstat_after.txt
+  docs/reports/milestone_7_8/task_7_8_4/appendices/B3_git_diffstat_after.txt
+  docs/reports/milestone_7_8/task_7_8_4_closure_r2/GIT_DIFF_BEFORE.txt
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B3_git_diffstat_after.txt
+
+3c69c5f5c701b39ef72f6c2de04cb53ca4e2ad952b38167013a28b004d7ea066 x7
+  docs/reports/UI_02/evidence/screenshots/debug_cw.png
+  docs/reports/UI_02/evidence/screenshots/j2_already_running.png
+  docs/reports/UI_02/evidence/screenshots/j2_compliance_workspace.png
+  docs/reports/UI_02/evidence/screenshots/j2_no_start.png
+  docs/reports/UI_02/evidence/screenshots/j3_document_intelligence_no_begin.png
+  docs/reports/UI_02/evidence/screenshots/j5_evidence_discovery_no_begin.png
+  docs/reports/UI_02/evidence/screenshots/j7_compliance_assessment_no_begin.png
+
+9f40baf154a99930dba5d4e40bc9bb3deff80e8ceaa1ee954d446f581362e1af x7
+  docs/reports/milestone_7_8/task_7_8_2_r1/baseline_git_status_short.txt
+  docs/reports/milestone_7_8/task_7_8_2_r1/final_git_status_short.txt
+  docs/reports/milestone_7_8/task_7_8_3/final_git_status_short.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/C1_git_status_short.txt
+  docs/reports/milestone_7_8/task_7_8_3_r2/appendices/B1_git_status_before.txt
+  docs/reports/milestone_7_8/task_7_8_3_r2/appendices/B5_git_status_after.txt
+  docs/reports/milestone_7_8/task_7_8_4/appendices/B1_git_status_before.txt
+
+e0af5e08a7ef46da5421b01a4ef0562a8b8873ea00d36522b4c928b565eef4dd x6
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/command_results/ruff_targeted.txt
+  docs/reports/AUTO_02/phase_e/evidence/command_results/ruff_targeted.txt
+  docs/reports/AUTO_02/phase_f/evidence/command_results/ruff_targeted.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g1_1/evidence/command_results/ruff_targeted.txt
+  docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_AFTER.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r2/T8_changed_files.log
+
+bebb1d9d611c35580c1ef922fde9551b83eaa3262f06570f8807e716d41c2660 x6
+  docs/reports/task_6_3_3/05_full_exit.txt
+  docs/reports/task_6_3_3/09_targeted_exit.txt
+  docs/reports/task_6_3_3/10_targeted_exit.txt
+  docs/reports/task_6_3_3/11_iso_exit.txt
+  docs/reports/task_6_3_3/13_ruff_exit.txt
+  docs/reports/task_6_3_3/31_e2e_ui_browser_exit.txt
+
+7002dd9867ebdd4067689c5a228525e030a45eea1e87f2ff9930a017cd821475 x5
+  docs/reports/AUTO_02/final_closure/evidence/command_results/ruff_wide.txt
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/command_results/ruff_standard.txt
+  docs/reports/AUTO_02/phase_e/evidence/command_results/ruff_standard.txt
+  docs/reports/AUTO_02/phase_f/evidence/command_results/ruff_standard8.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g1_1/evidence/command_results/ruff_wide.txt
+
+d263ead9b4f8ebe87ef14e0b07fd6b23574dddf7616507b9d1d222872b9cf86e x5
+  docs/reports/milestone_7_8/task_7_8_2_r1/baseline_git_name_status.txt
+  docs/reports/milestone_7_8/task_7_8_2_r1/final_git_name_status.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/C3_git_name_status.txt
+  docs/reports/milestone_7_8/task_7_8_4/appendices/B4_git_name_status_after.txt
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B4_git_name_status_after.txt
+
+67858e275eee6d47296ea09280864f1cb155b49fc7cf11d3b6d56cfa96f95b91 x4
+  docs/reports/AUTO_02/phase_e/PATCH_BUILD_PROVENANCE.txt
+  docs/reports/AUTO_02/phase_e/appendices/source_appendices/docs/reports/AUTO_02/phase_e/PATCH_BUILD_PROVENANCE.txt
+  docs/reports/AUTO_02/phase_e/delivery/PATCH_BUILD_PROVENANCE.txt
+  docs/reports/AUTO_02/phase_e/evidence/appendices/docs/reports/AUTO_02/phase_e/PATCH_BUILD_PROVENANCE.txt
+
+f55762496ae26d2ef7763af2b17ff2cda5533600757fd62ce5994a6b86661497 x4
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_incomplete/environment.stdout.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_require_identity/environment.stdout.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/environment.stdout.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/environment.stdout.txt
+
+c5cb67b3e75adce8c0b52279ed5a73e754795c39d73e97e6d72ec522ec058533 x3
+  docs/reports/AUTO_02/phase_c/evidence/command_results/ruff_probe.txt
+  docs/reports/AUTO_02/phase_c/follow_up/evidence/command_results/ruff_version.txt
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/command_results/ruff_version.txt
+
+4f8f5c75fca99a46ec3bd610065a5c10da4fffa0cadbba26a94f29f8985109e2 x3
+  docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_ACCEPTANCE_MATRIX.md
+  docs/reports/AUTO_02/phase_e/appendices/source_appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_ACCEPTANCE_MATRIX.md
+  docs/reports/AUTO_02/phase_e/evidence/appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_ACCEPTANCE_MATRIX.md
+
+a9975a756bea5a252b5059702e32d2bcb399b521ef0359079aa7232f906cceb9 x3
+  docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_CONTROLLED_WORKER_EXECUTION.md
+  docs/reports/AUTO_02/phase_e/appendices/source_appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_CONTROLLED_WORKER_EXECUTION.md
+  docs/reports/AUTO_02/phase_e/evidence/appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_CONTROLLED_WORKER_EXECUTION.md
+
+0c7ae92c469a386250b35092d68a4490f4515afa7e1a023087ed70e37e6f7ec4 x3
+  docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_IMPLEMENTATION_REPORT.md
+  docs/reports/AUTO_02/phase_e/appendices/source_appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_IMPLEMENTATION_REPORT.md
+  docs/reports/AUTO_02/phase_e/evidence/appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_IMPLEMENTATION_REPORT.md
+
+e06f2be8ee980a2fd3a8e7226978dec99e220d73ab155f95ac21b61c245669b6 x3
+  docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_KILO_VERIFICATION_TASK.md
+  docs/reports/AUTO_02/phase_e/appendices/source_appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_KILO_VERIFICATION_TASK.md
+  docs/reports/AUTO_02/phase_e/evidence/appendices/docs/reports/AUTO_02/phase_e/AUTO_02_PHASE_E_KILO_VERIFICATION_TASK.md
+
+030c8b0f0c9343b769a17595f918192476e6e2e47ca3260c96e20cf85bd5bc3a x3
+  docs/reports/AUTO_02/phase_e/README_HANDOFF.md
+  docs/reports/AUTO_02/phase_e/appendices/source_appendices/docs/reports/AUTO_02/phase_e/README_HANDOFF.md
+  docs/reports/AUTO_02/phase_e/evidence/appendices/docs/reports/AUTO_02/phase_e/README_HANDOFF.md
+
+c92cee5125002d48db9ed3ae4b88713339bf525ca1c02e4f1e975a101f7ddaaa x3
+  docs/reports/AUTO_02/phase_f/README_HANDOFF.md
+  docs/reports/AUTO_02/phase_f/appendices/source_appendices/docs/reports/AUTO_02/phase_f/README_HANDOFF.md
+  docs/reports/AUTO_02/phase_f/delivery/README_HANDOFF.md
+
+0ce6e1b073392a6ecea30fbed44fe4ca734ef88b8cb11a0d9f8b4c32742a30ba x3
+  docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_ACCEPTANCE_MATRIX.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_ACCEPTANCE_MATRIX.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_ACCEPTANCE_MATRIX.md
+
+76217593ccb535bfe49b34972a03640da9b48526d8368fbc688d20d40d7a595d x3
+  docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_DEPLOYMENT_RUNBOOK.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_DEPLOYMENT_RUNBOOK.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_DEPLOYMENT_RUNBOOK.md
+
+391cbc5b258457d0cd89927dc7d8b5901ec62098ebc1560efe07b25d207c9129 x3
+  docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_IMPLEMENTATION_REPORT.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_IMPLEMENTATION_REPORT.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_IMPLEMENTATION_REPORT.md
+
+e23097c38d2e57e61d8975f9effef303d934376ea50bdad72195a97e88d113ff x3
+  docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_KILO_VERIFICATION_TASK.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_KILO_VERIFICATION_TASK.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_KILO_VERIFICATION_TASK.md
+
+d5571bc930eda1b280c08a07d277a3d508f1c05a55f87f2241e3ea69715a2c8c x3
+  docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_OVERVIEW.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_OVERVIEW.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_OVERVIEW.md
+
+d1b70e67f20d28974e81deb6c3b076303bcddba23c695b64b1afd7bb130f9415 x3
+  docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_ROLLBACK_PLAN.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_ROLLBACK_PLAN.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_ROLLBACK_PLAN.md
+
+f59fc98f3f9873c02b76baa6c6710e0fe15b1d36ce4099c9efa48c65f7816dd2 x3
+  docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_SECURITY_BOUNDARIES.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_SECURITY_BOUNDARIES.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/AUTO_02_PHASE_G_SECURITY_BOUNDARIES.md
+
+2cd6f8665eb841b3075b50fb53a461272a72f1c2879a370c366169548a7169c6 x3
+  docs/reports/AUTO_02/phase_g/G1_QUALITY_CLOSEOUT.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/G1_QUALITY_CLOSEOUT.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/G1_QUALITY_CLOSEOUT.md
+
+b485072a427c1a7c33580686aaa41c2974d49d724a0e5d01b99316eb4a71954c x3
+  docs/reports/AUTO_02/phase_g/G2_ENVIRONMENT_ASSESSMENT.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/G2_ENVIRONMENT_ASSESSMENT.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/G2_ENVIRONMENT_ASSESSMENT.md
+
+6f0eaddc0c510a8b432ea6af9e8f308012becf1b164301a233a4d4aa6209b2dc x3
+  docs/reports/AUTO_02/phase_g/G3_SERVICE_IDENTITY_AND_SECRETS.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/G3_SERVICE_IDENTITY_AND_SECRETS.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/G3_SERVICE_IDENTITY_AND_SECRETS.md
+
+738e01f877845ca1e1bc48d500a6f9e7f60574fb7209a970d2b38a7219214580 x3
+  docs/reports/AUTO_02/phase_g/G4_DATABASE_BACKUP_RECOVERY.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/G4_DATABASE_BACKUP_RECOVERY.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/G4_DATABASE_BACKUP_RECOVERY.md
+
+6914bd35d64686edbdd85c1c199cd4dd27dec07a54d15f5c02c19959337c323b x3
+  docs/reports/AUTO_02/phase_g/G5_MONITORING_AND_OPERATIONS.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/G5_MONITORING_AND_OPERATIONS.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/G5_MONITORING_AND_OPERATIONS.md
+
+3642994b6b012fa89e77ffcc6be0668a13483b391af10c465280a284e436e366 x3
+  docs/reports/AUTO_02/phase_g/G6_STAGING_REHEARSAL.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/G6_STAGING_REHEARSAL.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/G6_STAGING_REHEARSAL.md
+
+3f7692f59ff90f914c8a5188e1a059c8c5eb5bbe045aa50e4957f9b4f168a22d x3
+  docs/reports/AUTO_02/phase_g/G7_FINAL_PRODUCTION_ACCEPTANCE.md
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/docs/reports/AUTO_02/phase_g/G7_FINAL_PRODUCTION_ACCEPTANCE.md
+  docs/reports/AUTO_02/phase_g/evidence/appendices/docs/reports/AUTO_02/phase_g/G7_FINAL_PRODUCTION_ACCEPTANCE.md
+
+b8f997cf44dd4c3a4c527cd5b05231506a1196438c1fb47f930c6c079a69152c x3
+  docs/reports/UI_01/evidence/screenshots/06_post_login.png
+  docs/reports/UI_01/evidence/screenshots/login_success.png
+  docs/reports/UI_01/evidence/screenshots/login_to_password_change.png
+
+d0d6791c61c28e791e9334ff28bf8f35f5bdd6d7a6587704fc317cbc6af89ef7 x3
+  docs/reports/UI_01/evidence/screenshots/page_dashboard.png
+  docs/reports/UI_01/evidence/screenshots/password_updated.png
+  docs/reports/UI_01/evidence/screenshots/project_selector.png
+
+1d39c18cde9e2cd7b352e3dfa338df2c98351ca7e9dc5fa884322dde86174ec3 x3
+  docs/reports/milestone_7_8/task_7_8_4/appendices/B2_git_status_after.txt
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B1_git_status_before.txt
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/B2_git_status_after.txt
+
+addbc1f9aaa57a9811546df7e2bc3fe070f16db7e5eccb59444ca039c034e9be x3
+  docs/reports/milestone_7_8/task_7_8_4_r3/T5_diffcheck.log
+  docs/reports/milestone_7_8/task_7_8_4_r4/F3_diffcheck.log
+  docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T3_diffcheck.log
+
+2fa11dcdf4d6bca8a4b799627e949e9c83876159b51a386fb47ecaa8e38f57ae x2
+  docs/reports/TASK_7_7_2_COMPLETION_REPORT.md
+  docs/reports/TASK_7_7_4/AUDIT/TASK_7_7_2_COMPLETION_REPORT.md
+
+bde638a7a845b33a9ead5c815fe409782546ed2d9029deb1baefd5530b4d8217 x2
+  docs/reports/TASK_7_7_3_AUDIT_REPORT.md
+  docs/reports/TASK_7_7_4/AUDIT/TASK_7_7_3_AUDIT_REPORT.md
+
+ff9ea55a63dc850694b5d5b1b384932bc5e43e0bf6fc258f45143d2292d437b8 x2
+  docs/reports/TASK_7_9_2_7_9_6_COMPLETION_REPORT.md
+  docs/reports/milestone_7_9/MILESTONE_7_9_COMPLETION_REPORT.md
+
+bb555511983b850136422c5ceaa6636c7c267fd9542eae128c022e2d082b85d0 x2
+  docs/reports/TASK_7_9_2_7_9_6_TEST_EVIDENCE.md
+  docs/reports/milestone_7_9/MILESTONE_7_9_TEST_EVIDENCE.md
+
+786b332552ec614b07c6983e0075f650621117b96d27416243a68df5af62b0f7 x2
+  docs/reports/ANALYSIS_02/evidence/browser/10_report_generated.png
+  docs/reports/ANALYSIS_02/evidence/browser/11_report_detail.png
+
+a0a7f1836b5cafd045f25c107ee2cb139553c72532c3058587933df36cb28557 x2
+  docs/reports/AUTO_01/phase_c_decisions/AUTO_02_PHASE_C_WORKER_RUNTIME_IMPLEMENTATION.md
+  docs/reports/AUTO_02/phase_c/appendices_auto02_phase_c/source_appendices/docs/reports/AUTO_01/phase_c_decisions/AUTO_02_PHASE_C_WORKER_RUNTIME_IMPLEMENTATION.md
+
+6f7d00bf581e610b84feefe8f6e54452cbfc2a799ba7e9430705a43cd30985d3 x2
+  docs/reports/AUTO_02/phase_c/follow_up/c1_4/appendices/source_appendices/src/iso_assistant/sqlite_runtime_policy.py
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/appendices/sqlite_runtime_policy.py
+
+72ee8cfbd71340657f1ce374dbbee33b0a52bebae107c6127e0f81a127ddbd9e x2
+  docs/reports/AUTO_02/phase_c/follow_up/c1_4/appendices/source_appendices/src/iso_assistant/services/automation_service.py
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/appendices/automation_service.py
+
+aeb6c5ad388581601f0bc5f8226b3b93300ed473867088130398f7e121e91a7f x2
+  docs/reports/AUTO_02/phase_c/follow_up/c1_4/appendices/source_appendices/tools/worker/verify_sqlite_runtime.py
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/appendices/verify_sqlite_runtime.py
+
+da95d8de9c51a3aa4f53f2ed6e8cb0baf2623cf9c84794a682f6370f44cbc71d x2
+  docs/reports/AUTO_02/phase_c/follow_up/evidence/command_results/preflight_json.txt
+  docs/reports/AUTO_02/phase_c/follow_up/evidence_c1_4/command_results/preflight_json.txt
+
+e8950dc6ec002efaa0b0c60ce085c9d62390d5a9b543b34042b8843def6b55d4 x2
+  docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_ACCEPTANCE_MATRIX.md
+  docs/reports/AUTO_02/phase_d/appendices/source_appendices/docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_ACCEPTANCE_MATRIX.md
+
+408dbeb220ef29335daeca19dc30ce756b202a5b50e55e62ca6616f555dfa93e x2
+  docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_IMPLEMENTATION_REPORT.md
+  docs/reports/AUTO_02/phase_d/appendices/source_appendices/docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_IMPLEMENTATION_REPORT.md
+
+4e211f83332ba6573f9bc32b348e2152b9a4a7242f85791bc712325c9a890821 x2
+  docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_KILO_VERIFICATION_TASK.md
+  docs/reports/AUTO_02/phase_d/appendices/source_appendices/docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_KILO_VERIFICATION_TASK.md
+
+0287027e08188e87c09122280bae913339d2d14a5ae5d2b8e06a2b823218e025 x2
+  docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_RUNTIME_PROVISIONING_AND_DEPLOYMENT_ACCEPTANCE.md
+  docs/reports/AUTO_02/phase_d/appendices/source_appendices/docs/reports/AUTO_02/phase_d/AUTO_02_PHASE_D_RUNTIME_PROVISIONING_AND_DEPLOYMENT_ACCEPTANCE.md
+
+e1a26e2b091bcd830273350f33625522d6960360b334ed8c3c0df3dfcac923c0 x2
+  docs/reports/AUTO_02/phase_d/README_HANDOFF.md
+  docs/reports/AUTO_02/phase_d/appendices/source_appendices/docs/reports/AUTO_02/phase_d/README_HANDOFF.md
+
+6af2e8e0b1ba68b34d13d990d222583a7692be9da3797b551b59498957619b1e x2
+  docs/reports/AUTO_02/phase_e/appendices/source_appendices/tests/unit/test_task_queue_worker.py
+  docs/reports/AUTO_02/phase_e/evidence/appendices/tests/unit/test_task_queue_worker.py
+
+3ec851133cccb8b4a6eaa310d56759c813c8f7ba12a7644310c41be6038071ee x2
+  docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_ACCEPTANCE_MATRIX.md
+  docs/reports/AUTO_02/phase_f/appendices/source_appendices/docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_ACCEPTANCE_MATRIX.md
+
+05b88179be9477e056d97a92f61fa379df792cc6ebc4e606d9097446ca9e94a7 x2
+  docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_CONTROLLED_PROCESS_TEST_SPECIFICATION.md
+  docs/reports/AUTO_02/phase_f/appendices/source_appendices/docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_CONTROLLED_PROCESS_TEST_SPECIFICATION.md
+
+b9453f8194ca2e99758bda713022a71f6b15372c57ee5e0aff9ce541e775377a x2
+  docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_IMPLEMENTATION_REPORT.md
+  docs/reports/AUTO_02/phase_f/appendices/source_appendices/docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_IMPLEMENTATION_REPORT.md
+
+9d0941f25524c707c55876a3704e4e1a2b784f198774afc1b463cb5ddbead99c x2
+  docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_KILO_VERIFICATION_TASK.md
+  docs/reports/AUTO_02/phase_f/appendices/source_appendices/docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_KILO_VERIFICATION_TASK.md
+
+ab10e9cc76768280be88b48ed09d57758b8d43abe0309a762e037c3aec406c8d x2
+  docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_SIX_TASK_ACCEPTANCE.md
+  docs/reports/AUTO_02/phase_f/appendices/source_appendices/docs/reports/AUTO_02/phase_f/AUTO_02_PHASE_F_SIX_TASK_ACCEPTANCE.md
+
+99effba2667f7a3d22f5073d741263d94f82626f253acdcf5912807c0bd7bf24 x2
+  docs/reports/AUTO_02/phase_f/CONTROLLED_DEPLOYMENT_SECURITY_BOUNDARIES.md
+  docs/reports/AUTO_02/phase_f/appendices/source_appendices/docs/reports/AUTO_02/phase_f/CONTROLLED_DEPLOYMENT_SECURITY_BOUNDARIES.md
+
+747ad137a3b7618cfd5772bd80f88561d8767d2fa0fb765923c4daa2e2f4957c x2
+  docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_ACCEPTANCE_MATRIX.md
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/appendices/source_appendices/docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_ACCEPTANCE_MATRIX.md
+
+cb19401bb8914e75b9ad208cbf2b49dae3664eea167a2bae3a6f910f226571da x2
+  docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_IMPLEMENTATION_REPORT.md
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/appendices/source_appendices/docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_IMPLEMENTATION_REPORT.md
+
+671fc278f94f5e97635f7935c55227a4a0f0b8dfbd33957798ea1e6be5de9471 x2
+  docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_KILO_VERIFICATION_TASK.md
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/appendices/source_appendices/docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_KILO_VERIFICATION_TASK.md
+
+de147f09bf0f35bc5f55c66b4f37d1c54d85904eccfd29c4bfe8edb054a5d005 x2
+  docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_SITE_STARTUP_REMEDIATION.md
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/appendices/source_appendices/docs/reports/AUTO_02/phase_f/follow_up/AUTO_02_PHASE_F1_SITE_STARTUP_REMEDIATION.md
+
+d7e899084773eb8a8059762c7e3d445b58e669079efddc4ef5dfe34a437dff59 x2
+  docs/reports/AUTO_02/phase_f/follow_up/README_HANDOFF.md
+  docs/reports/AUTO_02/phase_f/follow_up/startup_remediation/appendices/source_appendices/docs/reports/AUTO_02/phase_f/follow_up/README_HANDOFF.md
+
+cf81f6b79a4080108e70db37855f2d4184386396cebec2d0c5820a0b3a76f42f x2
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/tests/integration/phase_f_sitecustomize.py
+  docs/reports/AUTO_02/phase_g/evidence/appendices/tests/integration/phase_f_sitecustomize.py
+
+73643e022ac80bfadc2ded0ad45e422ce951819d4c21ce7a9b4bc92a21e246b4 x2
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/tests/unit/test_phase_g_readiness.py
+  docs/reports/AUTO_02/phase_g/evidence/appendices/tests/unit/test_phase_g_readiness.py
+
+ca7d5d612df23463da1e9da2ab086986c81d8273f83c2a673227a1d38894691d x2
+  docs/reports/AUTO_02/phase_g/appendices/source_appendices/tools/worker/phase_g_readiness.py
+  docs/reports/AUTO_02/phase_g/evidence/appendices/tools/worker/phase_g_readiness.py
+
+cff683e4b25544dcd7d0399e7f5b617af36aa80f675eacfc67dcb42bdce22659 x2
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_incomplete/database_read_only.stdout.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_require_identity/database_read_only.stdout.txt
+
+27bbc75b580e5f23061ca4ce6e8c6027cf474716177d63422bd69a17ae74b7cd x2
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_incomplete/service_identity_read_only.stdout.txt
+  docs/reports/AUTO_02/phase_g/evidence/collector_logs/run_require_identity/service_identity_read_only.stdout.txt
+
+12ce7390a7a6fe86fbb55a370d251dcda897daba8fb332b5650e92085efe3029 x2
+  docs/reports/AUTO_02/phase_g/follow_up/g1_1/appendices/source_appendices/tests/integration/phase_f_sitecustomize.py
+  docs/reports/AUTO_02/phase_g/follow_up/g1_1/evidence/appendices/tests/integration/phase_f_sitecustomize.py
+
+672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf x2
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/pip_check.stdout.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/pip_check.stdout.txt
+
+6be73c4ab36d1bcace17fdc5e6f73f56fdf68c47e5af05ea94068edefede8749 x2
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/sqlite_runtime.stdout.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/sqlite_runtime.stdout.txt
+
+dabbf21daa1dcc1537ee50643cc6470528676c0ecbe17866ad756ba69d8e7bfc x2
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps51/staging_preflight.stdout.txt
+  docs/reports/AUTO_02/phase_g/follow_up/g4_g5_g6/evidence/rehearsal_logs/ps7/staging_preflight.stdout.txt
+
+97dd036e7e22cc5d253dd93c4aff2f61e1e762aafb0932ee6f3fc2b3f4fbc189 x2
+  docs/reports/MILESTONE_7_11/GIT_DB_INTEGRITY.md
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/GIT_DB_INTEGRITY.md
+
+045ca62a4fc99ac78b8bcd39af6f7f2a092e2ae9833b82a21c07737d834b554d x2
+  docs/reports/MILESTONE_7_11/evidence/GIT_DB_INTEGRITY.txt
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/GIT_DB_INTEGRITY.txt
+
+3b0d2e4f50a0867b46845f2f433cf6da5453ad495327b333dc5aa19798981fbd x2
+  docs/reports/MILESTONE_7_11/evidence/SHA256SUMS.txt
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/SHA256SUMS.txt
+
+b53102463786a5a4dccd840a8936bb4f56d72f92960b054982007c580921bcb4 x2
+  docs/reports/MILESTONE_7_11/evidence/baseline.txt
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/baseline.txt
+
+1570781b6f858ae08b3adb0b9c66f856d51e7560777e362f6f825ca74346d8f3 x2
+  docs/reports/MILESTONE_7_11/evidence/restore_drill_result.json
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/restore_drill_result.json
+
+74aa9a8fac7c35e555d38ea7bd1149c5c00f7d3466b62df38ac9c7e17da7f101 x2
+  docs/reports/MILESTONE_7_11_2/evidence/baseline_before.txt
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_07/attachments/baseline_before.txt
+
+756bfd6057da4763e57ea7b958d4cf3a6adbd7fa2c93e09fa57cbc0b14970775 x2
+  docs/reports/TASK_7_10_UI_01_C/evidence/c2_relogin.png
+  docs/reports/TASK_7_10_UI_01_C/evidence/c5_double_nav_sidebar.png
+
+32549af8bfee61ddb1477847ab8b920e6c120daa15a4cb7e6e17093217eea5e1 x2
+  docs/reports/TASK_7_10_UI_01_C/evidence/c3_goto_waited_Statement_of_Applicability.png
+  docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Statement_of_Applicability.png
+
+d793552d4b44358600c18f9e1f2b005b4122077de271225483107574c32c30d9 x2
+  docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Document_Upload.png
+  docs/reports/TASK_7_10_UI_01_C/evidence/c5_soa_authenticated.png
+
+4226f7809a6f6e9fac5af1e2d7c71bb872916a1e7b210bef51b91fdbe96f19c5 x2
+  docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Reports_Export.png
+  docs/reports/TASK_7_10_UI_01_C/evidence/c3_mpa_Risk_Register.png
+
+b12bab589b467c3fffd2e317201bcb1868173511d6d75a871a2d8185699112c8 x2
+  docs/reports/TASK_7_6_1_2_APPENDICES/A1_src_iso_assistant_services_asset_inventory_service.py
+  docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A3_src_iso_assistant_services_asset_inventory_service.py
+
+9938575bad8e85758dee76b622117df75b1f780017e8772e4db472a96a275331 x2
+  docs/reports/TASK_7_6_1_2_APPENDICES/A2_src_iso_assistant_db_models.py
+  docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A6_src_iso_assistant_db_models.py
+
+26e973c26cbd9559d9d008a6a4a9aeb3b2299097fa8bafd9201f1b2f37fa6b76 x2
+  docs/reports/TASK_7_6_1_2_APPENDICES/A3_ui_asset_inventory.py
+  docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A4_ui_asset_inventory.py
+
+910df2e21ad0dacce3e33173ceb40c267ef46e981e322a07e44fa0711d145c9f x2
+  docs/reports/TASK_7_6_1_2_APPENDICES/T2_tests_unit_reports_test_report_snapshot_7_6_1.py
+  docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T3_tests_unit_reports_test_report_snapshot_7_6_1.py
+
+39087748dc1353104af5b15261c06d4d7ecaddbe256e6d77a8f9916e14068e9a x2
+  docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/A2_src_iso_assistant_asset_contracts.py
+  docs/reports/task_7_6_1_1/source_appendices/A2_src_iso_assistant_asset_contracts.py
+
+c4ccb16f8afd234fbb66d7ae0acd97f9c508fc0ef99fd146b01e8882f8587900 x2
+  docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T1_tests_integration_services_test_asset_inventory_service.py
+  docs/reports/task_7_6_1/source_appendices/T1_tests_integration_services_test_asset_inventory_service.py
+
+8abf0cf77acf4223ce57c8b6d2aba5bf8e2fafb1dd7365e0398b21ad28956070 x2
+  docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES/T2_tests_integration_services_test_asset_remediation_service.py
+  docs/reports/task_7_6_1_1/source_appendices/T1_tests_integration_services_test_asset_remediation_service.py
+
+8a8fe6b4050e2dca1c37f6d5710abab920780e103c9317d49aad70f56f11bf57 x2
+  docs/reports/UI_01/evidence/screenshots/01_login_screen.png
+  docs/reports/UI_01/evidence/screenshots/02_login_form_missing.png
+
+4b339453da63b8dae93399eee5a8262564be056d6f5be94308282171436a844b x2
+  docs/reports/UI_02/evidence/screenshots/flow_1_evidence.png
+  docs/reports/UI_02/evidence/screenshots/j2_evidence_page.png
+
+9454d2d472ad43df615ba296b19468254b15048d3c0b9c2d4fbcd743c70e71d4 x2
+  docs/reports/UI_02/evidence/screenshots/j10_completed.png
+  docs/reports/UI_02/evidence/screenshots/j10_final.png
+
+e185a018a5a7cd7baf5f8a435055f18807e3be63bb954330e63675089c85d02d x2
+  docs/reports/UI_02/evidence/screenshots/j2_document_workspace.png
+  docs/reports/UI_02/evidence/screenshots/j2_upload_blocked.png
+
+231509c2b692c64903ed8b0039c817bd727ddd01b3bdcda07e2ecfcc53642811 x2
+  docs/reports/UI_02/evidence/screenshots/j2_final.png
+  docs/reports/UI_02/evidence/screenshots/j2_journey_started.png
+
+2aa9735fb62b03a727c94b415403df35425ebb6a3686d46e01fc0eef0e8ea238 x2
+  docs/reports/UI_02/evidence/screenshots/j7_compliance_assessment_completed.png
+  docs/reports/UI_02/evidence/screenshots/j7_compliance_assessment_final.png
+
+9e70432bce7f2f0e57b8292ab0b3864ed643412540b8f2353616fc262207ceae x2
+  docs/reports/UI_02/evidence/screenshots/j8_human_review_no_controls.png
+  docs/reports/UI_02/evidence/screenshots/j9_no_controls.png
+
+2ca99232b827854ae68bc561217f1ed5b23c9fd81bbde21cf18614e66a2ce7fc x2
+  docs/reports/UI_03/evidence/ui03_20261206_094840/J1/01_landing.png
+  docs/reports/UI_03/evidence/ui03_20261206_094840/J1/01b_password_changed.png
+
+c6917161e97a546ccead310bea63ebda0fad6eb9372c55a4712e0551ed3cac45 x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/a2_migration_drill.log
+  docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION/a2_migration_drill.log
+
+5306b26d1f40a827a517de813031e5ce715de57583c5b30e9d0e9dbe4f1e32cc x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_HANDOFF/artifacts/a4_backup_restore_drill.log
+  docs/reports/milestone_7_12/TASK_7_12_0_A_REMEDIATION/a4_backup_restore_drill.log
+
+630393bbc59a734c032ceb1c188f33a8031f828ba52899649dae3dd9f8d07700 x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/A3_PROVIDER_CONSISTENCY.md
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/A3_PROVIDER_CONSISTENCY.md
+
+475203a3ba6276fe3c23a4d753abd14eb9235844d63f33d1a2ef16d398d0b0e6 x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/A5_PERSISTENCE_REGRESSION.md
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/A5_PERSISTENCE_REGRESSION.md
+
+6144c10ad3e712562263442db12101b07b164f4b372732ca01b9b672d9f964d0 x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/A6_DATABASE_FORENSICS.md
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/A6_DATABASE_FORENSICS.md
+
+8d6e46d406317fadd30946fd32c0f764a5ada489aad1183936cfdb93015b64b6 x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/TASK_7_12_0_A_KILO_04_ARTIFACT_INDEX.md
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/TASK_7_12_0_A_KILO_04_ARTIFACT_INDEX.md
+
+e4ee870cfcbcc771e94833b780dca3f6556cfbfcf48735b9ad56c5c97c58b6da x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/TASK_7_12_0_A_KILO_04_COMPLETION_REPORT.md
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/TASK_7_12_0_A_KILO_04_COMPLETION_REPORT.md
+
+cebb59ef1be9fd3d5fbd9107deb590ed757ea326cec09679e62034396cf1b1ff x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/TASK_7_12_0_A_KILO_04_FULL_DIFF.patch
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/TASK_7_12_0_A_KILO_04_FULL_DIFF.patch
+
+ab6e71778f01de5dd2976feda6933e2c55da2e68510938367ab44519269612d7 x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/logs/focused_pytest.log
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/focused_pytest.log
+
+2f290d45734db1fbb4db0e7878f16c0f83fcbc60c6bbafc14dbcbd763e46cedb x2
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_04/logs/full_suite_pytest.log
+  docs/reports/milestone_7_12/TASK_7_12_0_A_KILO_05/attachments/full_suite_pytest.log
+
+5f9385a1bc146a31cd3846cafca2cac834bc2dcf21d6823a06b42c24d90ec830 x2
+  docs/reports/milestone_7_16/TASK_7_16_2/TASK_7_16_2_FINAL_GIT_STATUS.txt
+  docs/reports/milestone_7_16/TASK_7_16_3/audit_snapshots/TASK_7_16_3_INITIAL_GIT_STATUS.txt
+
+5255fefd493acc54238610c4ebc48984d3eae4543a0fa55fac591df473adf0fa x2
+  docs/reports/milestone_7_8/MILESTONE_7_8_VERIFICATION_STRATEGY.md
+  docs/reports/milestone_7_8/r1_appendices/R1_A5_verification_strategy.md
+
+d6a395dce2b50588071dd42cdf386a96560e29db743e3e5e32fe485482463ad9 x2
+  docs/reports/milestone_7_8/TASK_7_8_1_R1_ARCHITECTURE_DECISIONS.md
+  docs/reports/milestone_7_8/r1_appendices/R1_A6_r1_architecture_decisions.md
+
+1eeb377f9ae0c5e51fce387abf66fb1c2a987f2f705c20092c81571a228b9e0b x2
+  docs/reports/milestone_7_8/TASK_7_8_1_R1_COMPLETION_REPORT.md
+  docs/reports/milestone_7_8/r1_appendices/R1_A7_r1_completion_report.md
+
+d949959f0adb8846e96a5f8d5df6ece153d97106cf88cef96ec6ae40bb1b6012 x2
+  docs/reports/milestone_7_8/audit_appendices/A1_db_models.py
+  docs/reports/milestone_7_8/reconciliation_appendices/REC_A1_db_models.py
+
+a47a344f84c87a4d861f4a81177efff8877f02043f04909d8d0cae54a5b77593 x2
+  docs/reports/milestone_7_8/audit_appendices/B1_git_status.txt
+  docs/reports/milestone_7_8/r1_appendices/B1_git_status.txt
+
+4f6f016c74647321554e16f5ff32b92e898720341ccbbacae020aa3b5476f349 x2
+  docs/reports/milestone_7_8/audit_appendices/B2_git_diffstat.txt
+  docs/reports/milestone_7_8/r1_appendices/B2_git_diffstat.txt
+
+023d66110036224d647d4021e733392a100a314ca7d79d8bf97bd40051819696 x2
+  docs/reports/milestone_7_8/r1_appendices/D2_classification.txt
+  docs/reports/milestone_7_8/reconciliation_appendices/REC_D4_classification.txt
+
+6d74e8b6387312e09cb62e05f44a0ba364e806813cbf136b6826d87d7a317be0 x2
+  docs/reports/milestone_7_8/r1_appendices/R1_A1_project_service.py
+  docs/reports/milestone_7_8/reconciliation_appendices/REC_A3_project_service.py
+
+91409a991475c71d537d8030fb2ea81b60110bfe1ffc852a345b2db75a2347dd x2
+  docs/reports/milestone_7_8/r1_appendices/R1_A2_db_migrations.py
+  docs/reports/milestone_7_8/reconciliation_appendices/REC_A2_db_migrations.py
+
+9ab5cc2b273d5c466fa59e6d5ff198311a21617b9be258a0d20aa76908a41338 x2
+  docs/reports/milestone_7_8/r1_appendices/R1_A3_test_project_service.py
+  docs/reports/milestone_7_8/reconciliation_appendices/REC_A4_test_project_service.py
+
+bee41d8fe03fa1ae4251d17490286c6e45f0840f1bdf20fb2baabfeb47b83f71 x2
+  docs/reports/milestone_7_8/r1_appendices/R1_A4_test_project_integrity.py
+  docs/reports/milestone_7_8/reconciliation_appendices/REC_A5_test_project_integrity.py
+
+b13804851c3174f306b2883824fe801cbb661c3115a99958cb330de5ba694caf x2
+  docs/reports/milestone_7_8/task_7_8_2_appendices/A1_ui_runtime.py
+  docs/reports/milestone_7_8/task_7_8_2_r1/appendices/A1_ui_runtime.py
+
+3446455ee7aee70ec289461ba0eee1127773658c7832471c642afdc7d3b1428e x2
+  docs/reports/milestone_7_8/task_7_8_2_appendices/B2_git_diffstat.txt
+  docs/reports/milestone_7_8/task_7_8_2_r1/baseline_git_diffstat.txt
+
+99ae9df11924eaa6277d986b13f0fae900f4d9eda2b84aee9d76b262aa7c1646 x2
+  docs/reports/milestone_7_8/task_7_8_2_r1/appendices/C2_full_regression.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B1_TASK_7_8_2_R1_full_regression.txt
+
+6de88c6342d34e5bc9ffc191ffd6085281ebbe790f3b2b1f9c59e3d11f687239 x2
+  docs/reports/milestone_7_8/task_7_8_2_r1/appendices/C3_failure_details.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B2_TASK_7_8_2_R1_failure_details.txt
+
+6bb0281a5f77cce62540ca63556a42ee59f4bc0d27f045b2cb39272058589f7d x2
+  docs/reports/milestone_7_8/task_7_8_2_r1/appendices/C4_collect_only.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B3_TASK_7_8_2_R1_collect_only.txt
+
+1ba924cc2f4cd487c07392985fc05c7df943a2920dd4cea0633bb9e8ec159046 x2
+  docs/reports/milestone_7_8/task_7_8_3/appendices/C1_full_regression.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B4_TASK_7_8_3_full_regression.txt
+
+5cfec204ca3902e5a0202eeef65fd03f96639c2ec36b1b3f0a54e92811f26f0a x2
+  docs/reports/milestone_7_8/task_7_8_3/appendices/C2_targeted.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B5_TASK_7_8_3_targeted.txt
+
+774e2429bcb8ed0007b98c261d0492c9c69a8f4b7d2c32e1a103c86430dff54c x2
+  docs/reports/milestone_7_8/task_7_8_3/appendices/C3_apptest.txt
+  docs/reports/milestone_7_8/task_7_8_3_r1/appendices/B6_TASK_7_8_3_apptest.txt
+
+2d481af400e20790a253c9d2cb9522867f97036ab96b2cf4ee9460da5f4c1420 x2
+  docs/reports/milestone_7_8/task_7_8_4/appendices/S1_verification___init__.py
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S1_verification___init__.py
+
+2c3077ec734a7ff929613b1cee575090ebd03ff34241bbbfa6cf696ca1ff603b x2
+  docs/reports/milestone_7_8/task_7_8_4/appendices/S2_verification_status.py
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S2_verification_status.py
+
+c3b3ca62ddc798054d9e9ce4eb3717b526cf768608322227332df37f663547e6 x2
+  docs/reports/milestone_7_8/task_7_8_4/appendices/S3_verification_commands.py
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S3_verification_commands.py
+
+e6b6395c5012ef0c1da4095303bd0d481e1dbbb4b11fbc713cebcb1cf19e1b94 x2
+  docs/reports/milestone_7_8/task_7_8_4/appendices/S7_verification_classifier.py
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S7_verification_classifier.py
+
+23498703e9ced28981b3ce3c99a9bf31d1134b3b277334a63d9771a434e3b6dc x2
+  docs/reports/milestone_7_8/task_7_8_4/appendices/S8_verification_evaluator.py
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/S8_verification_evaluator.py
+
+daefa700047fe9187dea0fbcc6f7a04efb46d71305734b42a1089a9b7d491248 x2
+  docs/reports/milestone_7_8/task_7_8_4/appendices/T4_test_classifier.py
+  docs/reports/milestone_7_8/task_7_8_4_r1/appendices/T4_test_classifier.py
+
+9a6ed2af7b174b6b08ef099286cabb7dfed8ab7f3f01f5e736b8dee6457ff82d x2
+  docs/reports/milestone_7_8/task_7_8_4_r3/T6_ruff.log
+  docs/reports/milestone_7_8/task_7_8_4_r4/F3_ruff.log
+
+4e55edf3050716a20947d39f85eb7ce432127d4171b21598ab5c1ef4dd406e77 x2
+  docs/reports/milestone_7_8/task_7_8_4_r5/BUNDLE_SHA256.txt
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R5_BUNDLE_SHA256.txt
+
+7b718cf34a5b7b06d6841b14a845a11b23f41cd03f24f7e4535277e0a9407ea7 x2
+  docs/reports/milestone_7_8/task_7_8_4_r5/T7_result.txt
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R5_T7_result.txt
+
+e9bed4f5a5ca97de18b338d4f70b49a459746e666ab9fff27bcf3fb052f7346c x2
+  docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_COMPLETE_BUNDLE.md
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R5_COMPLETE_BUNDLE.md
+
+9d779b067cd9f9ad239eb41e40b37342133815686c5f9f56f45e9162a821e094 x2
+  docs/reports/milestone_7_8/task_7_8_4_r5/TASK_7_8_4_R5_REMEDIATION_MANIFEST.txt
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R5_MANIFEST.txt
+
+8f4ff754617552f34ed54d95ae716fc7290085cdf1b4afcdecf56e4a17409a8a x2
+  docs/reports/milestone_7_8/task_7_8_4_r6/BUNDLE_SHA256.txt
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R6_BUNDLE_SHA256.txt
+
+e6fcf14914c28265e3f41f5043e17a93d166f144c0a5a1415b98d354485320d5 x2
+  docs/reports/milestone_7_8/task_7_8_4_r6/T7_result.txt
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R6_T7_result.txt
+
+47e9054b1f6a32eaa3de2b711cd90669dd98509aafe816f4ee5b389c3948a6e1 x2
+  docs/reports/milestone_7_8/task_7_8_4_r6/TASK_7_8_4_R6_COMPLETE_BUNDLE.md
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R6_COMPLETE_BUNDLE.md
+
+206ff06a1018ec713376a7a361443d893d40c6940062824cc0b7829a0d65a5ff x2
+  docs/reports/milestone_7_8/task_7_8_4_r6/TASK_7_8_4_R6_MANIFEST.txt
+  docs/reports/milestone_7_8/task_7_8_4_r6_a/R6_MANIFEST.txt
+
+151e8d9ad5fdb23797e4847ae4eba02e195e9b709a62f779ecbe56eeffd3c67f x2
+  docs/reports/milestone_7_8/task_7_8_4_r7/logs/ruff_check.log
+  docs/reports/milestone_7_8/task_7_8_4_r7/logs/ruff_check_final.log
+
+079adcd6edd81c353a31b8b6c961c482425f8becdee8d20913f3be21f3a73135 x2
+  docs/reports/milestone_7_8/task_7_8_4_r8/T7_verify_package_r8.py
+  docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_verify_package_r8.py
+
+a05ff43b091d4a751343a3623a8179e920f39b2ddb06666ac7a2971c4f92f81e x2
+  docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r5.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r5.log
+
+dd1ac3ba878e382d0fa1edfe1edc347912537973d6be74b5ca219417f1aa58fe x2
+  docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r6.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r6.log
+
+5fe1706b9a97e06c7904025c59f70a74cf8d71ce8f9c56e1e92955b63be0d0f8 x2
+  docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r6a.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r6a.log
+
+4bf14a841a289a37d6126bf1a3683668cae596f131ea17f586858c0b75b496c7 x2
+  docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r7.log
+  docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r7.log
+
+2b8dbe48d0ddc63bd6feccc7a3541a248094e4e115c0ebc4103e42a914ecae41 x2
+  docs/reports/task_7_4_3/source_appendices/A1_soa_implementation_service.py
+  docs/reports/task_7_5_2/source_appendices/A5_soa_implementation_service.py
+
+de2dd7bc52e84614f18aea748a3ace69c0620c68d2bd2ec3076d03a4d5917363 x2
+  docs/reports/task_7_6_2_2_a_appendices/A2_journey_errors.py
+  docs/reports/task_7_6_2_2_appendices/A3_journey_errors.py
+
+a95aa3878cf45d838c8995c907a273a60c87fdef56e3a04b93175915101fddff x2
+  docs/reports/task_7_6_2_2_a_appendices/T1_test_journey_contracts.py
+  docs/reports/task_7_6_2_2_appendices/T1_test_journey_contracts.py
+
+93f5b0ea5b733e2bb1fe768b141378696ad57ae0b3bf5851a164f6d5b7c17794 x2
+  docs/reports/task_7_6_2_2_a_appendices/T2_test_journey_transitions.py
+  docs/reports/task_7_6_2_2_appendices/T2_test_journey_transitions.py

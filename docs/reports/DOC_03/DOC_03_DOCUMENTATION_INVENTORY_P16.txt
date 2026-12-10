@@ -1,0 +1,18 @@
+# DOC-03 inventory part 16 of 16 (rows 2251..2266 of 2266)
+# format: SHA256<TAB>SIZE<TAB>CATEGORY<TAB>DUP_GROUP_MEMBER<TAB>PATH<TAB>TITLE
+ce3411ad49c7e37658170fb6930782a726385ab9307d1325c3540009043dc150	1685	REPORT	-	docs/reports/task_7_6_2_2_b_appendices/D2_j9_risk_gate.diff.md	D2 — J9 Risk Treatment gate (Option B)
+d8cea73ae42b29c6b80e0178a93f12dc718e4feee0eac6fd7898c78b79042615	2112	REPORT	-	docs/reports/task_7_6_2_2_b_appendices/D3_j6_evidence_gate.diff.md	D3 — J6 Evidence Verification completeness
+1266183f61ee8578dad186e2331b4ba6198ef1900b97f8c53168ee1ade81e789	4145	REPORT	-	docs/reports/task_7_6_2_2_b_appendices/D4_j8_human_review.diff.md	D4 — J8 Human Review completeness (and J7 snapshot source)
+b34245775884c13e6155e686bc76d34fb9397249eca06176ef02f005d30e9522	1181	REPORT	-	docs/reports/task_7_6_2_2_b_appendices/T1_regression_tests.diff.md	T1 — Regression tests (new file)
+b0f8976a23249d2f6a773291277cb61379c699ee62bc9ba85e1ed7f5c9794789	811	REPORT	-	docs/reports/task_7_6_2_3_appendices/D1_sidebar.diff.md	D1 — Sidebar navigation entry
+a78b8a55f2b24920c13fac2026fddf3f5f024fbca109a61e2bdc318fac5853b6	817	REPORT	-	docs/reports/task_7_6_2_3_appendices/D2_dispatch.diff.md	D2 — Dispatch branch
+ea4db6fd190ae0a32345645730bd3becf4636857ddc83daec87cbdd65c5cae61	1205	REPORT	-	docs/reports/task_7_6_2_3_appendices/D3_helpers.diff.md	D3 — New helper module (pure, Streamlit-free)
+e43dd8c4e4449696926502d9e6e0ebb86182efaf1717160cc709c3861ef58a1f	1545	REPORT	-	docs/reports/task_7_6_2_3_appendices/D4_workspace.diff.md	D4 — New Stepper page
+de8b0e27f1b56d3fb4a0f959fd8f74686cc96ae65ee7a8b7acb1ef77c383885d	737	REPORT	-	docs/reports/task_7_6_2_3_appendices/T1_tests.diff.md	T1 — Tests
+72e1338c2ed374805edb050037a708a714fd2728cb70ec1779a60106d7057569	2056	REPORT	-	docs/reports/task_7_6_2_4_appendices/D1_project_context.diff.md	D1 — Clear document context on project switch
+6c9fc6bb1d001cce0013be649c808943f03542b0931a7cdeb8a0222954a4fd78	885	REPORT	-	docs/reports/task_7_6_2_4_appendices/D2_start_preselect.diff.md	D2 — Start form preselects incoming document
+7178a2cd05e3ac10aaa11a8a882354612b40be14655bbaaaf4d5132c6232bf3a	895	REPORT	-	docs/reports/task_7_6_2_4_appendices/D3_open_page_context.diff.md	D3 — Open linked page carries document context
+d6b48d10d39e24b04f1187dbc93455ce2053e6ac7df9d4397cb90fd39198ac43	695	REPORT	-	docs/reports/task_7_6_2_4_appendices/D4_helpers.diff.md	D4 — Pure context helpers
+67616cabe40dc0b775db758b2d0c8843c776f233018bdc9b9d56ffba4daef347	563	REPORT	-	docs/reports/task_7_6_2_4_appendices/T1_tests.diff.md	T1 — Tests
+98e0038c54c81a2110395a89015aadd8e926c9b11882add1c3e60aef31a9a28a	2383	REPORT	-	docs/reports/task_7_6_2_5_appendices/D1_orchestrator_fix.md	Appendix D1 — Orchestrator defect fix (J4/J10 completion)
+e8ea156f68c21eda947346d6074b17ac61dccbfb1f4c3d6ed4342e8d6ec844f7	115	EVIDENCE	-	docs/reports/task_7_6_2_5_appendices/T1_acceptance_run.txt	﻿s.............                                                           [100%]

@@ -1,87 +1,57 @@
 # Requirements Traceability
 
-Links requirements → architectural component → implementation → tests → status.
-A requirement is only "Covered" if a test actually exercises it; partial coverage is stated.
+> **Canonical traceability (DOC-03, 2026-12-10).** Links requirements → component → implementation → tests → evidence → status. A requirement is only covered if a test actually exercises it. Status truth: [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md).
 
-> Status legend: `IMPLEMENTED` · `PARTIAL` · `PLANNED` · `NOT VERIFIED`.
-> Verified test counts: see `IMPLEMENTATION_STATUS.md` §6.
+## 1. Phase-level traceability
 
----
+| Phase | Requirement source | Implementation (modules) | Tests / evidence | Status |
+|---|---|---|---|---|
+| 1 | `architecture/PHASE1_SPECIFICATION.md` | `services/document_service.py` (FileValidator, extraction, storage, dedup), `db/models.py` Document | ingestion unit/integration suites; SEC-01 reports (`reports/SEC_01/`) | IMPLEMENTED (residual SEC-01-F05/F06 owner decisions) |
+| 2 | `architecture/PHASE2_SPECIFICATION.md` (§9.3 as-built), `AI_PIPELINE.md`, `MILESTONE_7_AI_PIPELINE.md`, `MILESTONE_7_DATA_AND_TRACEABILITY_MODEL.md` | `DocumentIntelligenceService`, `PassageEvidenceService`, `SemanticAnalysisEngine`/`FindingsService`, `DocumentPipelineService` v1.0 | ARCH-01 reconciliation; M7.1/M7.2 task reports | PARTIALLY IMPLEMENTED (§9.3 gaps) |
+| 3 | `architecture/PHASE3_SPECIFICATION.md` | `ComplianceAssessmentService`, `RiskAssessmentService`, `RiskGovernanceService`, `StatementOfApplicabilityService`, `ControlImplementationService`, `AssessmentReportService(+Export)` | M7.3/M7.4/M7.5 task reports; assessment test suites | IMPLEMENTED WITH LIMITATIONS (methodology decisions open) |
+| 4 | `architecture/PHASE4_SPECIFICATION.md` (DOC-03) | `ui/` (Streamlit pages, navigation, workspace), auth/RBAC services | M7.10 UI-01..04, M7.16 reports; `tests/unit/ui/` | PARTIALLY IMPLEMENTED (browser/Streamlit gaps POST-01/02) |
+| 5 | `architecture/PHASE5_SPECIFICATION.md` (DOC-03), deployment/operations guides | reporting/export services, diagnostics, backup/restore services + CLI | M7.11/7.13/7.14 reports; backup integration suites (38 passed/1 skipped at AUTO-02 closure reproduction) | IMPLEMENTED WITH LIMITATIONS; production GO OWNER ACTION REQUIRED |
+| 6 | `architecture/AUTOMATION_ENGINE_SPECIFICATION.md`, `PHASE6_OVERVIEW.md` | `automation/` core, `services/automation_service.py`, `services/task_queue*.py`, `worker/` | Phase 6 suites; AUTO-01/AUTO-02 reports (110-test regression reproduced at closure) | IMPLEMENTED WITH LIMITATIONS (ops G4–G7 open) |
+| 7 | `architecture/PHASE7_OVERVIEW.md` (index) | M7.x services per milestone | per-milestone reports in `docs/reports/` | IMPLEMENTED WITH LIMITATIONS (per milestone) |
+| 8 | `architecture/PHASE8_PLATFORM_CORE_SPECIFICATION.md`, `architecture/platform/*` | `platform/contracts.py`, `security/authorization_adapter.py`, `tools/architecture/` scanner | M7.12 reports (P0.1.x, P1.2, P2.1, P2.2); `tests/unit/platform/`, `tests/unit/architecture/` | PARTIALLY IMPLEMENTED |
+| 9 | `architecture/PHASE9_SECOND_DOMAIN_SPECIFICATION.md` (DOC-03) | — (no second domain registered) | — | PLANNED |
 
-## 1. Automation Core (Phase 6.1–6.5)
+## 2. Automation core requirements (carried forward, verified families)
 
-| Req ID | Requirement | Component | Implementation | Tests | Status |
-|---|---|---|---|---|---|
-| AC-1 | Task contract (ctx + input→output, metadata) | Contracts | `automation/contracts.py` | `tests/unit/automation/test_task_registry.py` | IMPLEMENTED |
-| AC-2 | Explicit task registry (versioned) | Registry | `automation/registry/task_registry.py` | `tests/unit/automation/test_task_registry.py` | IMPLEMENTED |
-| AC-3 | Workflow definition (DAG, typed mappings) | Workflow models | `automation/workflow/models.py` | `tests/unit/automation/workflow/test_workflow_models.py`, `test_input_mapping.py` | IMPLEMENTED |
-| AC-4 | Deterministic DAG validation (Kahn + lexicographic) | Validator | `automation/workflow/validation.py` | `tests/unit/automation/workflow/test_dag_validation.py` | IMPLEMENTED |
-| AC-5 | Compilation to immutable plan | Compiler | `automation/workflow/compiler.py` | `tests/unit/automation/workflow/test_compiler.py` | IMPLEMENTED |
-| AC-6 | Sequential execution + structured errors | Executor | `automation/execution/sequential_executor.py` | `tests/unit/automation/execution/test_sequential_executor.py` | IMPLEMENTED |
-| AC-7 | Input resolution | Resolver | `automation/execution/input_resolver.py` | `tests/unit/automation/execution/test_input_resolver.py` | IMPLEMENTED |
-| AC-8 | State model + result invariants | State | `automation/execution/state.py` | `tests/unit/automation/execution/test_state.py` | IMPLEMENTED |
-| AC-9 | Observer protocol | Observer | `automation/execution/observer.py` | `tests/unit/automation/execution/test_observer_contracts.py` | IMPLEMENTED |
-| AC-10 | Retry policy acted upon | Executor | `contracts.py` (declared) | none | PLANNED |
-| AC-11 | Async / parallel execution | Executor | — | none | PLANNED |
-| AC-12 | Worker/queue/scheduler | — | — | none | PLANNED |
+| Family | Scope | Status |
+|---|---|---|
+| AC (contracts/registry/compiler/validator/executor/observer) | Phase 6.1–6.5 core | IMPLEMENTED |
+| ISO handlers (ISO-1..6) | ISO 27001 task handlers on neutral contracts | IMPLEMENTED WITH LIMITATIONS (handler depth varies; see PHASE6_OVERVIEW) |
+| LLM (LLM-1..6) | Provider protocol, Ollama prod, deterministic test | IMPLEMENTED WITH LIMITATIONS (OpenAI unwired) |
+| SVC/PER/HIS/CON/REC/UI | Service lifecycle, persistence, history, concurrency, recovery, UI integration (TASK 6.1.8–6.1.14) | IMPLEMENTED WITH LIMITATIONS (sync model; recovery = no-replay policy) |
+| DOM (Phase 1–3 domain) | Ingestion/analysis/assessment basics | Superseded by §1 rows (kept for history) |
 
-## 2. ISO 27001 task handlers (Phase 6.4)
+Detail rows for AC/ISO/LLM/SVC families remain in git history of this file and in `PHASE6_OVERVIEW.md` §2/§8; DOC-03 did not re-audit every row (out of scope, §10 of task).
 
-| Req ID | Requirement | Component | Implementation | Tests | Status |
-|---|---|---|---|---|---|
-| ISO-1 | Document extraction (PDF/DOCX/XLSX) | Task handler | `tasks/iso27001/document_extraction.py` | `tests/unit/automation/tasks/test_document_extraction_handler.py`, `tests/integration/automation/tasks/test_document_extraction_workflow.py` | IMPLEMENTED |
-| ISO-2 | Text preparation (normalization) | Task handler | `.../document_text_preparation.py` | `tests/unit/automation/tasks/test_document_text_preparation_handler.py` | IMPLEMENTED |
-| ISO-3 | Text chunking (overlap + offsets) | Task handler | `.../document_text_chunking.py` | `tests/unit/automation/tasks/test_document_text_chunking_handler.py` | IMPLEMENTED |
-| ISO-4 | Analysis foundation (findings + analyzer protocol) | Handler/protocol | `.../document_analysis.py` | `tests/unit/automation/tasks/test_document_analysis_handler.py` | IMPLEMENTED |
-| ISO-5 | End-to-end ISO workflow | Workflow def | `automation/workflows/iso27001.py` | `tests/integration/automation/test_iso_document_processing_workflow.py` | IMPLEMENTED (PDF fixture caveat) |
-| ISO-6 | Semantic analysis in shipped workflow | Workflow def | excluded by design | — | PLANNED (needs analyzer) |
+## 3. Security requirements (SEC-01)
 
-## 3. LLM layer (Phase 6.5)
+| ID | Requirement | Status |
+|---|---|---|
+| SEC-01-F01..F04 | Ingestion/security fixes (validation, ZIP handling parts, ACL-related code fixes per SEC-01) | IMPLEMENTED (per SEC-01 reports) |
+| SEC-01-F05 | Encryption at rest | OWNER ACTION REQUIRED (unresolved) |
+| SEC-01-F06 | Antivirus / malware scanning depth | OWNER ACTION REQUIRED (heuristic only) |
 
-| Req ID | Requirement | Component | Implementation | Tests | Status |
-|---|---|---|---|---|---|
-| LLM-1 | Provider-agnostic `LLMClient` contract | `llm` pkg | `llm/contracts.py` | `tests/unit/llm/test_contracts.py` | IMPLEMENTED |
-| LLM-2 | Error hierarchy | `llm` pkg | `llm/exceptions.py` | `tests/unit/llm/test_exceptions.py` | IMPLEMENTED |
-| LLM-3 | Deterministic FakeLLMClient | `llm` pkg | `llm/fake.py` | `tests/unit/llm/test_fake.py` | IMPLEMENTED |
-| LLM-4 | OpenAIAdapter (SDK) | `llm` pkg | `llm/openai_adapter.py` | `tests/unit/llm/test_openai_adapter.py`, `tests/integration/llm/test_openai_adapter_integration.py` | IMPLEMENTED (mocked SDK) |
-| LLM-5 | Live OpenAI invocation | `llm` pkg | `llm/openai_adapter.py` | `tests/integration/llm_live/*` (opt-in) | NOT VERIFIED |
-| LLM-6 | Real model-quality evaluation | — | — | FakeLLM regression only | NOT VERIFIED |
+## 4. AUTO-02 traceability
 
-## 4. Service layer, persistence, history, concurrency, recovery, UI (TASK 6.1.8–6.1.14)
+Design authority: `docs/reports/AUTO_01/` (ADR-0009, decisions D-001…D-033 PROPOSED). Implementation evidence: `docs/reports/AUTO_02/final_closure/` (closure report, acceptance matrix ENG-01…OPS-03, owner register OA-01…OA-08, Kilo verification report with reproduced 110 regression / 38+1 backup / Ruff results). Engineering complete; operational items OPS-01…03 = **OWNER ACTION REQUIRED**.
 
-| Req ID | Requirement | Component | Implementation | Tests | Status |
-|---|---|---|---|---|---|
-| SVC-1 | Auth + RBAC + project isolation around Core | Service Layer | `services/automation_service.py` | `tests/unit/test_automation_service.py` | IMPLEMENTED |
-| SVC-2 | Per-task permission enforcement (fail-closed) | Service Layer | `automation_service.py` (`_require_workflow_permissions`) | `tests/unit/test_automation_service.py` | IMPLEMENTED |
-| PER-1 | DB persistence of runs/nodes | Observer | `services/workflow_persistence_observer.py`, `db/models.py` | `tests/unit/test_workflow_persistence.py` | IMPLEMENTED |
-| PER-2 | Transactional run/node/audit | Observer | `workflow_persistence_observer.py` (`_transaction`) | `tests/unit/test_workflow_persistence.py`, `test_security.py` | IMPLEMENTED |
-| PER-3 | Additive schema migration | DB | `db/connection.py` | `tests/unit/test_workflow_recovery_service.py::test_additive_migration_adds_recovery_columns` | IMPLEMENTED |
-| HIS-1 | Authorized history read DTOs | History | `services/workflow_history_service.py` | `tests/unit/test_workflow_history_and_concurrency.py` | IMPLEMENTED |
-| HIS-2 | History filters + pagination | History | `workflow_history_service.py` | `tests/unit/test_workflow_history_and_concurrency.py::test_pagination_and_filters` | IMPLEMENTED |
-| CON-1 | Concurrency isolation (no event leak) | Service Layer | `automation_service.py` (isolated executor) | `test_workflow_history_and_concurrency.py::test_concurrent_*` | IMPLEMENTED |
-| CON-2 | Observer failure isolation | Executor | `sequential_executor.py` (`_notify`) | `test_workflow_history_and_concurrency.py::test_concurrent_observer_failure_isolated` | IMPLEMENTED |
-| REC-1 | Recovery classification (none/active/interrupted/unknown) | Recovery | `services/workflow_recovery_service.py` | `tests/unit/test_workflow_recovery_service.py` | IMPLEMENTED |
-| REC-2 | Idempotent, concurrency-safe reconcile | Recovery | `workflow_recovery_service.py` (conditional UPDATE) | `test_workflow_recovery_service.py::test_concurrent_reconcile_is_safe`, `test_reconcile_persists_and_is_idempotent` | IMPLEMENTED |
-| REC-3 | Recovery never rewrites status / never re-executes | Recovery | `workflow_recovery_service.py` | `test_workflow_recovery_service.py` | IMPLEMENTED |
-| UI-1 | Automation Center (catalog/run/history/detail) | UI + facade | `ui/automation_center.py`, `services/automation_center_service.py` | AppTest shell tests | IMPLEMENTED (browser E2E NOT VERIFIED) |
-| UI-2 | Recovery state surfaced in history | UI | `ui/automation_center.py` (Recovery column/filter) | AppTest-level | IMPLEMENTED (browser NOT VERIFIED) |
+## 5. Phase 8 traceability (reconciled)
 
-## 5. Domain (Phase 1–3)
+Implemented & tested: import-boundary scanner (`tools/architecture/rules.py`, `import_boundary.py`; `tests/unit/architecture/test_import_boundary.py`), neutral contracts (`platform/contracts.py`; `tests/unit/platform/test_contracts.py`), authorization wiring (`security/authorization_adapter.py`; automation service tests). Everything else in §1 Phase 8 row = specified/proposed only (`architecture/platform/PLATFORM_CONTRACTS_AND_EXTENSION_POINTS.md` contracts 1–3, 10–14). Full P0–P4 reconciliation: `PHASE8_PLATFORM_CORE_SPECIFICATION.md` §7.
 
-| Req ID | Requirement | Component | Implementation | Tests | Status |
-|---|---|---|---|---|---|
-| DOM-1 | Secure ingestion (validation, hashing, dedup) | Document service | `services/document_service.py`, `security/file_validator.py` | `test_security.py`, `test_extractors.py` | IMPLEMENTED |
-| DOM-2 | Gap analysis (AI draft vs human) | Gap service | `services/gap_analysis.py` | `test_gap_analysis_service.py` | IMPLEMENTED |
-| DOM-3 | Risk scoring (5×5) | Risk service | `services/risk_service.py` | `test_risk_service.py` | IMPLEMENTED |
-| DOM-4 | SoA 93-control lifecycle | SoA | `soa/service.py` | `test_soa.py` | PARTIAL |
-| DOM-5 | Phase 2 evidence pipeline (DB-backed) | — | spec only | none | PLANNED |
-| DOM-6 | Phase 3 full acceptance suites | services | partial | narrow | PARTIAL |
+## 6. Open traceability gaps (explicit, not hidden)
 
----
+1. Phase 2 §9.3: HUMAN_VERIFIED/verification_scope fidelity + per-analysis lease/heartbeat/recovery (§8 of spec) — PARTIALLY IMPLEMENTED.
+2. Phase 4: POST-01 approval-permission enforcement point; POST-02 navigation direct-access; Streamlit/browser acceptance NOT VERIFIED.
+3. Phase 3: methodological decisions lacking owner approval recorded as decisions, not requirements coverage.
+4. Phase 7.5: no consolidated milestone acceptance report found (task-level only) — milestone status NOT VERIFIED at rollup level.
+5. Phase 8: `tests/unit/contracts/` freeze (roadmap P1.1) does not exist; contract tests live under `tests/unit/platform/`.
 
-## Coverage notes (honest gaps)
-- **AC-10/AC-11/AC-12, ISO-6, DOM-5** are specified but not implemented — no test can cover them.
-- **LLM-5/LLM-6** are NOT VERIFIED (no live API run; FakeLLM only).
-- **UI-1/UI-2** are covered at AppTest level only; full browser E2E is NOT VERIFIED.
-- **ISO-5 / DOM-1** depend on PDF fixtures that fail to parse in this environment (pre-existing).
-- **DOM-4** SoA is partial; full auditor sign-off not exhaustively tested.
+## 7. Maintenance rule
+
+New requirements enter via phase specifications first, then get a row here with concrete test/evidence paths. Status words must match `IMPLEMENTATION_STATUS.md` vocabulary exactly.

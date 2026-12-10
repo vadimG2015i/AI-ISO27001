@@ -1,124 +1,74 @@
-# Master Roadmap
+# Master Roadmap — AI-ISO27001 / Universal Automation Platform
 
-AI-ISO27001 / ISO Assistant — unified roadmap merging the **Automation Engine Specification**
-(milestones 6.0–6.9), the **Phase 6 Technical Overview** (sub-phases 6.1–6.6), and the **actual
-TASK 6.1.x work items** that were executed.
-
-> **Document status:** Reconciled against source and tests.
-> **Rule:** original task/milestone numbers are preserved. Implemented work is separated from target
-> work. Phase 4/5 are **not** invented here (see §6).
+> **Canonical strategic roadmap (DOC-03, 2026-12-10).** Baseline at DOC-03 start: branch `feature/milestone-7-10`, HEAD `54f0f7b4bf301d5a711530329526ecf00b3e50dc`. This document supersedes the historical Phase-6-only roadmap that previously occupied this file (milestones 6.0–6.9 / TASK 6.1.x numbering is preserved in [`architecture/PHASE6_OVERVIEW.md`](architecture/PHASE6_OVERVIEW.md) and `docs/reports/`; the pre-DOC-03 text remains in git history). [`PROJECT_CONTINUATION_ROADMAP.md`](PROJECT_CONTINUATION_ROADMAP.md) is now a historical pointer. Status truth lives in [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md); task decomposition in [`PROJECT_CONTINUATION_BACKLOG.md`](PROJECT_CONTINUATION_BACKLOG.md).
+>
+> **Phase 6 ≠ Platform Migration P0–P4.** Phase 6 is the Automation Engine (milestones 6.x). Platform Migration P0–P4 is Phase 8 work. Executed `TASK 7.12.0-P*` IDs are a third namespace (see Phase 8 spec).
 
 ---
 
-## 1. Sources merged
+## 1. The nine phases (strategic order)
 
-| Source | File | Numbering it contributes |
-|---|---|---|
-| Automation Engine Specification | `docs/architecture/AUTOMATION_ENGINE_SPECIFICATION.md` §20 | Milestones **6.0 – 6.9** (target plan) |
-| Phase 6 Technical Overview | `docs/architecture/PHASE6_OVERVIEW.md` §8 | Sub-phases **6.1 – 6.6** (as-built at time of writing) |
-| Executed work items | this repo's task history | **TASK 6.1.7.3, 6.1.8 – 6.1.16** (and 6.6.1/6.6.2/6.6.3 source-delivery tasks) |
+| # | Phase | Purpose | Exit criteria | Status |
+|---|---|---|---|---|
+| 1 | Secure Document Ingestion | Safe file acceptance, extraction, storage, dedup, audit | Baseline accepted; residual risks owner-accepted | IMPLEMENTED |
+| 2 | Document Understanding & Content Analysis | Classification/normalization/chunking, facts, passage retrieval, provenance, human review | Spec §9.3 gaps closed or formally accepted | PARTIALLY IMPLEMENTED |
+| 3 | ISO 27001 Domain Engine | Catalog/mapping, gap/risk/SoA, approvals, snapshots | Implemented scope verified; methodological decisions recorded | IMPLEMENTED WITH LIMITATIONS |
+| 4 | User Experience & Guided Workflows | Auth/RBAC UI, workspace, guided journeys, human gates, isolation | J-scenarios verified in real Streamlit runtime | PARTIALLY IMPLEMENTED |
+| 5 | Reporting, Deployment & Operational Readiness | Reports/exports, diagnostics, install/upgrade, Backup/Restore, DR, monitoring, gates | Staging acceptance + signed owner GO | IMPLEMENTED WITH LIMITATIONS; production authorization OWNER ACTION REQUIRED |
+| 6 | Universal Automation Engine | Neutral tasks/workflows, registry, compile/execute, observer, history, recovery, authorization | Sync engine accepted; worker operational acceptance signed (G4–G7) | IMPLEMENTED WITH LIMITATIONS |
+| 7 | Product Maturity & ISMS Governance (umbrella M7.1–7.16) | Mature ISO product end-to-end | Per-milestone limitations/owner actions closed | IMPLEMENTED WITH LIMITATIONS (per milestone) |
+| 8 | Universal Platform Core | Core/Domain separation; ISO = first Domain Solution | P0–P4 reconciled complete; 2nd domain connectable without Core change | PARTIALLY IMPLEMENTED |
+| 9 | Second Domain Proof | Prove universality on a real second domain | Domain Solution on unchanged Core; ISO regression pass | PLANNED |
 
-These three schemes use the same "6.x" labels for **different** things. The mapping in §2 removes the
-ambiguity. When in doubt, the **TASK 6.1.x** number is the executed-work identifier.
+After Phase 9: new industries/scenarios are **Domain Packs**, not new phases. Candidate domains are not approved until the owner decides.
 
----
+## 2. Dependencies
 
-## 2. Numbering cross-reference (old → new)
-
-| Spec milestone (SPEC §20) | Phase 6 Overview sub-phase | Executed TASK id(s) | Notes |
-|---|---|---|---|
-| 6.0 Repository & Capability Inventory | (pre-6.1) | (inventory; no single TASK id) | Produced this reconciliation + ADRs |
-| 6.1 Core Contracts & Registry | 6.1 Core Contracts & Task Registry | TASK 6.1.1 – 6.1.6 (contracts/registry/validation/compiler/executor/state) | Core engine |
-| 6.2 Persistence & State Machine | (covered by 6.1.7.x–6.1.11) | TASK 6.1.7.3 (observer design), 6.1.8 (observer integration), 6.1.10 (persistence & audit), 6.1.11 (history) | Persistence + history |
-| 6.3 Sequential Execution Runtime | 6.3 Workflow Execution Engine | TASK 6.1.3/6.1.5 (executor) + 6.1.11 (concurrency isolation) | No worker/queue yet |
-| 6.4 First ISO Task Pack | 6.4 ISO 27001 Integration | TASK 6.1.4 (ISO task handlers) + 6.1.13 (first real ISO workflow) | Extraction→prep→chunk; analysis needs analyzer |
-| 6.5 Automation Center UI | (6.5 in overview = LLM Integration) | TASK 6.1.12 (UI integration) | Overview's "6.5" = LLM; SPEC's 6.5 = UI |
-| 6.6 Schedules & Domain Events | 6.6 Application Runtime & Workflow Integration | TASK 6.1.9 (service layer), 6.1.14 (recovery) | Schedules/events still PLANNED |
-| 6.7 Controlled Parallelism & Advanced Nodes | — | not started | PLANNED |
-| 6.8 External Integrations & Trusted Plugin Packs | — | not started | PLANNED |
-| 6.9 Production Hardening | — | not started | PLANNED |
-| (LLM Integration, overview 6.5) | 6.5 LLM Integration | Phase 6.5 (TASK id not in the confirmed 6.1.8–6.1.16 table) | `llm` pkg, FakeLLM, OpenAIAdapter |
-| (Source delivery) | — | TASK 6.6.1, 6.6.2, 6.6.3 | Source packaging / external input design |
-
-> **Two different "6.5"s exist.** In `PHASE6_OVERVIEW.md`, 6.5 = LLM Integration. In
-> `AUTOMATION_ENGINE_SPECIFICATION.md` §20, 6.5 = Automation Center UI. This table is the
-> disambiguation; both are retained with their original numbers.
-
----
-
-## 3. Implemented (verified in code + tests)
-
-| TASK | Title | Primary files | Tests |
-|---|---|---|---|
-| 6.1.1–6.1.6 | Core contracts, registry, workflow models, validation, compiler, executor, state | `src/iso_assistant/automation/**` | `tests/unit/automation/**` |
-| 6.1.7.3 | Execution state & persistence observer design | root `TASK_6.1.7.3_EXECUTION_STATE_OBSERVER_DESIGN.md` | design doc |
-| 6.1.8 | Execution Lifecycle Observer Integration | `automation/execution/observer.py`, `sequential_executor.py`, `services/workflow_persistence_observer.py` | `tests/unit/automation/execution/test_observer_contracts.py`, `tests/unit/test_workflow_persistence.py` |
-| 6.1.9 | Automation Service Layer | `services/automation_service.py` | `tests/unit/test_automation_service.py` |
-| 6.1.10 | Workflow Persistence & Audit | `services/workflow_persistence_observer.py`, `db/models.py` (runs/nodes), `security/audit_logger.py` | `tests/unit/test_workflow_persistence.py` |
-| 6.1.11 | Workflow History Service & Concurrency Safety | `services/workflow_history_service.py`, `automation_service.py` (isolated executor) | `tests/unit/test_workflow_history_and_concurrency.py` |
-| 6.1.12 | Automation Center UI Integration | `ui/automation_center.py`, `services/automation_center_service.py` | AppTest-level shell tests, `tests/unit/test_automation_center_service.py` |
-| 6.1.13 | First Real ISO Workflow | `automation/workflows/iso27001.py`, `automation/tasks/iso27001/*` | `tests/integration/automation/**`, `tests/unit/automation/tasks/*` |
-| 6.1.14 | Workflow Run Recovery & Persistence Reconciliation | `services/workflow_recovery_service.py`, `db/models.py`, `db/connection.py`, observer | `tests/unit/test_workflow_recovery_service.py` |
-| 6.1.15 | Documentation Reconciliation & Project Roadmap | `docs/*` (status/roadmap/index/traceability/ADR/guides) | n/a (docs) |
-| 6.1.16 | Documentation QA & Repository Cleanup | `docs/*`, `.gitignore` | n/a (docs/cleanup) |
-| Phase 6.5 | LLM Integration (TASK id not in confirmed range) | `src/iso_assistant/llm/*` | `tests/unit/llm/*` |
-| 6.6.1 / 6.6.3 | Source delivery / external input injection | root `TASK_6.6.1_*`, `TASK_6.6.3_*` | source packaging |
-
----
-
-## 4. Target (specified, not implemented)
-
-| Spec milestone | Target outcome | Status |
-|---|---|---|
-| 6.3 (worker runtime) | DB-backed queue, worker CLI, claim/lease/heartbeat/recovery | PLANNED |
-| 6.6 | Persisted schedules, domain events / outbox, dedup, trigger security | PLANNED |
-| 6.7 | Controlled parallelism, branching/fan-in, approval-resume, per-node timeout | PLANNED |
-| 6.8 | Webhooks/connectors (SSRF-safe), trusted plugin packs, external secrets | PLANNED |
-| 6.9 | Load limits, backup/restore, worker supervision, runbooks, release checks | PLANNED |
-| Phase 2 | DB-backed chunk→finding→evidence pipeline with taxonomy | PLANNED (spec only) |
-| Phase 3 | Full gap/risk/SoA acceptance suites | PARTIAL |
-
----
-
-## 5. Dependencies & next major stages
-
-```
-DONE   Core engine (6.1.1–6.1.6)          ─┐
-DONE   Observer integration (6.1.8)        ─┤
-DONE   Service layer (6.1.9)               ─┼─> DONE  Persistence+Audit (6.1.10)
-DONE   Persistence+Audit (6.1.10)          ─┤            │
-DONE   History + concurrency (6.1.11)      ─┘            │
-DONE   UI integration (6.1.12) ──────────────────────────┤
-DONE   First ISO workflow (6.1.13) ──────────────────────┤
-DONE   Recovery (6.1.14) ────────────────────────────────┘
-                                                          ▼
-NEXT   Worker runtime + DB queue (SPEC 6.3)  ── depends on persistence schema (exists)
-NEXT   Schedules & domain events (SPEC 6.6)  ── depends on worker runtime
-LATER  Parallelism / advanced nodes (6.7)    ── depends on worker + state machine
-LATER  External integrations (6.8)           ── depends on stable plugin contracts
-LATER  Production hardening (6.9)            ── depends on all above
+```mermaid
+flowchart LR
+  P1[1 Ingestion] --> P2[2 Understanding]
+  P2 --> P3[3 ISO Domain]
+  P1 --> P4[4 UX]
+  P3 --> P4
+  P3 --> P5[5 Reporting/Ops]
+  P4 --> P5
+  P2 --> P6[6 Automation Engine]
+  P6 --> P8[8 Platform Core]
+  P3 --> P8
+  P8 --> P9[9 Second Domain]
+  P7[7 Umbrella M7.1-7.16] -. matures .- P3
+  P7 -.-> P5
 ```
 
-**Critical path:** the persistence schema and recovery model (done) unblock the worker runtime
-(6.3), which unblocks schedules (6.6) and parallelism (6.7). No worker/queue exists today, so
-schedules and parallel branches cannot be delivered before 6.3.
+Hard gates: Phase 9 must not start before Phase 8 contract stabilization. Production promotion (Phase 5/AUTO-02 G7) requires signed owner GO regardless of phase order.
 
----
+## 3. Execution order (current)
 
-## 6. Open questions for the project owner
+1. **DOC-03 (this consolidation):** one source of truth — README Phase 1–9, this roadmap, `IMPLEMENTATION_STATUS.md`, traceability, disposition & coverage matrices.
+2. **Reconciliation residuals:** Phase 2 §9.3 (HUMAN_VERIFIED/lease semantics), Phase 3 methodological decisions, Phase 4 Streamlit/browser acceptance (incl. known navigation/approval-permission gaps POST-01/02 in `IMPLEMENTATION_STATUS.md`).
+3. **Phase 8 continuation:** reconcile `PLATFORM_MIGRATION_ROADMAP.md` P0–P4 statuses (done in `PHASE8_PLATFORM_CORE_SPECIFICATION.md` §7); stabilize contracts/extension points **before** any module moves; no mass rewrites.
+4. **Owner staging gates:** AUTO-02 G4 (Backup Set + restore drill), G5 (monitoring acceptance), G6 (supervisor/rollback rehearsal), G7 (signed GO/NO-GO).
+5. **Phase 9:** owner selects second domain → register Domain Solution on unchanged Core → cross-domain + regression evidence.
+6. **Domain Packs:** subsequent industries as extension packages.
 
-1. **Phase 4 / Phase 5 are unspecified.** No `PHASE4_*` / `PHASE5_*` files exist. The only Phase 4/5
-   content is the aspirational `README.md` §7. Owner must decide whether to author Phase 4/5 specs or
-   formally fold the existing Streamlit pages into a "Phase 4 (partial)" statement. **Do not assume
-   Phase 4/5 content.**
-2. **"6.5" collision** (LLM vs UI) — confirm the canonical numbering going forward.
-3. **Worker runtime ownership** — is 6.3 (queue/worker) in scope for the next milestone, or is the
-   synchronous Service-Layer execution the accepted terminal state for now?
-4. **Live OpenAI verification** — required before any "LLM quality" claim.
+## 4. What must not be started now
 
----
+- Mass module relocation / service rewrites for Phase 8 before contracts freeze.
+- Second-domain implementation before domain selection decision.
+- Production deployment, scheduler/distributed execution claims, or automatic-retry enablement without their own acceptance gates.
+- New milestone numbers for existing tracks (Phase 7 umbrella uses M7.1–7.16 identities).
 
-## 7. Change log of this roadmap
+## 5. Historical numbering preserved
 
-- Initial unified roadmap created during documentation reconciliation (TASK 6.1.15). Preserves all
-  original SPEC/Overview/TASK numbers; adds the cross-reference in §2.
+| Namespace | Meaning | Where recorded |
+|---|---|---|
+| Milestones 6.0–6.9, sub-phases 6.1–6.6 | Automation Engine target plan & as-built overview | `architecture/AUTOMATION_ENGINE_SPECIFICATION.md`, `architecture/PHASE6_OVERVIEW.md` |
+| TASK 6.1.x / 6.6.x | Executed engine work items | `docs/reports/task_6_*` |
+| Milestones 7.1–7.16 | Phase 7 umbrella product maturation | `architecture/PHASE7_OVERVIEW.md` index |
+| TASK 7.12.0-P0.1.x/P1.2/P2.1/P2.2 | Executed Milestone 7.12 chain (scanner, contracts, authz wiring, closure audit) | `docs/reports/milestone_7_12/` |
+| Platform Migration P0–P4 | **Proposed** Phase 8 workstreams (Workstream F) | `architecture/platform/PLATFORM_MIGRATION_ROADMAP.md` — statuses reconciled in Phase 8 spec §7 |
+| AUTO-01 / AUTO-02 | Queue/worker reliability design & engineering closure | `docs/reports/AUTO_01/`, `docs/reports/AUTO_02/` |
+
+## 6. Change control
+
+Update this roadmap only via a reviewed documentation change that also updates `IMPLEMENTATION_STATUS.md` if any status changes. Historical reports under `docs/reports/` are never rewritten.

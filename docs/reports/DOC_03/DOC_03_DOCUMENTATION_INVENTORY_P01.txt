@@ -1,0 +1,152 @@
+# DOC-03 inventory part 1 of 16 (rows 1..150 of 2266)
+# format: SHA256<TAB>SIZE<TAB>CATEGORY<TAB>DUP_GROUP_MEMBER<TAB>PATH<TAB>TITLE
+f711757543aead39ccebf96ad2406d8667efa32d1238204dad68c2fff8ed1af2	33536	CANONICAL	-	README.md	AI ISO 27001 Compliance Assistant
+fe6f9fe18f742405dcac2ec94c2b7869700c023d421ce5e68bceb62e5a8b30aa	6137	CANONICAL	-	docs/ACCEPTANCE_MATRIX.md	Acceptance Matrix — Milestone 6.4.7
+6f4601e5091d4b012b01f032e9dfb4ce6188c4a54d16bed1c2901107413d3325	3582	CANONICAL	-	docs/CLI_BACKUP_RESTORE.md	Backup & Restore CLI
+1ace5a6f4fb2617a9c55716f93adee7ddb59ad5f8c018d446da81dc58794c795	2260	CANONICAL	-	docs/DATABASE_MIGRATIONS.md	Database Migration Guide
+c619e39a6607307eb61c7a231c064f83973c62c9f151e0e00db6d568efb4a61b	2898	CANONICAL	-	docs/DEPLOYMENT.md	Deployment Guide
+0f0835aa057713e1ef961666d19b97140f50523218ded568e196660dc1d3181f	10238	CANONICAL	-	docs/DOCUMENTATION_INDEX.md	Documentation Index
+08ccee4c445b0c38ec9ff681c1eb60abe6f9355ccc8cd1f4fd5ec237c55d5375	14597	CURRENT_STATUS	-	docs/IMPLEMENTATION_STATUS.md	Implementation Status
+b85913d22ee0cd74742755fafdef23c92c1d6e72171904067f16b7d440d302f7	3880	CANONICAL	-	docs/INSTALLATION.md	Installation Guide
+887c31f93886a7e7f6a563c9f1ddaf95d09779ca76d68e5e353a4793a2da799b	8945	ROADMAP	-	docs/MASTER_ROADMAP.md	Master Roadmap
+c0dd9d9dda4d92fb6a589c572755b0bb5cdd835483afea0068171666e89a26c8	4634	CANONICAL	-	docs/MILESTONE_7_10_ROADMAP.md	Milestone 7.10 — Architecture Consolidation & Contract Hardening
+e2cddf1ec139b623eed15e4d5f7fbc9c79fb5476ff04d1bbd4261c4058f3d656	12537	CANONICAL	-	docs/MILESTONE_7_9_PRODUCT_ROADMAP.md	Milestone 7.9 — ISMS Governance & Continual Improvement Product Roadmap
+7c67643c78aa80aa22e88e8d446a1d93ec5e980c49e0e96b91c13d5cd8d0e96c	14793	CANONICAL	-	docs/MILESTONE_7_PRODUCT_ROADMAP.md	Milestone 7 — Product Roadmap
+f32afb8f668107de145a4a0473b99e53ed3e1dcab4338cf786257205039b5d4f	10903	CANONICAL	-	docs/OPERATIONS_RUNBOOK.md	Operations Runbook
+4b3ee965f7e174a7bca0be7c379a2ff99b4369e18969990f5a644b3a71a2fdbd	36953	ROADMAP	-	docs/PROJECT_CONTINUATION_BACKLOG.md	Project Continuation Backlog — AI-ISO27001
+64ff127313cf3f1857f931db39c7609a2a6555788e53fb7c0ffb9eeaa0673282	49596	HISTORICAL	-	docs/PROJECT_CONTINUATION_ROADMAP.md	Project Continuation Roadmap — AI-ISO27001
+2152ee2c33476441a5c944d541ac096e76b55818d4df61ec3a71dd95b48a2219	2638	CANONICAL	-	docs/RECOVERY.md	Recovery Guide
+5ff45e2e8ab064115d02a869ca17d3121e833dcd5fe08e9bbca5767eb39f4a45	11788	CANONICAL	-	docs/REQUIREMENTS_TRACEABILITY.md	Requirements Traceability
+8f8fc756a921e27edb787c0c5501d76e0d3f4be85a760f1ac85c2dd424109ffe	1181	CANONICAL	-	docs/SUPPORTED_ENVIRONMENTS.md	Supported Environment Matrix
+a4a643b16f3852622e604d4f1b72d56c6b306c8d4b3d1d3951492f42c059d2c5	2469	CANONICAL	-	docs/UPGRADE.md	Upgrade Guide
+dbd99eafda396fe9d742da18891b57d6d49e3b90278fa38a5933f0537dbe2ee2	5158	CANONICAL	-	docs/USER_GUIDE_BACKUP_RESTORE.md	User Guide — Backup & Restore
+eefa535c690098da6f91fbb9ffda5fd04b4db3586108c42c0e9c80a831a03e26	780	SPECIFICATION	-	docs/architecture/AI-ISO27001_System_Architecture_Milestone_6.md	AI-ISO27001 — System Architecture (Milestone 6) — HISTORICAL POINTER
+7afa2b872dfa968cdd9d7a14fec239c2c150375789c775be56121b4ce860e03f	31052	SPECIFICATION	-	docs/architecture/AI_PIPELINE.md	AI-ISO27001 — AI Pipeline Specification
+9ace0247787e79e9f3e23d4a0a1266bb643b85639d189c042c4682351d683dbb	43566	SPECIFICATION	-	docs/architecture/ARCHITECTURE.md	AI-ISO27001 --- System Architecture
+3331f1dd675a1d6cb5dcdbe3888fd90d69ae17413596450b5e566a229797aef0	14514	SPECIFICATION	-	docs/architecture/ASSESSMENT_SNAPSHOT_EXPORT_ARCHITECTURE.md	Assessment Snapshot and Export Architecture
+b1685328e7be08a320281052b7ff7fd99868be1298566e61587d1377d45d62e7	71550	SPECIFICATION	-	docs/architecture/AUTOMATION_ENGINE_SPECIFICATION.md	Universal Automation Engine — Техническая спецификация
+3744b64f7f3fd0beecd1feddfb8f86c6126af6ca807dfb2d8875daafca7fc0ae	34539	SPECIFICATION	-	docs/architecture/BACKUP_RESTORE_ARCHITECTURE.md	Backup, Restore & Recovery Architecture
+49c3a5b82230161ee7eca4232a5893e274d54dc685f78fcaa6d1bc80672eb703	36834	SPECIFICATION	-	docs/architecture/DATABASE.md	Документация базы данных AI-ISO27001
+fc3193dbcdc6b49a7fb0249269aa6e71e7012a5f8a5c22c3268714dc62233e16	4226	SPECIFICATION	-	docs/architecture/DOCUMENT_CLASSIFICATION.md	Document Classification
+9bc0444dcfb4326e439cec760b6edee73fb503a8f70428ae8a5def8911f715cb	4621	SPECIFICATION	-	docs/architecture/MILESTONE_7_10_ARCHITECTURE.md	Milestone 7.10 — Architecture Design
+b82a3c26afe4b9bc8ad6d66b7c49fe9f6f0fb9b63cd8af1d35cb28b405c51e0e	29821	SPECIFICATION	-	docs/architecture/MILESTONE_7_9_ISMS_GOVERNANCE_ARCHITECTURE.md	Milestone 7.9 — ISMS Governance & Continual Improvement Architecture
+ab1c38cea36e073f97c28b56d6b917950a06c2984729bd69bf7a65a170eddc34	11494	SPECIFICATION	-	docs/architecture/MILESTONE_7_AI_PIPELINE.md	Milestone 7 — AI Document Intelligence Pipeline
+a10664b4a11ec398cffef7ccaa00cc94f0d0c05753585e9333b90da53f3fe423	11991	SPECIFICATION	-	docs/architecture/MILESTONE_7_DATA_AND_TRACEABILITY_MODEL.md	Milestone 7 — Data and Traceability Model
+da5b3b6b20df7b3b52f3e8dcd8f71444a7728801fe656b1a2d69b761ac3b0439	17976	SPECIFICATION	-	docs/architecture/MILESTONE_7_TARGET_ARCHITECTURE.md	Milestone 7 — Target Architecture
+e2cd1b1f0fdfc6b93fe5fae1e8adc60ab55147385e89e24ceaba4c08ba0b78e8	13167	SPECIFICATION	-	docs/architecture/PASSAGE_EVIDENCE_SNAPSHOT_PROVENANCE_DESIGN.md	Passage Evidence Snapshot Provenance Design
+6fa538534a4e7fcc3eee9c156cf87c57309e66b01a23a743617d14a882505eee	7652	SPECIFICATION	-	docs/architecture/PASSAGE_EVIDENCE_TRACEABILITY.md	Passage Evidence and Control Traceability
+b4591b0149765aaaf15ef147ddbdf00ec34feb7764748f585bd5d19ce3238cfd	2694	SPECIFICATION	-	docs/architecture/PASSAGE_RETRIEVAL.md	Passage Retrieval
+16ad3f167b8811bcd1d04ea6bc8ce0a27c5ebec83e744c6654cc5c4c87685be4	25261	SPECIFICATION	-	docs/architecture/PHASE1_SPECIFICATION.md	Phase 1 — Secure Document Ingestion
+9f4ebc6ce7747d2e577658bd9249ff9bf73943a853eb2a23c666cc542a847686	50742	SPECIFICATION	-	docs/architecture/PHASE2_SPECIFICATION.md	Спецификация Phase 2: Document Understanding & Content Analysis
+51288bd61edd89598f46f8e6383c9e3c3625a30221fd834ef2a72e62fc6ceb9e	34267	SPECIFICATION	-	docs/architecture/PHASE3_SPECIFICATION.md	Phase 3 — Control Mapping, Gap Analysis, Risk Assessment & SoA
+68f0d996c1dac174624e91a2b51db2e897ed7c79a30247f5678dbb9b5ba1da57	49401	SPECIFICATION	-	docs/architecture/PHASE6_OVERVIEW.md	Phase 6 — Technical Overview
+08d3bc69a6e530759c39c95549a7c964096837b9fad25ac0367211c7e32f19ba	5738	SPECIFICATION	-	docs/architecture/PHASE6_OVERVIEW_R2_VALIDATION_REPORT.md	PHASE6_OVERVIEW.md — R2 Validation Audit Report
+496dc6f66db74851767766b66643e712c8225f5187eee27ce8b317c5192deaac	12817	SPECIFICATION	-	docs/architecture/SECURITY.md	AI-ISO27001 — Security Architecture & Safeguards
+3204053a931bd5c7c45a4fb0691084294281f1a5313fa20c6287a0c71af8456e	33280	SPECIFICATION	-	docs/architecture/TASK_6.6.2_EXTERNAL_INPUT_DESIGN.md	TASK 6.6.2 — External Workflow Input Contract Design
+0728520bb217b593760fd200a2c4f82489e684ed81d38a4afc7620e909b7aa54	7799	SPECIFICATION	-	docs/architecture/TASK_6.6.2_R1_CORRECTION_REPORT.md	TASK 6.6.2-R1 — External Input Design Corrections Report
+ac26aa76bdc4935a4ec50c134ada37a1dc589b8157bcda361d0c278d8fc2c766	1408	SPECIFICATION	-	docs/architecture/TASK_7_10_1_GOVERNANCE_FACADE.md	TASK 7.10.1 — ISMS Governance Facade & Service Boundary
+966239ddc90663569716db6c841367b1bdc385d55a060ef618a178c82fbd0528	2326	SPECIFICATION	-	docs/architecture/TASK_7_10_2_AI_PIPELINE_CONTRACT.md	TASK 7.10.2 — Versioned AI Document Pipeline Contract
+98becfc052f2ed8e2ce6a0a9b865d687aae0eab183d148fa17ab067555b7f978	2028	SPECIFICATION	-	docs/architecture/TASK_7_10_3_WORKFLOW_CONTRACTS.md	TASK 7.10.3 — End-to-End Workflow Contract Suite
+2710b6b6e0d821e08a33eaecf498b5f8ec2492d0abc1a7eeaf2316f8b9312f03	796	SPECIFICATION	-	docs/architecture/TASK_7_10_4_PYDANTIC_V2_CLEANUP.md	TASK 7.10.4 — Pydantic v2 Cleanup
+6a5473986f376d43578c86e59141a9ffbdaa1835320ff0c79b5a3202fc763e58	9523	SPECIFICATION	-	docs/architecture/TASK_7_2_IMPLEMENTATION_PLAN.md	Task 7.2 Implementation Plan
+2bb7da9cd228a7d49d776a31361050e32ff42ac5f5471f8a5487695bc718a1f6	7785	SPECIFICATION	-	docs/architecture/TASK_7_9_1_OBJECTIVES_MEASUREMENT_IMPLEMENTATION.md	TASK 7.9.1 — ISMS Objectives & Measurement Foundation
+024e58f995d9bbc4b76f9d29431d0f05e37a56f349b69c0d072a8ad3e32cc86b	10241	SPECIFICATION	-	docs/architecture/TASK_7_9_2_7_9_5_GOVERNANCE_OPERATIONS_IMPLEMENTATION.md	TASKS 7.9.2–7.9.5 — Governance Operations Implementation
+4dbb2778bfbc2f5e2c996c8c3e7a69830a392228b39350087372468c9afa5119	16900	SPECIFICATION	-	docs/architecture/TESTING.md	AI-ISO27001 — Testing & Quality Assurance Strategy
+675b5bc6d6f598fd63b45a3a1f8bcad681d7392fd2786019f012ed8b1960032f	8793	SPECIFICATION	-	docs/architecture/WORKSPACE_JOURNEY_ARCHITECTURE.md	D2. Workspace Journey Architecture
+469599eabffc1a36c55b9a1d7a21e9c7a442146f131b1b0aefffe1d3f0680f43	7674	SPECIFICATION	-	docs/architecture/WORKSPACE_JOURNEY_CONTRACTS.md	D3. Workspace Journey Contracts
+a38b455e942be484a76c4ac05b6628a264aaf3f0699d32e7efaf4bd27374a3e9	1486	ADR	-	docs/architecture/decisions/0001-python-native-automation-core.md	ADR 0001 — Python-native Automation Core
+aebf932213b0194ee97f0b28f82074b6be07f48f5ed240e167b2790df4e15e3d	1353	ADR	-	docs/architecture/decisions/0002-core-service-layer-separation.md	ADR 0002 — Separation of Core and Service Layer
+cb33043ea336a17fa2227d0e9837a057477651397366dfc091d0ec82d62ff54d	1343	ADR	-	docs/architecture/decisions/0003-rbac-outside-generic-core.md	ADR 0003 — RBAC enforcement outside the generic Core
+2fc01fabc267630cbddf03ea0d00dc99298aa6749f59272a0417847a8a23a33d	1122	ADR	-	docs/architecture/decisions/0004-sequential-execution.md	ADR 0004 — Sequential execution
+b4a159d91cc2368fa528bdbc2a6819aa586353ac21b2ae6ef701d4ee1464887f	1326	ADR	-	docs/architecture/decisions/0005-persistence-observer.md	ADR 0005 — PersistenceObserver write-through
+8e2ac874ffe6683413f5e32cc5532b70ba892ee65f40cbb216509de143294ff6	1135	ADR	-	docs/architecture/decisions/0006-executor-per-run.md	ADR 0006 — A separate executor instance per run
+556294c6dabb2f16548d0e76c791a08978f24c4b60758cfd6e2c30a5024c7a09	1200	ADR	-	docs/architecture/decisions/0007-transactional-persistence-observer.md	ADR 0007 — Transactional persistence observer
+d9d23fe8ba3df6bb9d6300c3f20fad611c049f64b6e94acbf843bb699d4b5b8a	1480	ADR	-	docs/architecture/decisions/0008-observer-error-isolation.md	ADR 0008 — Safe handling of observer errors
+51a28f170d53e627ac11c4094d869faf66d18793f6e8b7412a4ef0c276999030	1656	ADR	-	docs/architecture/decisions/0009-recovery-without-reexecution.md	ADR 0009 — Workflow recovery without automatic re-execution
+131958325a64cb66dc4a74a745f11555d07e5879f70b5e709a2b02e162c723d7	5976	ADR	-	docs/architecture/decisions/ADR-0010-synchronous-automation-runtime.md	ADR-0010 — Retain Synchronous Sequential Automation Runtime
+263f4bdca2ecc92b2a42ddf0a0762a1acc9e785cf167958fb7cf9f121f2c3ca3	1275	ADR	-	docs/architecture/decisions/README.md	Architecture Decision Records (ADRs)
+6ca505aab00bca27a884171c37aed9bb01216fd83ef8f567b840789f5e3fb010	3430	SPECIFICATION	-	docs/architecture/platform/ADR_PROPOSALS.md	ADR Proposals
+87394e6832933d96ca07a560c27ed45c7c8710ff3553861971dd9d309d34dbe1	11373	SPECIFICATION	-	docs/architecture/platform/ARCHITECTURE_AS_IS_ANALYSIS.md	Architecture AS-IS Analysis
+db1556158d75e51cf5ce69345b65f4d53885c04d23e439ebb9f8abaf213009c8	19316	SPECIFICATION	-	docs/architecture/platform/ARCHITECTURE_AS_IS_INVENTORY.md	Architecture AS-IS Inventory
+a1a0f229fc7e8bee43566b5d8ba9cff0be258b1b0ed6b0006d5104846c6fb730	7416	SPECIFICATION	-	docs/architecture/platform/ARCHITECTURE_TO_BE.md	Architecture TO-BE (Target Architecture)
+813727aba9d0ec9ec0464b3c5d421b828db0877c2c35fdf004aabd56bc6bbd53	4596	SPECIFICATION	-	docs/architecture/platform/ARCHITECTURE_VALIDATION_MATRIX.md	Architecture Validation Matrix
+0602adf2c2e15baf96fc1761c73955db55a287c2105a3e19d747118eba75b367	2951	SPECIFICATION	-	docs/architecture/platform/PLATFORM_ARCHITECTURE_RISK_REGISTER.md	Platform Architecture Risk Register
+908807e00686fb05c5d89db9e0e8beec9affad4420dc677cf42400da90eafaa8	11514	SPECIFICATION	-	docs/architecture/platform/PLATFORM_CONTRACTS_AND_EXTENSION_POINTS.md	Platform Contracts and Extension Points
+61ef51cb6bc7cafaddb2da8bd78a4fe8e12b10e61ad4ee9ba4fb36eca3aaf669	9826	SPECIFICATION	-	docs/architecture/platform/PLATFORM_CORE_BOUNDARIES.md	Platform Core Boundaries
+ac0c97c57571906886c0e0689ffb664d52d310217f1b5c1469bde45f4ca514f7	7701	SPECIFICATION	-	docs/architecture/platform/PLATFORM_MIGRATION_ROADMAP.md	Platform Migration Roadmap
+4845d893d8f9d656c2e639d0aadb0528ef097c4973d5954bb674029d76f0b0b0	13659	CANONICAL	-	docs/deployment/BACKUP_RESTORE_POLICY.md	Backup & Recovery Policy
+e9c742043424996cf63bd24a62f5c7c7fd416ec8f8eb183c4629ba4e346b9f92	9162	CANONICAL	-	docs/deployment/CONFIGURATION.md	Configuration Guide
+6c52436ccd736c22dd447c7e6de4856d0ecf193c822ca09c3b1decc4d371abc3	3936	CANONICAL	-	docs/deployment/OPERATIONAL_DIAGNOSTICS.md	Operational Diagnostics
+8cd60ca4b1f946d82184aa078d8f41afa5290f9fde9fb860abd35c534124a56a	2737	CANONICAL	-	docs/guides/AUTOMATION_CENTER_GUIDE.md	Automation Center — User Guide
+bae9f354ac53c78f240fad5ffa11ec9cff4409de8b57bbf85d04e9f33124e6d0	3350	CANONICAL	-	docs/guides/WORKFLOW_EXECUTION.md	Workflow Execution — Guide
+5c458d2d05e0fe0652928f9bfe67f26785c736d3308f493a6470cea7a9bf3c75	3300	CANONICAL	-	docs/guides/WORKFLOW_HISTORY_AND_RECOVERY.md	Workflow History & Recovery — Guide
+e240130bf679e0fd3c2052c16658a78b0c45706eeffe6d550226618b606cbcb3	9000	CANONICAL	-	docs/operations/BACKUP_RESTORE_RUNBOOK.md	Backup & Restore Operations Runbook (Stage 5.3)
+785db9d6f739e3fdae2e0fa3aba34d89e1532be03908d13b98e418b589e35261	11806	REPORT	-	docs/reports/ANALYSIS_01/ANALYSIS_01_ARCHITECTURE_AND_TESTABILITY_REPORT.md	ANALYSIS-01 — Semantic Analysis Pipeline: Architecture & Testability Assessment
+a268725b3f2a7c1c54bb300988333a9002acf7b7ba810bc423939227555132e8	2572	REPORT	-	docs/reports/ANALYSIS_01/ANALYSIS_01_EVIDENCE_INDEX.md	ANALYSIS-01 Evidence Index
+f93bfeddd17891e5e97cf3d0521bc83a0a51952a55b542ae47ad578a345c73e8	3478	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/analysis01_results.json
+304d0612e8085b21ee9f6bf56915d61a263fe35a91dd058d1684dfed6817aa71	4696	REPORT	-	docs/reports/ANALYSIS_01/evidence/architecture/ARCHITECTURE_SOURCE_MAP.md	ANALYSIS-01 Architecture Source Map
+d025199aea7220244026c2b4602e027d7177f9ff2e444467ece096fbbb7d6bd3	2030	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/architecture/architecture.mermaid
+d4a63049af02af7214001896f8737d0719e6c16ac456278e2051dcbe50abddbd	108554	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/01_findings_list.png
+b70eec4beabbb33b27cb533f814d74d82763f816bd4b7a40161cc74364a317c3	124125	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/02_finding_details.png
+6d8a674704d6b81da5f246f18afab6fec25173e5b431202ecfd46fc55f22328c	98646	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/03_status_changed.png
+2d0e5918642126ea4d9f33a6ca71f5e3481f97284b8a66a1ac3181c57b365b39	104593	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/04_status_persisted.png
+01ccfd30ea0cacc6b55574a31aa8db7325274ad95b16d00690cdb5262de02694	124900	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/05_report_generated.png
+44020d1fcd22e070ca32599cdd24f1331c656ca7a74b80d0b091048831e6c26d	129129	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/06_report_generated.png
+c5dfe67dd8269912c77829661d28771cc3fae4ec0c2c38b83a9e1cb0da355188	129126	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/07_report_detail.png
+a26b0db7cf665ecc894ffdbb2932681388fa5283a4de95f6cfeb9ea29e1b2bd5	781	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/browser/phaseD_E_results.json
+f3fb0d45fa2cf44d0aba539900befadde132f6818309ad10894781b3731e6f17	1722	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/integrity.json
+093bbd734d0829c95176525dd3a63033e2e4f53f21c931194517ac69d9b837a5	5095	REPORT	-	docs/reports/ANALYSIS_01/evidence/provider/PROVIDER_CONTRACT_AND_FAILCLOSED.md	ANALYSIS-01 Phase B — Provider Contract & Fail-Closed Behavior
+3c38586b02d09613bc6aa66780e7453468a8d9493a88a47c9a531becff69ea8d	654	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/provider/analysis01_phaseC_result.json
+795ee1a09fbe29cd85f1263d7ef3ed21ddc3d16b98f3721dd6752db55c5ff160	532	EVIDENCE	-	docs/reports/ANALYSIS_01/evidence/tests/pytest_targeted.txt	��. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+84b0473af5f37b96430b08803528b5cbbca6cd5c9b4528cd46f01c089aa6d537	4700	REPORT	-	docs/reports/ANALYSIS_02/ANALYSIS_02_ARCHITECTURE_AND_PROVENANCE.md	ANALYSIS-02 — Architecture & Provenance
+60a71a6af6fe458f4bb916a3858f5fa8d501fc921ae7be1bcf7acc1541523126	4364	REPORT	-	docs/reports/ANALYSIS_02/ANALYSIS_02_COMPLETION_REPORT.md	ANALYSIS-02 — Completion Report
+303d70dc273542296fcf1218277cd37569b9c56d158bd677167e14004a8db96d	2116	REPORT	-	docs/reports/ANALYSIS_02/ANALYSIS_02_EVIDENCE_INDEX.md	ANALYSIS-02 — Evidence Index
+6f28cde1f16774ffe330d2c83b588df8cfbd170f37d9e1f8e4bf7aeaa1097667	3542	REPORT	-	docs/reports/ANALYSIS_02/ANALYSIS_02_SECURITY_VERIFICATION.md	ANALYSIS-02 — Security Verification
+935215d17147ca2f871ebfe926511d92b90713b5a87c9c069b4b81300212c4dd	3873	REPORT	-	docs/reports/ANALYSIS_02/ANALYSIS_02_TEST_RESULTS.md	ANALYSIS-02 — Test Results
+b5cf040bdb1cdba91b5bf94ed626be40a6073cc3a19a90869081ea319e6200f7	2117	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/SHA256_MANIFEST.txt	﻿D491C2193A1A9798F31C699955994D968F825726C1CC73CBAEAF00FD5FF7FEC7  src/iso_assistant/llm/determinist
+ad025b011e9714d45317ee548daf957ea44b7534394e375730200b858b846f7b	127308	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/02_automation_banner.png
+fda37f190bc217a918ad1fd97b26692a66302942c5253696f7dd955c7ec0d0a7	136025	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/03_workflow_run.png
+e16d1888f14f0b963b8262eec63cbf98a8bf7fc76d3ffcfff4f3020e90f12fea	137052	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/04_findings_banner.png
+0c0a444bacd0b7d338b37bd692507d1a0adbfc87d40db7e1a0646bf56e14a7e0	130484	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/05_finding_details.png
+9e83bbd10c23c02a166716eb186f3424a83e7511fe970f2759ada4677391ce11	103572	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/05b_decision_open.png
+7eb8e7a455066597b20d8946dcf9dcbe36858237ed91a65da1ee66786fa5c7d1	105912	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/06_status_changed.png
+5b942558a6e610e8dffec12b000814d8cf9ecde2f5a5145e3c4b498972ed9cc4	136914	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/07_status_persisted.png
+f1be76ab8769c6a54b75360203f2f7d1ac44da8082fe6d0dc11c879ed80d1f8b	90546	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/08_report_banner.png
+786b332552ec614b07c6983e0075f650621117b96d27416243a68df5af62b0f7	129456	EVIDENCE	Y	docs/reports/ANALYSIS_02/evidence/browser/10_report_generated.png
+786b332552ec614b07c6983e0075f650621117b96d27416243a68df5af62b0f7	129456	EVIDENCE	Y	docs/reports/ANALYSIS_02/evidence/browser/11_report_detail.png
+5e83c193797adbb50fbdda714290fb0584977f5f306dcee0e5251b4544f7fea3	1077	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/browser/analysis02_e2e_results.json
+1da8b4a81800653e7c8179dfc60b3bcedf556900b63c7a1fbb2f117e8b3acef2	471	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/db/isolated_db_provenance.json
+d0d7dfe70cc7ceb9217a10c88e85a49c2e761b3fdbb699935e8186b00158e7a0	204	EVIDENCE	-	docs/reports/ANALYSIS_02/evidence/tests/pytest_analysis02.txt	��. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .                                       
+fb2261aced71a70d1a929126a80e9c3552d7d4e1571a51ffb33025c67d291ace	9715	REPORT	-	docs/reports/ANALYSIS_02_AUDIT/ANALYSIS_02_AUDIT_REPORT.md	ANALYSIS-02-AUDIT — Independent Security, Provenance & E2E Verification
+76200fee6de398d017385fefe5ccf551e078351829e013435cecdb03e40a5b2a	12520	EVIDENCE	-	docs/reports/ANALYSIS_02_AUDIT/evidence/git_status_snapshot.txt	﻿ M CHANGELOG.md
+1bf125a6f70f9e003c5668620aed3c81544d4347c1c52276b5ba724d3d62fc5a	296	EVIDENCE	-	docs/reports/ANALYSIS_02_AUDIT/evidence/safety.txt	﻿branch=feature/milestone-7-10
+aa589dda99db5a2cae86eb63cf8be3dc2b8ba783ab70f9b797a834fc2c60b86e	642	EVIDENCE	-	docs/reports/ANALYSIS_02_AUDIT/evidence/test_execution.txt	﻿ANALYSIS-02-AUDIT independent test execution (isolated temp DBs, fresh --basetemp)
+74f91bc0206c2662138d62433407c0fe35d7c2a909d83b1f914198e173783ba1	10827	REPORT	-	docs/reports/ARCH_01/ARCH_01_BOUNDARY_ASSESSMENT.md	TASK 7.10.ARCH-01 Boundary Assessment
+5a1d915fe0d20c9d0de0f6f5298e410cf72e41f79bde5a85cac9ea0084dc3582	10193	REPORT	-	docs/reports/ARCH_01/ARCH_01_CAPABILITY_MATRIX.md	TASK 7.10.ARCH-01 Capability Matrix
+82dc905f6db0b2eba6871d364e0c56c66abba33b34c8cd8e04405e220948129f	4223	REPORT	-	docs/reports/ARCH_01/ARCH_01_COMPLETION_REPORT.md	TASK 7.10.ARCH-01 Completion Report
+f19be13fc02cba704350791924b33ea733daa4c2892bac7940de5034847c8a2c	9575	REPORT	-	docs/reports/ARCH_01/ARCH_01_DEFECT_REGISTER.md	TASK 7.10.ARCH-01 Defect Register
+a71bbe3be690f5c2f72559b1e04c4bb73828674b7c0f0597d1b86149d16c8281	18582	REPORT	-	docs/reports/ARCH_01/ARCH_01_DOMAIN_A_H_SOURCE_INSPECTION.md	TASK 7.10.ARCH-01 Domain A–H Source Inspection
+9c986841c252421365e89c468b4672992ac0cc9d60f63085e4524eacdc7c022a	5100	REPORT	-	docs/reports/ARCH_01/ARCH_01_ENVIRONMENT_AND_DATABASE.md	TASK 7.10.ARCH-01 Environment and Database
+0713b772827392448653381a43d31825db1b15f2137ade54066326d22d706325	3307	REPORT	-	docs/reports/ARCH_01/ARCH_01_EVIDENCE_INDEX.md	TASK 7.10.ARCH-01 Evidence Index
+c4a4fd881c65e745b754be9deda6c83a9685333a3371ccd7aee552d365a95c44	9535	REPORT	-	docs/reports/ARCH_01/ARCH_01_KILO_INDEPENDENT_VERIFICATION_REPORT.md	ARCH-01 KILO INDEPENDENT VERIFICATION REPORT
+3c6e337ce2030307af19379fbb9865a8bbae012a49e0c11da5bdc3c0cfd00373	12509	EVIDENCE	-	docs/reports/ARCH_01/ARCH_01_KILO_REVIEW_PACKAGE.zip
+156074e3b7018a1d957e79106603ef7cf7c701df355ae471247ad08c51f3bc2c	2636	REPORT	-	docs/reports/ARCH_01/ARCH_01_KILO_VERIFICATION_TASK.md	Kilo Independent Verification — ARCH-01 / DOC-02 / SEC-01 / AUTO-01
+af2f8ddcf8f5540cf5584b9a02fb625581309d2b2e41698dd938e3303aa70943	6103	REPORT	-	docs/reports/ARCH_01/ARCH_01_LEGACY_DUPLICATE_ASSESSMENT.md	TASK 7.10.ARCH-01 Legacy & Duplicate Assessment
+d5ad4b258f3f169da631cb7df3061fcb1c0f734cc8b2162576395bc6794611d8	7386	REPORT	-	docs/reports/ARCH_01/ARCH_01_PHASE2_RECONCILIATION.md	TASK 7.10.ARCH-01 Phase 2 Reconciliation
+62dea9e37387700f40f7b40567188896aac7dd4c5a005f9fbe613cf3010f47e1	8732	REPORT	-	docs/reports/ARCH_01/ARCH_01_PHASE3_RECONCILIATION.md	TASK 7.10.ARCH-01 Phase 3 Reconciliation
+27eb860711f885f9522ce73583aa5449de560934bd842a8bcf0633899c67e07c	25247	REPORT	-	docs/reports/ARCH_01/ARCH_01_RECONCILIATION_REPORT.md	ARCH-01 — Phase 2/3 Architecture-to-Code Reconciliation
+2a459c67d6df6843a8c4cea6e8c5bf27f722b2b224aee0e01a5c615810e00a38	10429	REPORT	-	docs/reports/ARCH_01/ARCH_01_SECTION16_DISPOSITION.md	TASK 7.10.ARCH-01 Phase 3 Section 16 Disposition
+0a53b48bc73233084686b936c689024b3cbcb7151c5ba4c2da85a786fcc60ee5	8923	REPORT	-	docs/reports/ARCH_01/ARCH_01_TEST_RESULTS.md	TASK 7.10.ARCH-01 Test Results
+34e390329d9516edfe6f8dcd4f35483bec5c72c72080c9551f97b3cb87a124fa	1172	EVIDENCE	-	docs/reports/ARCH_01/SHA256SUMS.txt	82dc905f6db0b2eba6871d364e0c56c66abba33b34c8cd8e04405e220948129f  ARCH_01_COMPLETION_REPORT.md
+b8deb18f98f81a1b31c90be332b1f88a9f3ac04ebb1572e41bd00dfa8bff9ead	7069	REPORT	-	docs/reports/ARCH_DOC_SEC_AUTO_SELECTIVE_INTEGRATION_REPORT.md	ARCH_DOC_SEC_AUTO — SELECTIVE INTEGRATION REPORT
+47df776618a4395c000037459cc29d6590b7d47a4f0dcdb3752258e142c3363f	11825	REPORT	-	docs/reports/AUTO_01/AUTO_01_ARCHITECTURE_OPTIONS.md	TASK 7.10.AUTO-01 — Architecture Options Comparison
+95b4be0f1f86673116557e8ef51ae5cff119aa04088bbb78536803981b9c008f	17563	REPORT	-	docs/reports/AUTO_01/AUTO_01_COMPLETION_REPORT.md	TASK 7.10.AUTO-01 — Automation Engine Architecture Baseline (Final, REV-01D)
+ddbd80173d16656914d2512ace8d3901fbdbabd6824f4edaf169e357721ba92b	18951	REPORT	-	docs/reports/AUTO_01/AUTO_01_CURRENT_STATE_ASSESSMENT.md	TASK 7.10.AUTO-01 — Current State Assessment
+d7c2994995c330ad5e05b4ead92884fee11e137c744f351abed78b14b7aae6e9	23369	REPORT	-	docs/reports/AUTO_01/AUTO_01_DATA_MODEL.md	TASK 7.10.AUTO-01 — Data Model and Persistence Design
+767ca2b37bcb6b4df15dae1e66dbc915915ede0a79b37c719e0dcfdcc531bfee	54087	REPORT	-	docs/reports/AUTO_01/AUTO_01_DECISION_REGISTER.md	TASK 7.10.AUTO-01 — Decision Register
+adf1b57b886831843c30d27ee83f7fa0a35ce93b33f95967b1302adfe61a73b9	2897	REPORT	-	docs/reports/AUTO_01/AUTO_01_DECISION_REPORT.md	AUTO-01 — Automation Runtime Decision Report
+b905b95328f6fe3ae90b1e8caac8e73b7c5b817f37e05b70ce76f77940086c7b	9135	REPORT	-	docs/reports/AUTO_01/AUTO_01_EVIDENCE_INDEX.md	TASK 7.10.AUTO-01 — Evidence Index (Final Baseline, REV-01D)
+29e24928b964c0ad2a39295cc7a4540c644df0e243499bfa5e6e0adeee77783c	18757	REPORT	-	docs/reports/AUTO_01/AUTO_01_IMPLEMENTATION_ROADMAP.md	TASK 7.10.AUTO-01 — Implementation Roadmap (Final Baseline, REV-01D)
+c22f4173fdcdffb72460841bc446c8d6c705463a3fceadfc162fd0b4f1dc4816	15689	REPORT	-	docs/reports/AUTO_01/AUTO_01_OPEN_QUESTIONS.md	TASK 7.10.AUTO-01 — Open Questions (Consolidated Register, REV-01D)
+77be6a4c91892dbccfee6af2d017a41eb355e535505fb2ef0e2471994e226f54	8622	REPORT	-	docs/reports/AUTO_01/AUTO_01_OQ_503_TIMING_EVIDENCE.md	TASK 7.10.AUTO-01-OWNER-GATE-01 — OQ-503 Representative Timing Evidence
+83fa0ebec6023628f83c048ccceac4b7e31c0caedba8b3775a3c81dbf1e056ad	10345	REPORT	-	docs/reports/AUTO_01/AUTO_01_OWNER_APPROVAL_RECORD.md	TASK 7.10.AUTO-01-OWNER-GATE-01 — Phase A-1 Owner Approval Record
