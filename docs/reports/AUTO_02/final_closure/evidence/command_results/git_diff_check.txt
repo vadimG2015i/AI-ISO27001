@@ -1,0 +1,22 @@
+﻿git : warning: in the working copy of 'src/iso_assistant/services/assessment_report_service.py', CRLF will be replaced 
+by LF the next time Git touches it
+At line:4 char:1408
++ ... \command_results\final_git_status.txt"; git diff --check 2>&1 | Out-F ...
++                                             ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'src/iso_assistant/services/document_service.py', CRLF will be replaced by LF the next 
+time Git touches it
+warning: in the working copy of 'tests/integration/services/test_assessment_report_service.py', CRLF will be replaced 
+by LF the next time Git touches it
+warning: in the working copy of 'tests/unit/test_diagnostics_service.py', CRLF will be replaced by LF the next time 
+Git touches it
+warning: in the working copy of 'ui/auth.py', CRLF will be replaced by LF the next time Git touches it
+README.md:5: trailing whitespace.
++> **As-built documentation snapshot:** 2026-12-09  
+README.md:6: trailing whitespace.
++> **Repository baseline used for this documentation:** `feature/milestone-7-10`, commit `b55bafc29e5e8bea063ea919f7dad20d10c92294`.  
+src/iso_assistant/services/__init__.py:131: trailing whitespace.
++ 
+src/iso_assistant/services/__init__.py:131: new blank line at EOF.

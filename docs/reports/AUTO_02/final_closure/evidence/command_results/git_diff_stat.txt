@@ -1,0 +1,104 @@
+﻿ CHANGELOG.md                                       |   25 +
+ README.md                                          | 1055 +++++++-----
+ TASK_6.1.7.3_EXECUTION_STATE_OBSERVER_DESIGN.md    |  225 ---
+ TASK_6.6.1_SOURCE_DELIVERY.md                      |  840 ----------
+ TASK_6.6.3_SOURCE_PRODUCTION.md                    | 1695 --------------------
+ docs/ACCEPTANCE_MATRIX.md                          |   25 +-
+ docs/DOCUMENTATION_INDEX.md                        |   13 +-
+ docs/IMPLEMENTATION_STATUS.md                      |    6 +-
+ docs/MASTER_ROADMAP.md                             |    5 +-
+ docs/REQUIREMENTS_TRACEABILITY.md                  |   28 +-
+ docs/architecture/ARCHITECTURE.md                  |   36 +-
+ .../AUTOMATION_ENGINE_SPECIFICATION.md             |   18 +
+ docs/architecture/DATABASE.md                      |   35 +-
+ docs/architecture/PHASE1_SPECIFICATION.md          |   23 +-
+ docs/architecture/PHASE2_SPECIFICATION.md          |   25 +-
+ docs/architecture/PHASE3_SPECIFICATION.md          |   57 +-
+ docs/architecture/SECURITY.md                      |   43 +-
+ .../task_6_3_5/screenshots/01_dashboard.png        |  Bin 122150 -> 32197 bytes
+ .../task_6_3_5/screenshots/02_evidence_upload.png  |  Bin 108704 -> 107263 bytes
+ .../task_6_3_5/screenshots/03_workflow_success.png |  Bin 132826 -> 132553 bytes
+ .../task_6_3_5/screenshots/04_run_detail.png       |  Bin 105515 -> 113977 bytes
+ .../task_6_3_5/screenshots/05_finding_review.png   |  Bin 93775 -> 93288 bytes
+ .../task_6_3_5/screenshots/06_report_detail.png    |  Bin 120075 -> 119308 bytes
+ .../task_6_3_5/screenshots/07_report_exports.png   |  Bin 165137 -> 164568 bytes
+ .../task_6_3_5/screenshots/08_risk_created.png     |  Bin 102599 -> 101882 bytes
+ .../task_6_3_5/screenshots/09_risk_accepted.png    |  Bin 84501 -> 83228 bytes
+ .../task_6_3_5/screenshots/10_invalid_login.png    |  Bin 32892 -> 32895 bytes
+ .../screenshots/11_auditor_no_upload.png           |  Bin 81482 -> 80759 bytes
+ .../screenshots/12_auditor_risk_denied.png         |  Bin 87371 -> 86768 bytes
+ .../screenshots/13_invalid_workflow_input.png      |  Bin 118549 -> 117956 bytes
+ .../screenshots/20_persisted_document_selected.png |  Bin 111535 -> 110885 bytes
+ .../screenshots/21_persisted_document_success.png  |  Bin 123234 -> 122783 bytes
+ .../22_persisted_document_run_detail.png           |  Bin 106795 -> 133408 bytes
+ .../screenshots/23_persisted_document_finding.png  |  Bin 104858 -> 117831 bytes
+ .../screenshots/24_persisted_document_report.png   |  Bin 119944 -> 119795 bytes
+ .../screenshots/30_document_workspace.png          |  Bin 108435 -> 112718 bytes
+ .../screenshots/31_workspace_to_finding.png        |  Bin 129421 -> 92746 bytes
+ .../screenshots/32_workspace_to_report.png         |  Bin 141904 -> 97900 bytes
+ .../task_6_3_5/screenshots/33_workspace_to_run.png |  Bin 131626 -> 129183 bytes
+ .../screenshots/40_read_only_workspace.png         |  Bin 100834 -> 104589 bytes
+ pyproject.toml                                     |    1 +
+ src/iso_assistant/analysis/analyzer_adapter.py     |   12 +
+ src/iso_assistant/analysis/contracts.py            |   46 +
+ src/iso_assistant/analysis/engine.py               |   32 +
+ src/iso_assistant/analysis/persistence.py          |    2 +
+ src/iso_assistant/automation/execution/observer.py |    3 +-
+ .../automation/tasks/iso27001/document_analysis.py |   47 +-
+ src/iso_assistant/config.py                        |   80 +
+ src/iso_assistant/constants.py                     |   23 +
+ src/iso_assistant/db/migrations.py                 |   67 +-
+ src/iso_assistant/db/models.py                     |   86 +
+ src/iso_assistant/journey/contracts.py             |    1 +
+ src/iso_assistant/llm/contracts.py                 |    4 +
+ src/iso_assistant/llm/ollama_adapter.py            |   53 +-
+ src/iso_assistant/reports/contracts.py             |    5 +
+ src/iso_assistant/runtime/composition.py           |  163 +-
+ src/iso_assistant/security/file_validator.py       |  169 +-
+ src/iso_assistant/services/__init__.py             |   27 +-
+ .../services/assessment_report_service.py          |   13 +
+ .../services/automation_center_service.py          |   43 +-
+ src/iso_assistant/services/automation_service.py   |  343 +++-
+ src/iso_assistant/services/diagnostics_service.py  |   95 +-
+ src/iso_assistant/services/document_service.py     |  114 ++
+ .../services/journey_orchestrator_service.py       |   81 +-
+ .../services/workflow_persistence_observer.py      |   11 +-
+ .../test_iso_document_processing_workflow.py       |   12 +-
+ .../browser/test_streamlit_browser_smoke.py        |   37 +
+ .../browser/test_task_6_3_5_browser_journeys.py    |   33 +-
+ .../compliance_workspace/_journey_fixtures.py      |   21 +-
+ .../compliance_workspace/test_full_journey.py      |   16 +-
+ .../test_journey_human_gates.py                    |   53 +-
+ .../services/test_assessment_report_service.py     |    1 +
+ .../services/test_findings_persistence.py          |   52 +-
+ .../services/test_journey_orchestrator_service.py  |   57 +-
+ .../services/test_journey_stage_integrity.py       |   28 +-
+ tests/integration/ui/test_navigation_ui.py         |    6 +-
+ .../ui/test_project_switch_isolation_apptest.py    |    6 +
+ tests/unit/llm/test_ollama_adapter.py              |    9 +
+ tests/unit/runtime/test_default_analyzer.py        |    7 +
+ tests/unit/test_automation_center_service.py       |   19 +-
+ tests/unit/test_automation_service.py              |   26 +-
+ tests/unit/test_diagnostics_service.py             |    9 +
+ tests/unit/test_migrations.py                      |    2 +-
+ tests/unit/test_security.py                        |   71 +
+ tests/unit/ui/test_context.py                      |   32 +
+ tests/unit/ui/test_context_isolation.py            |  273 +++-
+ tests/unit/ui/test_navigation_targets.py           |  103 ++
+ ui/app.py                                          |    7 +-
+ ui/assessment_reports.py                           |   17 +
+ ui/auth.py                                         |  157 +-
+ ui/automation_center.py                            |   11 +
+ ui/compliance_workspace.py                         |  148 +-
+ ui/context.py                                      |   63 +-
+ ui/document_workspace.py                           |    8 +
+ ui/evidence.py                                     |    6 +-
+ ui/findings_review.py                              |   34 +
+ ui/navigation.py                                   |  204 ++-
+ "ui/pages/1_\360\237\223\201_Document_Upload.py"   |   23 -
+ "ui/pages/2_\360\237\223\212_Gap_Analysis.py"      |   28 -
+ ..._\360\237\233\241\357\270\217_Risk_Register.py" |   28 -
+ ...\360\237\223\213_Statement_of_Applicability.py" |  188 ---
+ "ui/pages/5_\360\237\223\221_Reports_Export.py"    |   28 -
+ "ui/pages/6_\342\232\231\357\270\217_Settings.py"  |   33 -
+ 103 files changed, 3531 insertions(+), 4000 deletions(-)

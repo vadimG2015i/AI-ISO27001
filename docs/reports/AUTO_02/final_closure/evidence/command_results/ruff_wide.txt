@@ -1,0 +1,56 @@
+﻿BLE001 Do not catch blind exception: `Exception`
+   --> src\iso_assistant\services\automation_service.py:545:16
+    |
+543 |             )
+544 |             db.commit()
+545 |         except Exception as exc:
+    |                ^^^^^^^^^
+546 |             db.rollback()
+547 |             logger.warning(
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> src\iso_assistant\worker\runtime.py:195:20
+    |
+193 |                 logger.error("Worker stopped because service identity validation failed.")
+194 |                 raise
+195 |             except Exception as exc:  # safe operational category only
+    |                    ^^^^^^^^^
+196 |                 logger.error(
+197 |                     "Worker poll failed worker_id=%s error_type=%s",
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> src\iso_assistant\worker\runtime.py:232:20
+    |
+230 |                         lease_ttl_seconds=self._config.worker_lease_ttl_seconds,
+231 |                     )
+232 |             except Exception as exc:  # do not leak session or SQL details
+    |                    ^^^^^^^^^
+233 |                 lease_lost.set()
+234 |                 logger.error(
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> src\iso_assistant\worker\runtime.py:399:16
+    |
+397 |                     result.state.status.value,
+398 |                 )
+399 |         except Exception as exc:  # avoid leaking inputs, paths or exception messages
+    |                ^^^^^^^^^
+400 |             if not started and project_id is not None and generation is not None:
+401 |                 try:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> src\iso_assistant\worker\runtime.py:413:24
+    |
+411 |                             error_type=type(exc).__name__,
+412 |                         )
+413 |                 except Exception as finalize_exc:
+    |                        ^^^^^^^^^
+414 |                     logger.error(
+415 |                         "Worker preflight could not finalize claim worker_id=%s queue_id=%s error_type=%s",
+    |
+
+Found 5 errors.

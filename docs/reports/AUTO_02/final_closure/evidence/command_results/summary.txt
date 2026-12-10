@@ -1,0 +1,6 @@
+﻿closure ZIP 12ED436E manifest 6/6 patch 4 docs applied once byte-identical
+live spot hashes monitor E535CCE8 / G61 zip 11FF6E5B / G456 patch 6BB2303D all match package claims
+py_compile 0; focused 32 passed (19 G456 + 12 G + 1 F1-hook); backup 38 passed 1 skipped; regression 110 passed
+ruff targeted All checks passed 0; wide exactly 5 BLE001
+PS5.1 parse 0 (8 scripts); PS7 parse 0 (8 scripts)
+no worker/db/backup/restore/service/production action

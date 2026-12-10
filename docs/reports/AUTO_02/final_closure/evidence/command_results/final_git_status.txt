@@ -1,0 +1,328 @@
+﻿ M CHANGELOG.md
+ M README.md
+ D TASK_6.1.7.3_EXECUTION_STATE_OBSERVER_DESIGN.md
+ D TASK_6.6.1_SOURCE_DELIVERY.md
+ D TASK_6.6.3_SOURCE_PRODUCTION.md
+ M docs/ACCEPTANCE_MATRIX.md
+ M docs/DOCUMENTATION_INDEX.md
+ M docs/IMPLEMENTATION_STATUS.md
+ M docs/MASTER_ROADMAP.md
+ M docs/REQUIREMENTS_TRACEABILITY.md
+ M docs/architecture/ARCHITECTURE.md
+ M docs/architecture/AUTOMATION_ENGINE_SPECIFICATION.md
+ M docs/architecture/DATABASE.md
+ M docs/architecture/PHASE1_SPECIFICATION.md
+ M docs/architecture/PHASE2_SPECIFICATION.md
+ M docs/architecture/PHASE3_SPECIFICATION.md
+ M docs/architecture/SECURITY.md
+ M docs/reports/task_6_3_5/screenshots/01_dashboard.png
+ M docs/reports/task_6_3_5/screenshots/02_evidence_upload.png
+ M docs/reports/task_6_3_5/screenshots/03_workflow_success.png
+ M docs/reports/task_6_3_5/screenshots/04_run_detail.png
+ M docs/reports/task_6_3_5/screenshots/05_finding_review.png
+ M docs/reports/task_6_3_5/screenshots/06_report_detail.png
+ M docs/reports/task_6_3_5/screenshots/07_report_exports.png
+ M docs/reports/task_6_3_5/screenshots/08_risk_created.png
+ M docs/reports/task_6_3_5/screenshots/09_risk_accepted.png
+ M docs/reports/task_6_3_5/screenshots/10_invalid_login.png
+ M docs/reports/task_6_3_5/screenshots/11_auditor_no_upload.png
+ M docs/reports/task_6_3_5/screenshots/12_auditor_risk_denied.png
+ M docs/reports/task_6_3_5/screenshots/13_invalid_workflow_input.png
+ M docs/reports/task_6_3_5/screenshots/20_persisted_document_selected.png
+ M docs/reports/task_6_3_5/screenshots/21_persisted_document_success.png
+ M docs/reports/task_6_3_5/screenshots/22_persisted_document_run_detail.png
+ M docs/reports/task_6_3_5/screenshots/23_persisted_document_finding.png
+ M docs/reports/task_6_3_5/screenshots/24_persisted_document_report.png
+ M docs/reports/task_6_3_5/screenshots/30_document_workspace.png
+ M docs/reports/task_6_3_5/screenshots/31_workspace_to_finding.png
+ M docs/reports/task_6_3_5/screenshots/32_workspace_to_report.png
+ M docs/reports/task_6_3_5/screenshots/33_workspace_to_run.png
+ M docs/reports/task_6_3_5/screenshots/40_read_only_workspace.png
+ M pyproject.toml
+ M src/iso_assistant/analysis/analyzer_adapter.py
+ M src/iso_assistant/analysis/contracts.py
+ M src/iso_assistant/analysis/engine.py
+ M src/iso_assistant/analysis/persistence.py
+ M src/iso_assistant/automation/execution/observer.py
+ M src/iso_assistant/automation/tasks/iso27001/document_analysis.py
+ M src/iso_assistant/config.py
+ M src/iso_assistant/constants.py
+ M src/iso_assistant/db/migrations.py
+ M src/iso_assistant/db/models.py
+ M src/iso_assistant/journey/contracts.py
+ M src/iso_assistant/llm/contracts.py
+ M src/iso_assistant/llm/ollama_adapter.py
+ M src/iso_assistant/reports/contracts.py
+ M src/iso_assistant/runtime/composition.py
+ M src/iso_assistant/security/file_validator.py
+ M src/iso_assistant/services/__init__.py
+ M src/iso_assistant/services/assessment_report_service.py
+ M src/iso_assistant/services/automation_center_service.py
+ M src/iso_assistant/services/automation_service.py
+ M src/iso_assistant/services/diagnostics_service.py
+ M src/iso_assistant/services/document_service.py
+ M src/iso_assistant/services/journey_orchestrator_service.py
+ M src/iso_assistant/services/workflow_persistence_observer.py
+ M tests/integration/automation/test_iso_document_processing_workflow.py
+ M tests/integration/browser/test_streamlit_browser_smoke.py
+ M tests/integration/browser/test_task_6_3_5_browser_journeys.py
+ M tests/integration/compliance_workspace/_journey_fixtures.py
+ M tests/integration/compliance_workspace/test_full_journey.py
+ M tests/integration/compliance_workspace/test_journey_human_gates.py
+ M tests/integration/services/test_assessment_report_service.py
+ M tests/integration/services/test_findings_persistence.py
+ M tests/integration/services/test_journey_orchestrator_service.py
+ M tests/integration/services/test_journey_stage_integrity.py
+ M tests/integration/ui/test_navigation_ui.py
+ M tests/integration/ui/test_project_switch_isolation_apptest.py
+ M tests/unit/llm/test_ollama_adapter.py
+ M tests/unit/runtime/test_default_analyzer.py
+ M tests/unit/test_automation_center_service.py
+ M tests/unit/test_automation_service.py
+ M tests/unit/test_diagnostics_service.py
+ M tests/unit/test_migrations.py
+ M tests/unit/test_security.py
+ M tests/unit/ui/test_context.py
+ M tests/unit/ui/test_context_isolation.py
+ M tests/unit/ui/test_navigation_targets.py
+ M ui/app.py
+ M ui/assessment_reports.py
+ M ui/auth.py
+ M ui/automation_center.py
+ M ui/compliance_workspace.py
+ M ui/context.py
+ M ui/document_workspace.py
+ M ui/evidence.py
+ M ui/findings_review.py
+ M ui/navigation.py
+ D "ui/pages/1_\360\237\223\201_Document_Upload.py"
+ D "ui/pages/2_\360\237\223\212_Gap_Analysis.py"
+ D "ui/pages/3_\360\237\233\241\357\270\217_Risk_Register.py"
+ D "ui/pages/4_\360\237\223\213_Statement_of_Applicability.py"
+ D "ui/pages/5_\360\237\223\221_Reports_Export.py"
+ D "ui/pages/6_\342\232\231\357\270\217_Settings.py"
+?? ARCH_DOC_SEC_AUTO_IMPLEMENTATION.patch
+?? AUTO_02_FINAL_CLOSURE_DELIVERY.zip
+?? AUTO_02_PHASE_A1_IMPLEMENTATION.patch
+?? AUTO_02_PHASE_B_HANDOFF.zip
+?? AUTO_02_PHASE_B_IMPLEMENTATION.patch
+?? AUTO_02_PHASE_C1_4_RUFF_CLEANUP_DELIVERY.zip
+?? AUTO_02_PHASE_C1_QA_RUNTIME_REMEDIATION_DELIVERY.zip
+?? AUTO_02_PHASE_C_DECISION_PACKAGE.zip
+?? AUTO_02_PHASE_C_DELIVERY.zip
+?? AUTO_02_PHASE_C_IMPLEMENTATION.patch
+?? AUTO_02_PHASE_D_RUNTIME_PROVISIONING_DELIVERY.zip
+?? AUTO_02_PHASE_E_DELIVERY.zip
+?? AUTO_02_PHASE_F1_SITE_STARTUP_REMEDIATION.md
+?? AUTO_02_PHASE_F1_STARTUP_REMEDIATION_DELIVERY.zip
+?? AUTO_02_PHASE_F_DELIVERY.zip
+?? AUTO_02_PHASE_G1_1_RUFF_CLEANUP_DELIVERY.zip
+?? AUTO_02_PHASE_G456_IMPLEMENTATION.patch
+?? AUTO_02_PHASE_G61_DELIVERY.zip
+?? AUTO_02_PHASE_G_DELIVERY.zip
+?? MILESTONE_7_10_UI_03_IMPLEMENTATION.patch
+?? TASK_7_12_0_INITIAL_IMPLEMENTATION.patch
+?? docs/PROJECT_CONTINUATION_BACKLOG.md
+?? docs/PROJECT_CONTINUATION_ROADMAP.md
+?? docs/architecture/decisions/ADR-0010-synchronous-automation-runtime.md
+?? docs/architecture/platform/
+?? docs/reports/ANALYSIS_01/
+?? docs/reports/ANALYSIS_02/
+?? docs/reports/ANALYSIS_02_AUDIT/
+?? docs/reports/ARCH_01/
+?? docs/reports/ARCH_DOC_SEC_AUTO_SELECTIVE_INTEGRATION_REPORT.md
+?? docs/reports/AUTO_01/
+?? docs/reports/AUTO_02/
+?? docs/reports/DELIVERY_ARCH_DOC_SEC_AUTO/
+?? docs/reports/DOC_01/
+?? docs/reports/DOC_02/
+?? docs/reports/MILESTONE_7_11/
+?? docs/reports/MILESTONE_7_11_2/
+?? docs/reports/README_01_INDEPENDENT_VERIFICATION_REPORT.md
+?? docs/reports/README_02_COMPLETION_REPORT.md
+?? docs/reports/README_03_FINAL_VERIFICATION_REPORT.md
+?? docs/reports/README_COMPLETE_RECONCILIATION_REPORT.md
+?? docs/reports/README_FINAL_REWRITE_REPORT.md
+?? docs/reports/README_FULL_VERSION_HISTORY_REPORT.md
+?? docs/reports/SEC_01/
+?? docs/reports/TASK_7_10_G_APPENDIX_A_committed_files.md
+?? docs/reports/TASK_7_10_G_APPENDIX_B_excluded_files.md
+?? docs/reports/TASK_7_10_G_FULL_REPOSITORY_COMMIT_REPORT.md
+?? docs/reports/TASK_7_10_G_SHA256_MANIFEST.txt
+?? docs/reports/TASK_7_10_H_GITHUB_PUBLISH_REPORT.md
+?? docs/reports/TASK_7_10_H_SHA256_MANIFEST.txt
+?? docs/reports/TASK_7_10_UI_01/
+?? docs/reports/TASK_7_10_UI_01_C/
+?? docs/reports/TASK_7_10_UI_01_C_R/
+?? docs/reports/TASK_7_10_UI_01_R/
+?? docs/reports/TASK_7_10_UI_03/
+?? docs/reports/TASK_7_10_UI_03_A/
+?? docs/reports/TASK_7_10_UI_03_IMPLEMENTATION/
+?? docs/reports/TASK_7_10_UI_03_V_KILO_RECOVERY_COMPLETION_REPORT.md
+?? docs/reports/TASK_7_10_UI_03_V_KILO_SHA256_MANIFEST.txt
+?? docs/reports/TASK_7_6_CONSOLIDATED_APPENDICES.zip
+?? docs/reports/TEST_01_VERIFICATION_BASELINE_REPORT.md
+?? docs/reports/TEST_02/
+?? docs/reports/UI_03/
+?? docs/reports/UI_04/
+?? docs/reports/milestone_7_12/
+?? docs/reports/milestone_7_13/
+?? docs/reports/milestone_7_14/
+?? docs/reports/milestone_7_15/
+?? docs/reports/milestone_7_16/TASK_7_16_1/
+?? docs/reports/milestone_7_16/TASK_7_16_2/
+?? docs/reports/milestone_7_16/TASK_7_16_3/
+?? docs/reports/milestone_7_16/TASK_7_16_4/
+?? docs/reports/milestone_7_16/TASK_7_16_4_1/
+?? docs/reports/milestone_7_16/TASK_7_16_4_1_CONTINUE/
+?? docs/reports/milestone_7_16/TASK_7_16_4_1_FINAL_ACCEPTANCE/
+?? docs/reports/milestone_7_16/TASK_7_16_4_1_REPORT/
+?? docs/reports/milestone_7_16/TASK_7_16_5/
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/C1_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/C3_targeted.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/C7_full_regression.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G1_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G2_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G6_ruff_full_after_concise.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G6_ruff_full_before.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G6_ruff_full_before_concise.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G7_ui.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G8_browser.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r1/G9_http.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/FULL_REGRESSION.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G1_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G2_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G3_migration.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G4_integrity.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G5_diff_check.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_AFTER.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_RUFF_SETTINGS.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G6_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G7_ui.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G8_browser.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/G9_http.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/GATES_G1_G9.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/PYTHON311_PARSE.log
+?? docs/reports/milestone_7_8/task_7_8_4_closure_r2/TARGETED_TESTS.log
+?? docs/reports/milestone_7_8/task_7_8_4_r3/T2_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r3/T3_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r3/T4_full.log
+?? docs/reports/milestone_7_8/task_7_8_4_r3/T5_diffcheck.log
+?? docs/reports/milestone_7_8/task_7_8_4_r3/T6_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4/F1_targeted.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4/F2_full.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4/F2_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4/F2_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4/F3_diffcheck.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4/F3_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T1_targeted.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T2_full.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T2_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T2_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T3_diffcheck.log
+?? docs/reports/milestone_7_8/task_7_8_4_r4_remediation/T3_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_r5/T1_targeted.log
+?? docs/reports/milestone_7_8/task_7_8_4_r5/T2_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r5/T3_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r5/T4_full.log
+?? docs/reports/milestone_7_8/task_7_8_4_r5/T5_diffcheck.log
+?? docs/reports/milestone_7_8/task_7_8_4_r5/T6_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T1_targeted.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T2_capabilities.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T3_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T4_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T5_full.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T6_diffcheck.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T7_r5.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T8_negative.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6/T9_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T10_actual_r5.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T1_verifier.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T2_verification_package.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T3_capabilities.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T4_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T5_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T6_full_regression.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T7_diff_check.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T8_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_r6_a/T9_actual_r6.log
+?? docs/reports/milestone_7_8/task_7_8_4_r7/logs/
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T1_targeted.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T2_r8_verifier.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T3_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T4_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T5_full.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T6_diffcheck.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r5.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r6.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r6a.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r7.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T7_r8r1.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T8_negative.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r1/T9_ruff.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T1_r8_r2.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T2_existing_r8.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T3_unit.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T4_integration.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T5_full.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T6_diffcheck.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r5.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r6.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r6a.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r7.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T7_r8r2.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T8_changed_files.log
+?? docs/reports/milestone_7_8/task_7_8_4_r8_r2/T8_ruff.log
+?? docs/reports/task_6_3_5/screenshots/failure_document_workspace.png
+?? docs/reports/task_6_3_5/streamlit_debug.log
+?? docs/reports/task_7_6_1/source_appendices.zip
+?? pyproject.zip
+?? src/iso_assistant/automation/src.zip
+?? src/iso_assistant/db/migrations.py.pre_7_9_20261204_162323.bak
+?? src/iso_assistant/db/migrations.py.pre_registry_fix_20261204_162712.bak
+?? src/iso_assistant/db/migrations.py.pre_reorder_20261204_162601.bak
+?? src/iso_assistant/db/models.py.pre_7_9_20261204_161639.bak
+?? src/iso_assistant/evaluation/
+?? src/iso_assistant/llm/deterministic.py
+?? src/iso_assistant/llm/provider_identity.py
+?? src/iso_assistant/pilot_evidence/
+?? src/iso_assistant/platform/
+?? src/iso_assistant/runtime/analyzer_registry.py
+?? src/iso_assistant/security/authorization_adapter.py
+?? src/iso_assistant/services/evidence_assessment_workflow.py
+?? src/iso_assistant/services/task_queue_recovery_service.py
+?? src/iso_assistant/services/task_queue_service.py
+?? src/iso_assistant/sqlite_runtime_policy.py
+?? src/iso_assistant/worker/
+?? "tatus --short"
+?? tests/data/
+?? tests/integration/phase_f_sitecustomize.py
+?? tests/integration/phase_f_worker_support.py
+?? tests/integration/runtime/
+?? tests/integration/test_analysis02_persistence.py
+?? tests/integration/test_analysis02_security_negative.py
+?? tests/integration/test_e2e_product_workflow.py
+?? tests/integration/ui/test_auth_rbac_boundaries_apptest.py
+?? tests/integration/ui/test_interactive_workspace_journey_apptest.py
+?? tests/integration/ui/test_soa_ui_apptest.py
+?? tests/unit/architecture/
+?? tests/unit/evaluation/
+?? tests/unit/llm/test_deterministic_provider.py
+?? tests/unit/llm/test_provider_identity.py
+?? tests/unit/pilot_evidence/
+?? tests/unit/platform/
+?? tests/unit/runtime/test_runtime_scoped_registry.py
+?? tests/unit/test_analysis_provenance.py
+?? tests/unit/test_migration_v17_to_v18.py
+?? tests/unit/test_phase_f_sitecustomize.py
+?? tests/unit/test_phase_g456_tools.py
+?? tests/unit/test_phase_g_readiness.py
+?? tests/unit/test_sec_01_findings.py
+?? tests/unit/test_sqlite_runtime_policy.py
+?? tests/unit/test_task_queue_migration.py
+?? tests/unit/test_task_queue_recovery_service.py
+?? tests/unit/test_task_queue_service.py
+?? tests/unit/test_task_queue_worker.py
+?? tools/
+?? ui/evidence_to_control.py
+?? ui/statement_of_applicability.py
